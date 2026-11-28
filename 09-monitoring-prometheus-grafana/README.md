@@ -93,6 +93,12 @@ Si tienes `envoy-gateway` y `gateway-lab` desplegados (del Lab 01), expón Grafa
    echo "Accede en clúster/iximiuz: http://$NODE_IP:$NODE_PORT/grafana/"
    echo "Accede en Docker Desktop:   http://localhost:$NODE_PORT/grafana/"
    ```
+   > 💡 **¿Usas Kind en macOS/Windows?** La IP interna de los nodos Docker (`172.18.0.x`) no suele ser enrutable directamente desde el navegador del host. Puedes exponer el Gateway por `port-forward` así:
+   > ```bash
+   > export GW_SVC=$(kubectl get svc -n envoy-gateway-system -l gateway.envoyproxy.io/owning-gateway-name=gateway-lab -o jsonpath='{.items[0].metadata.name}')
+   > kubectl port-forward -n envoy-gateway-system svc/$GW_SVC 8080:80
+   > ```
+   > Y abrir **`http://localhost:8080/grafana/`**.
 
 **🌟 Explora tu Clúster:** 
 Una vez en Grafana, ve al menú **Dashboards** > **General**. Abre el dashboard **"Kubernetes / Compute Resources / Cluster"**. ¡Todo tu clúster ya está siendo monitoreado de caja! Puedes ver el uso de CPU y memoria de todos tus Pods y Nodos.
@@ -106,7 +112,7 @@ Ahora conectaremos los escaneos de seguridad y cumplimiento (CIS benchmarks/kube
    kubectl apply -f trivy-servicemonitor.yaml
    kubectl get servicemonitor -n trivy-system
    ```
-   > 💡 **Respuesta esperada:** verás `trivy-operator-monitor` en `trivy-system`. Prometheus lo detecta automáticamente gracias a `serviceMonitorSelectorNilUsesHelmValues: false` en `values-prometheus.yaml`. *(Para verificar el target en la UI de Prometheus: `kubectl port-forward svc/kube-prometheus-kube-prome-prometheus 9090:9090 -n monitoring` y entra a **Status ➔ Targets**).*
+   > 💡 **Respuesta esperada:** verás `trivy-operator-monitor` en `trivy-system`. Prometheus lo detecta automáticamente gracias a `serviceMonitorSelectorNilUsesHelmValues: false` en `values-prometheus.yaml` *(el config-reloader tarda ~30–60 segundos en recargar la configuración)*. Para verificar el target (`UP`) en la UI de Prometheus: `kubectl port-forward svc/kube-prometheus-kube-prome-prometheus 9090:9090 -n monitoring` y entra a **Status ➔ Targets**.
 
 2. **Importar el Dashboard de Trivy en Grafana:**
    - En la interfaz de Grafana, ve al menú lateral izquierdo, haz clic en el ícono del símbolo **"+"** y selecciona **Import**.
