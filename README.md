@@ -171,6 +171,7 @@ Para aprovechar al máximo estos laboratorios sin bloqueos técnicos, asegúrate
 1. **Entorno Kubernetes Funcional:**
    - Un entorno de laboratorio en la nube como [**iximiuz Labs**](https://labs.iximiuz.com/) o **Killercoda**.
    - O un clúster local (`minikube`, `kind`, `k3d`, `Rancher Desktop`) con un CNI que soporte `NetworkPolicies` (como **Cilium** o **Calico**).
+   - 🐳 **¿Vas a trabajar en local con Kind?** Puedes usar las plantillas y el script de arranque rápido del repositorio [**`Fundamentos-Kubernetes` (`0.prepara-tu-laboratorio`)**](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/main/semana-01-arquitectura/0.prepara-tu-laboratorio), que ya incluye topologías listas (`kind-cilium.yaml` con Cilium para `NetworkPolicies`, `kind-gateway.yaml`, `kind-multinode.yaml` y `setup-lab.sh`).
 2. **Herramientas Cliente:**
    - `kubectl` y `helm` (v3+) instalados y autenticados contra tu clúster.
    - Opcional según el módulo: `trivy` (Lab 03), `kubeseal` (Lab 07) y `etcdctl` en el nodo de control plane (Lab 08).
