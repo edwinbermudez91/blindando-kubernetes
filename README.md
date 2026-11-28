@@ -76,10 +76,10 @@ El aprendizaje está dividido en **9 módulos prácticos**. Aunque cada uno pued
       <td align="center"><a href="./06-falco-overview/README.md">🦅 Guía</a><br/><sub><a href="./06-falco-overview">📂 YAMLs</a></sub></td>
     </tr>
     <tr>
-      <td><b>07 · Secretos para GitOps</b><br/><code>07-secrets-sealed/</code></td>
-      <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~25 min</sub></td>
-      <td>Cifrado asimétrico con <b>Sealed Secrets</b> (<code>kubeseal</code>) y scopes <code>strict</code>, <code>namespace-wide</code> y <code>cluster-wide</code>.</td>
-      <td align="center"><a href="./07-secrets-sealed/README.md">🔑 Guía</a><br/><sub><a href="./07-secrets-sealed/manifests">📂 YAMLs</a></sub></td>
+      <td><b>07 · Gestión Segura de Secretos</b><br/><code>07-secrets/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~40 min</sub></td>
+      <td>Dos enfoques: <b>Sealed Secrets</b> (GitOps con <code>kubeseal</code>) y <b>OpenBao + Agent Injector</b> (cero secretos en <code>etcd</code> vía <code>tmpfs</code>).</td>
+      <td align="center"><a href="./07-secrets/README.md">🔑 Guía</a><br/><sub><a href="./07-secrets">📂 Módulos</a></sub></td>
     </tr>
     <tr>
       <td><b>08 · Cifrado en Reposo (etcd)</b><br/><code>08-encryption-at-rest/</code></td>
@@ -123,7 +123,7 @@ blindando-kubernetes/
 ├── 📂 04-rbac-minimum-privilege/        # Diseño de Roles, simulación de robo de token y remediación
 ├── 📂 05-network-policies/              # Políticas Default-Deny y apertura controlada entre Pods
 ├── 📂 06-falco-overview/                # Reglas personalizadas en Falco para detectar Crypto-Miners
-├── 📂 07-secrets-sealed/                # Cifrado de secretos para GitOps y laboratorio de Scopes
+├── 📂 07-secrets/                       # Gestión de secretos: Sealed Secrets (GitOps) y OpenBao (cero etcd)
 ├── 📂 08-encryption-at-rest/            # Cifrado de secretos en reposo en etcd (aescbc / KMS)
 ├── 📂 09-monitoring-prometheus-grafana/ # Observabilidad del clúster e integración con Trivy Operator
 └── 📂 scripts/                          # Script de verificación rápida de prerrequisitos (check-env.sh)

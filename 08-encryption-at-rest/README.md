@@ -189,6 +189,6 @@ kubectl delete secret mi-secreto-plano mi-secreto-cifrado -n default --ignore-no
 
 <div align="center">
 
-[⬅️ Lab 07: Sealed Secrets](../07-secrets-sealed/README.md) · [🏠 Índice Principal](../README.md) · [Lab 09: Monitoreo ➡️](../09-monitoring-prometheus-grafana/README.md)
+[⬅️ Lab 07: Gestión de Secretos](../07-secrets/README.md) · [🏠 Índice Principal](../README.md) · [Lab 09: Monitoreo ➡️](../09-monitoring-prometheus-grafana/README.md)
 
 </div>

@@ -56,7 +56,7 @@ pub-cert.pem
 
 # Lab Generated Outputs (kube-bench, Sealed Secrets, Trivy)
 kube-bench-results.txt
-07-secrets-sealed/**/sealed-*.yaml
+07-secrets/**/sealed-*.yaml
 trivy-report*.json
 trivy-report*.txt
 

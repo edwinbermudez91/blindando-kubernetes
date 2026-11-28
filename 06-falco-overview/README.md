@@ -197,6 +197,6 @@ kubectl delete namespace falco --ignore-not-found
 
 <div align="center">
 
-[⬅️ Lab 05: NetworkPolicies](../05-network-policies/README.md) · [🏠 Índice Principal](../README.md) · [Lab 07: Sealed Secrets ➡️](../07-secrets-sealed/README.md)
+[⬅️ Lab 05: NetworkPolicies](../05-network-policies/README.md) · [🏠 Índice Principal](../README.md) · [Lab 07: Gestión de Secretos ➡️](../07-secrets/README.md)
 
 </div>
