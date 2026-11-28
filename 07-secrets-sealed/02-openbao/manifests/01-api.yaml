@@ -1,0 +1,117 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-code
+  namespace: demo-openbao
+data:
+  app.py: |
+    import json
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    SECRET_FILE = "/vault/secrets/config"
+
+    def read_secrets():
+        secrets = {}
+        try:
+            with open(SECRET_FILE, "r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if "=" in line:
+                        k, v = line.split("=", 1)
+                        secrets[k.strip()] = v.strip()
+        except FileNotFoundError:
+            pass
+        return secrets
+
+    def mask(val):
+        if not val:
+            return "missing"
+        return f"****{val[-4:]}" if len(val) > 4 else "****"
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            secrets = read_secrets()
+            expected_key = secrets.get("INTERNAL_API_KEY", "")
+            db_pass = secrets.get("DB_PASSWORD", "")
+            received_key = self.headers.get("X-API-Key", "")
+
+            if not expected_key or received_key != expected_key:
+                body = {
+                    "status": "unauthorized",
+                    "service": "api",
+                    "message": "X-API-Key inválida o desincronizada con OpenBao",
+                    "api_key_suffix": mask(expected_key),
+                }
+                self.send_response(401)
+            else:
+                body = {
+                    "status": "ok",
+                    "service": "api",
+                    "message": "Autenticación exitosa y conexión DB lista",
+                    "api_key_suffix": mask(expected_key),
+                    "db_password_suffix": mask(db_pass),
+                }
+                self.send_response(200)
+
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(body).encode("utf-8"))
+
+        def log_message(self, fmt, *args):
+            return
+
+    HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: demo-openbao
+  labels:
+    app: api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+      annotations:
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/role: "api-role"
+        vault.hashicorp.com/template-static-secret-render-interval: "5s"
+        vault.hashicorp.com/agent-inject-secret-config: "secret/data/app/api"
+        vault.hashicorp.com/agent-inject-template-config: |
+          {{- with secret "secret/data/app/api" -}}
+          INTERNAL_API_KEY={{ .Data.data.INTERNAL_API_KEY }}
+          DB_PASSWORD={{ .Data.data.DB_PASSWORD }}
+          {{- end -}}
+    spec:
+      serviceAccountName: api-sa
+      containers:
+        - name: api
+          image: python:3.12-alpine
+          command: ["python", "/app/app.py"]
+          ports:
+            - containerPort: 8000
+          volumeMounts:
+            - name: code
+              mountPath: /app
+      volumes:
+        - name: code
+          configMap:
+            name: api-code
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: demo-openbao
+spec:
+  selector:
+    app: api
+  ports:
+    - port: 8000
+      targetPort: 8000

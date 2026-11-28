@@ -1,0 +1,121 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-nginx
+  namespace: demo-openbao
+data:
+  default.conf: |
+    server {
+      listen 80;
+      location / {
+        root /usr/share/nginx/html;
+        index index.html;
+      }
+      location /api/ {
+        proxy_pass http://backend:8000/;
+      }
+    }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-html
+  namespace: demo-openbao
+data:
+  index.html: |
+    <!doctype html>
+    <html lang="es">
+    <head>
+      <meta charset="utf-8" />
+      <title>OpenBao Zero-etcd Secrets Demo</title>
+      <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 2rem; }
+        .card { max-width: 760px; margin: 0 auto; background: #1e293b; border-radius: 12px; padding: 1.75rem; border: 1px solid #334155; }
+        h1 { margin-top: 0; font-size: 1.4rem; }
+        .badge { display: inline-block; padding: 0.25rem 0.65rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem; }
+        .ok { background: #14532d; color: #86efac; }
+        .err { background: #7f1d1d; color: #fca5a5; }
+        button { background: #2563eb; color: #fff; border: none; padding: 0.6rem 1.1rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        button:hover { background: #1d4ed8; }
+        pre { background: #020617; padding: 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid #334155; }
+        .note { color: #94a3b8; font-size: 0.9rem; }
+      </style>
+    </head>
+    <body>
+      <div class="card">
+        <h1>🛡️ OpenBao Demo: Frontend ➔ Backend ➔ API</h1>
+        <p class="note">El Frontend no tiene acceso a secretos. Backend y API leen sus credenciales desde <code>/vault/secrets/config</code> en memoria RAM (<code>tmpfs</code>), sin ningún <code>Secret</code> guardado en <code>etcd</code>.</p>
+        <p>Estado: <span id="badge" class="badge">Cargando...</span></p>
+        <button onclick="check()">🔄 Probar conexión ahora</button>
+        <h3>Respuesta Backend + API</h3>
+        <pre id="out">...</pre>
+      </div>
+      <script>
+        async function check() {
+          const badge = document.getElementById("badge");
+          const out = document.getElementById("out");
+          try {
+            const res = await fetch("/api/status");
+            const data = await res.json();
+            badge.textContent = "HTTP " + res.status;
+            badge.className = "badge " + (res.ok ? "ok" : "err");
+            out.textContent = JSON.stringify(data, null, 2);
+          } catch (e) {
+            badge.textContent = "Error";
+            badge.className = "badge err";
+            out.textContent = String(e);
+          }
+        }
+        check();
+        setInterval(check, 5000);
+      </script>
+    </body>
+    </html>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: demo-openbao
+  labels:
+    app: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      serviceAccountName: frontend-sa
+      containers:
+        - name: frontend
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: nginx-conf
+              mountPath: /etc/nginx/conf.d
+            - name: html
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: nginx-conf
+          configMap:
+            name: frontend-nginx
+        - name: html
+          configMap:
+            name: frontend-html
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: demo-openbao
+spec:
+  selector:
+    app: frontend
+  ports:
+    - port: 80
+      targetPort: 80

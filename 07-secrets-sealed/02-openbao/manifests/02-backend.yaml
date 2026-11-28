@@ -1,0 +1,124 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-code
+  namespace: demo-openbao
+data:
+  app.py: |
+    import json
+    import urllib.error
+    import urllib.request
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    SECRET_FILE = "/vault/secrets/config"
+    API_URL = "http://api:8000/data"
+
+    def read_secrets():
+        secrets = {}
+        try:
+            with open(SECRET_FILE, "r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if "=" in line:
+                        k, v = line.split("=", 1)
+                        secrets[k.strip()] = v.strip()
+        except FileNotFoundError:
+            pass
+        return secrets
+
+    def mask(val):
+        if not val:
+            return "missing"
+        return f"****{val[-4:]}" if len(val) > 4 else "****"
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            secrets = read_secrets()
+            api_key = secrets.get("INTERNAL_API_KEY", "")
+            jwt_secret = secrets.get("JWT_SECRET", "")
+
+            req = urllib.request.Request(API_URL, headers={"X-API-Key": api_key})
+            try:
+                with urllib.request.urlopen(req, timeout=3) as resp:
+                    api_status = resp.status
+                    api_body = json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as e:
+                api_status = e.code
+                api_body = json.loads(e.read().decode("utf-8"))
+            except Exception as e:
+                api_status = 502
+                api_body = {"status": "error", "message": str(e)}
+
+            payload = {
+                "backend": {
+                    "service": "backend",
+                    "api_key_suffix": mask(api_key),
+                    "jwt_secret_suffix": mask(jwt_secret),
+                },
+                "api_http_status": api_status,
+                "api_response": api_body,
+            }
+
+            self.send_response(api_status)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(payload).encode("utf-8"))
+
+        def log_message(self, fmt, *args):
+            return
+
+    HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: demo-openbao
+  labels:
+    app: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+      annotations:
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/role: "backend-role"
+        vault.hashicorp.com/template-static-secret-render-interval: "5s"
+        vault.hashicorp.com/agent-inject-secret-config: "secret/data/app/backend"
+        vault.hashicorp.com/agent-inject-template-config: |
+          {{- with secret "secret/data/app/backend" -}}
+          INTERNAL_API_KEY={{ .Data.data.INTERNAL_API_KEY }}
+          JWT_SECRET={{ .Data.data.JWT_SECRET }}
+          {{- end -}}
+    spec:
+      serviceAccountName: backend-sa
+      containers:
+        - name: backend
+          image: python:3.12-alpine
+          command: ["python", "/app/app.py"]
+          ports:
+            - containerPort: 8000
+          volumeMounts:
+            - name: code
+              mountPath: /app
+      volumes:
+        - name: code
+          configMap:
+            name: backend-code
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: demo-openbao
+spec:
+  selector:
+    app: backend
+  ports:
+    - port: 8000
+      targetPort: 8000
