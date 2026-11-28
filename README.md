@@ -60,17 +60,72 @@ flowchart TD
 
 El aprendizaje está dividido en **9 módulos prácticos**. Aunque cada uno puede ejecutarse de forma independiente, seguirlos en orden te permite construir un clúster blindado de extremo a extremo:
 
-| # | Laboratorio | Capa de Seguridad | Nivel | Duración | Herramientas Clave | Guía Paso a Paso |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| **01** | **Kubernetes Gateway API** | Tráfico de Entrada y Separación de Roles | `Intermedio` | `~20 min` | `Envoy Gateway` `HTTPRoute` | [🌐 Ir al Lab 01](./01-gateway-api/README.md) |
-| **02** | **Auditoría CIS Benchmark** | Cumplimiento del Plano de Control y Nodos | `Básico` | `~15 min` | `kube-bench` `CIS` | [🛡️ Ir al Lab 02](./02-kube-bench/README.md) |
-| **03** | **Escaneo de Vulnerabilidades** | Imágenes, `securityContext` y Registros | `Intermedio` | `~25 min` | `Trivy CLI` `Operator` | [🔍 Ir al Lab 03](./03-trivy-k8s/README.md) |
-| **04** | **RBAC y Mínimo Privilegio** | Autorización, Impersonación y Tokens | `Intermedio` | `~20 min` | `Role` `ClusterRole` `SA` | [🔐 Ir al Lab 04](./04-rbac-minimum-privilege/README.md) |
-| **05** | **Aislamiento con NetworkPolicies** | Microsegmentación y Red *Zero-Trust* | `Intermedio` | `~15 min` | `NetworkPolicy` `CNI` | [🕸️ Ir al Lab 05](./05-network-policies/README.md) |
-| **06** | **Detección en Runtime** | Inspección de *Syscalls* y Crypto-Miners | `Avanzado` | `~25 min` | `Falco` `Falcosidekick` | [🦅 Ir al Lab 06](./06-falco-overview/README.md) |
-| **07** | **Gestión Segura de Secretos** | Cifrado Asimétrico GitOps y Scopes | `Intermedio` | `~25 min` | `Sealed Secrets` `kubeseal` | [🔑 Ir al Lab 07](./07-secrets-sealed/README.md) |
-| **08** | **Cifrado de Datos en Reposo** | Protección Criptográfica en `etcd` | `Avanzado` | `~20 min` | `EncryptionConfig` `etcdctl` | [🔒 Ir al Lab 08](./08-encryption-at-rest/README.md) |
-| **09** | **Monitoreo y Postura de Seguridad** | Observabilidad y Dashboards de CVEs | `Intermedio` | `~25 min` | `Prometheus` `Grafana` | [📊 Ir al Lab 09](./09-monitoring-prometheus-grafana/README.md) |
+<table width="100%">
+  <thead>
+    <tr>
+      <th align="left" width="26%">🛡️ Módulo</th>
+      <th align="center" width="18%">🏷️ Nivel &amp; Tiempo</th>
+      <th align="left">🧭 Qué vas a dominar y Herramientas</th>
+      <th align="center" width="16%">🚀 Accesos</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>01 · Kubernetes Gateway API</b><br/><code>01-gateway-api/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~20 min</sub></td>
+      <td>Tráfico de entrada con <b>Envoy Gateway</b>, <code>HTTPRoute</code> y separación de roles entre plataforma y apps.</td>
+      <td align="center"><a href="./01-gateway-api/README.md">📖 Guía</a><br/><sub><a href="./01-gateway-api/manifests">📂 YAMLs</a></sub></td>
+    </tr>
+    <tr>
+      <td><b>02 · Auditoría CIS Benchmark</b><br/><code>02-kube-bench/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Básico-16A34A?style=flat-square" alt="Básico" /><br/><sub>⏱️ ~15 min</sub></td>
+      <td>Cumplimiento del plano de control y nodos con <b>kube-bench</b> (<code>[PASS]</code>, <code>[WARN]</code>, <code>[FAIL]</code>).</td>
+      <td align="center"><a href="./02-kube-bench/README.md">🛡️ Guía</a><br/><sub><a href="./02-kube-bench/kube-bench-job.yaml">📄 Job</a></sub></td>
+    </tr>
+    <tr>
+      <td><b>03 · Escaneo &amp; Hardening</b><br/><code>03-trivy-k8s/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~25 min</sub></td>
+      <td>CVEs con <b>Trivy CLI &amp; Operator</b>, <code>securityContext</code> endurecido y políticas de registros confiables.</td>
+      <td align="center"><a href="./03-trivy-k8s/README.md">🔍 Guía</a><br/><sub><a href="./03-trivy-k8s">📂 YAMLs</a></sub></td>
+    </tr>
+    <tr>
+      <td><b>04 · RBAC y Mínimo Privilegio</b><br/><code>04-rbac-minimum-privilege/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~20 min</sub></td>
+      <td><code>Role</code>, <code>ClusterRole</code>, impersonación, simulación de robo de token y <code>automountServiceAccountToken: false</code>.</td>
+      <td align="center"><a href="./04-rbac-minimum-privilege/README.md">🔐 Guía</a><br/><sub><a href="./04-rbac-minimum-privilege">📂 YAMLs</a></sub></td>
+    </tr>
+    <tr>
+      <td><b>05 · NetworkPolicies Zero-Trust</b><br/><code>05-network-policies/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~15 min</sub></td>
+      <td>Aislamiento Pod-a-Pod con <code>default-deny-all</code> y apertura controlada mediante <code>podSelector</code>.</td>
+      <td align="center"><a href="./05-network-policies/README.md">🕸️ Guía</a><br/><sub><a href="./05-network-policies">📂 YAMLs</a></sub></td>
+    </tr>
+    <tr>
+      <td><b>06 · Detección en Runtime</b><br/><code>06-falco-overview/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Avanzado-DC2626?style=flat-square" alt="Avanzado" /><br/><sub>⏱️ ~25 min</sub></td>
+      <td>Inspección de <i>syscalls</i> en tiempo real con <b>Falco (eBPF)</b>, <b>Falcosidekick</b> y detección de crypto-miners.</td>
+      <td align="center"><a href="./06-falco-overview/README.md">🦅 Guía</a><br/><sub><a href="./06-falco-overview">📂 YAMLs</a></sub></td>
+    </tr>
+    <tr>
+      <td><b>07 · Secretos para GitOps</b><br/><code>07-secrets-sealed/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~25 min</sub></td>
+      <td>Cifrado asimétrico con <b>Sealed Secrets</b> (<code>kubeseal</code>) y scopes <code>strict</code>, <code>namespace-wide</code> y <code>cluster-wide</code>.</td>
+      <td align="center"><a href="./07-secrets-sealed/README.md">🔑 Guía</a><br/><sub><a href="./07-secrets-sealed/manifests">📂 YAMLs</a></sub></td>
+    </tr>
+    <tr>
+      <td><b>08 · Cifrado en Reposo (etcd)</b><br/><code>08-encryption-at-rest/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Avanzado-DC2626?style=flat-square" alt="Avanzado" /><br/><sub>⏱️ ~20 min</sub></td>
+      <td>Protección criptográfica <code>aescbc</code> en <code>kube-apiserver</code> y verificación directa con <code>etcdctl</code>.</td>
+      <td align="center"><a href="./08-encryption-at-rest/README.md">🔒 Guía</a><br/><sub><a href="./08-encryption-at-rest">📂 Docs</a></sub></td>
+    </tr>
+    <tr>
+      <td><b>09 · Monitoreo de Seguridad</b><br/><code>09-monitoring-prometheus-grafana/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~25 min</sub></td>
+      <td><b>Prometheus</b>, <b>Grafana</b> y <code>ServiceMonitor</code> para visualizar CVEs de Trivy Operator en tiempo real.</td>
+      <td align="center"><a href="./09-monitoring-prometheus-grafana/README.md">📊 Guía</a><br/><sub><a href="./09-monitoring-prometheus-grafana">📂 YAMLs</a></sub></td>
+    </tr>
+  </tbody>
+</table>
 
 <details>
 <summary>✅ <strong>Checklist de Progreso del Estudiante (CKS / Hardening)</strong></summary>
