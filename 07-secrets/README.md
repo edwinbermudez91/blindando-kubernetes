@@ -16,14 +16,27 @@ Por defecto, los objetos `Secret` de Kubernetes solo están codificados en **Bas
 | **Caso de uso ideal** | Repos GitOps simples (Argo CD / Flux) sin infraestructura extra de Vault | Microservicios (`Frontend + Backend + API`), mínimo privilegio estricto y cumplimiento CKS |
 
 ```mermaid
-flowchart TB
-    Q{"¿Cómo quieres gestionar<br/>tus secretos?"}
-    Q -->|"Subir YAML cifrados a Git<br/>(crea Secret en etcd)"| A["🔐 01 · Sealed Secrets<br/>kubeseal + SealedSecret"]
-    Q -->|"Cero secretos en etcd +<br/>rotación e identidades"| B["🛡️ 02 · OpenBao<br/>Agent Injector (tmpfs en RAM)"]
+flowchart LR
+    subgraph S1["🔐 Enfoque 1: Sealed Secrets (GitOps estático)"]
+        direction LR
+        GIT["📄 YAML cifrado<br/>(SealedSecret en Git)"] -->|"kubectl apply"| CTRL["⚙️ Controller"]
+        CTRL -->|"Descifra"| ETCD["💾 Secret en etcd<br/>(Base64)"]
+        ETCD -->|"Env / Volume"| POD1["📦 Pod"]
+    end
 
-    style Q fill:#475569,color:#fff
-    style A fill:#0284c7,color:#fff
-    style B fill:#16a34a,color:#fff
+    subgraph S2["🛡️ Enfoque 2: OpenBao (Zero Static Secrets)"]
+        direction LR
+        SA["🪪 ServiceAccount<br/>(JWT del Pod)"] -->|"Auth K8s"| BAO["🏦 OpenBao<br/>(Políticas por ruta)"]
+        BAO -->|"Sidecar Injector"| RAM["⚡ tmpfs en RAM<br/>(/vault/secrets/config)"]
+        RAM -->|"Lectura directa"| POD2["📦 Pod<br/>(❌ 0 Secrets en etcd)"]
+    end
+
+    style S1 fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style S2 fill:#f0fdf4,stroke:#16a34a,color:#14532d
+    style ETCD fill:#d97706,color:#fff
+    style RAM fill:#16a34a,color:#fff
+    style BAO fill:#0f172a,color:#fff
+    style GIT fill:#0284c7,color:#fff
 ```
 
 ---

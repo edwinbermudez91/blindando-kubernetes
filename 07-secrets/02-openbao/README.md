@@ -10,13 +10,28 @@ En esta segunda parte del **Lab 07** aprenderás un enfoque completamente distin
 
 ```mermaid
 flowchart LR
-    User["🌐 Navegador"] -->|"port-forward :8081"| FE["🖥️ Frontend (nginx)<br/>SA: frontend-sa<br/>(0 secretos)"]
-    FE -->|"/api/status"| BE["⚙️ Backend (python)<br/>SA: backend-sa<br/>/vault/secrets/config (tmpfs)"]
-    BE -->|"X-API-Key"| API["🗄️ API (python)<br/>SA: api-sa<br/>/vault/secrets/config (tmpfs)"]
+    User["🌐 Navegador<br/>(localhost:8081)"] -->|"port-forward :8081"| FE
 
-    BAO["🛡️ OpenBao Server<br/>(namespace: openbao)"] -->|"Kubernetes Auth +<br/>backend-policy"| BE
-    BAO -->|"Kubernetes Auth +<br/>api-policy"| API
+    subgraph APP["📦 Namespace: demo-openbao (❌ 0 Secrets en etcd)"]
+        direction TB
+        FE["🖥️ Frontend (nginx)<br/>SA: frontend-sa<br/>Sin acceso a OpenBao"] -->|"/api/status"| BE["⚙️ Backend (python + vault-agent)<br/>SA: backend-sa<br/>⚡ /vault/secrets/config (tmpfs RAM)"]
+        BE -->|"Header: X-API-Key"| API["🗄️ API (python + vault-agent)<br/>SA: api-sa<br/>⚡ /vault/secrets/config (tmpfs RAM)"]
+    end
 
+    subgraph BAO_NS["🏦 Namespace: openbao"]
+        BAO["🛡️ OpenBao Server<br/>+ Agent Injector"]
+        P_BE["📜 backend-policy<br/>secret/data/app/backend"]
+        P_API["📜 api-policy<br/>secret/data/app/api"]
+        BAO --- P_BE
+        BAO --- P_API
+    end
+
+    P_BE -->|"JWT K8s Auth (Solo lectura)"| BE
+    P_API -->|"JWT K8s Auth (Solo lectura)"| API
+    BE -.->|"❌ 403 Permission Denied"| P_API
+
+    style APP fill:#f8fafc,stroke:#334155,color:#0f172a
+    style BAO_NS fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
     style User fill:#475569,color:#fff
     style FE fill:#0284c7,color:#fff
     style BE fill:#7c3aed,color:#fff
