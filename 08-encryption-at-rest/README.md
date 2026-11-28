@@ -18,14 +18,22 @@ Este módulo cubre la configuración del cifrado de datos en reposo para los rec
 
 ```mermaid
 flowchart LR
-    USER["👤 kubectl create secret<br/>(password=nuevosecreto)"] -->|"HTTPS"| API["⚙️ kube-apiserver<br/>(--encryption-provider-config)"]
-    API -->|"Aplica proveedor:<br/>1. aescbc (key1)<br/>2. identity (lectura)"| ENC["🔐 Datos Cifrados<br/>k8s:enc:aescbc:v1:key1:..."]
-    ENC -->|"Almacena"| ETCD[("🗄️ etcd<br/>(Ilegible sin llave)")]
+    subgraph Before["⚠️ Sin cifrado (Por defecto)"]
+        U1["👤 Secret plano"] -->|"Base64"| E1[("🗄️ etcd<br/>Legible con etcdctl")]
+    end
 
-    style USER fill:#0284c7,color:#fff
+    subgraph After["🛡️ Con EncryptionConfiguration (aescbc)"]
+        U2["👤 kubectl create secret"] -->|"HTTPS"| API["⚙️ kube-apiserver<br/>(1. aescbc · 2. identity)"]
+        API -->|"Cifra antes de guardar<br/>k8s:enc:aescbc:v1:key1:..."| E2[("🔐 etcd<br/>Ilegible sin la llave")]
+    end
+
+    style Before fill:#fef2f2,stroke:#dc2626,color:#7f1d1d
+    style After fill:#f0fdf4,stroke:#16a34a,color:#14532d
+    style U1 fill:#d97706,color:#fff
+    style E1 fill:#dc2626,color:#fff
+    style U2 fill:#0284c7,color:#fff
     style API fill:#7c3aed,color:#fff
-    style ENC fill:#16a34a,color:#fff
-    style ETCD fill:#475569,color:#fff
+    style E2 fill:#16a34a,color:#fff
 ```
 
 ---

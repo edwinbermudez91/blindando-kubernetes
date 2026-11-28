@@ -28,24 +28,27 @@
 
 ```mermaid
 flowchart LR
-    Client["🌐 Cliente HTTP"] -->|"NodePort"| GW
+    Client["🌐 Cliente HTTP"] -->|"Tráfico (NodePort)"| EP
 
-    subgraph Infra["🏢 Namespace: envoy-gateway-system (Equipo Plataforma)"]
-        GC["GatewayClass: eg"] -.->|"Configura"| EP["EnvoyProxy (NodePort)"]
-        GC -->|"Gestiona"| GW["Gateway: gateway-lab<br/>(Puerto 80 HTTP)"]
+    subgraph Infra["🏢 Namespace: envoy-gateway-system (Plataforma)"]
+        direction TB
+        GC["📜 GatewayClass: eg<br/>(Controlador Envoy)"] -->|"Gestiona"| GW["🚪 Gateway: gateway-lab<br/>(Puerto 80 · allowedRoutes: All)"]
+        EP["⚡ EnvoyProxy Pod/Svc<br/>(Data Plane · NodePort)"] --- GW
     end
 
-    subgraph App["🚀 Namespace: demo-app (Equipo Aplicación)"]
-        HR["HTTPRoute: demo-app-route<br/>(Cross-Namespace)"] -->|"Enruta /"| SVC["Service: demo-app<br/>(ClusterIP)"]
-        SVC --> POD["Deployment: demo-app<br/>(Nginx Hardened)"]
+    subgraph App["🚀 Namespace: demo-app (Aplicación)"]
+        direction TB
+        HR["🔀 HTTPRoute: demo-app-route<br/>(Path: /)"] -->|"Enruta"| SVC["🔌 Service: demo-app<br/>(ClusterIP)"]
+        SVC --> POD["🛡️ Pod: demo-app<br/>(Nginx Hardened)"]
     end
 
-    GW -->|"allowedRoutes: All"| HR
+    GW -->|"Acepta ruta<br/>Cross-Namespace"| HR
 
     style Infra fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
     style App fill:#f0fdf4,stroke:#16a34a,color:#14532d
     style Client fill:#475569,color:#fff
     style GW fill:#2563eb,color:#fff
+    style EP fill:#1d4ed8,color:#fff
     style HR fill:#16a34a,color:#fff
 ```
 

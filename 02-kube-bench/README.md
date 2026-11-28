@@ -16,12 +16,27 @@ En este laboratorio ejecutarás **kube-bench** como un Job dentro del clúster p
 
 ```mermaid
 flowchart LR
-    JOB["📋 Job: kube-bench<br/>(Toleration Control-Plane)"] -->|"Monta hostPath (RO)<br/>/etc/kubernetes, /var/lib"| NODE["🖥️ Nodo Control Plane / Worker"]
-    NODE -->|"Evalúa CIS Benchmark"| CHECKS{"Resultados"}
-    CHECKS -->|"[PASS]"| P["✅ Cumple"]
-    CHECKS -->|"[WARN]"| W["⚠️ Revisar"]
-    CHECKS -->|"[FAIL]"| F["❌ Riesgo / Hardening"]
+    subgraph Cluster["☸️ Namespace: security-lab"]
+        JOB["📋 Job: kube-bench<br/>(Toleration Control-Plane · hostPID)"]
+    end
 
+    subgraph Host["🖥️ Nodo Host (Control Plane / Worker)"]
+        FILES["📂 Archivos del Clúster (Solo Lectura)<br/>/etc/kubernetes · /var/lib/etcd · kubelet"]
+    end
+
+    subgraph Report["📊 Resultado CIS Benchmark"]
+        direction TB
+        P["✅ [PASS] Configuración segura"]
+        W["⚠️ [WARN] Revisar manualmente"]
+        F["❌ [FAIL] Brecha ➔ Aplicar Hardening"]
+    end
+
+    JOB -->|"Monta hostPath (RO)"| FILES
+    FILES -->|"Audita controles CIS"| Report
+
+    style Cluster fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style Host fill:#f8fafc,stroke:#475569,color:#0f172a
+    style Report fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
     style JOB fill:#0284c7,color:#fff
     style P fill:#16a34a,color:#fff
     style W fill:#d97706,color:#fff

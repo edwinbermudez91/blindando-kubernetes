@@ -18,16 +18,25 @@
 
 ```mermaid
 flowchart LR
-    TRIVY["🛡️ Trivy Operator<br/>(trivy-system :8080/metrics)"] -->|"Scraped vía"| SM["📡 ServiceMonitor<br/>(trivy-servicemonitor.yaml)"]
-    KSM["☸️ kube-state-metrics &<br/>node-exporter"] -->|"Métricas Clúster"| PROM
-    SM -->|"Expone métricas"| PROM["🔥 Prometheus<br/>(monitoring)"]
-    PROM -->|"DataSource"| GRAF["📊 Grafana<br/>(Dashboards Seguridad & Clúster)"]
-    GRAF -->|"Acceso"| USER["👤 Port-Forward (:3000) o<br/>Gateway API (/grafana)"]
+    subgraph TrivyNS["🛡️ Namespace: trivy-system"]
+        TRIVY["Trivy Operator<br/>(:8080/metrics)"] --> SM["📡 ServiceMonitor<br/>(trivy-servicemonitor.yaml)"]
+    end
 
+    subgraph MonNS["📊 Namespace: monitoring"]
+        KSM["☸️ kube-state-metrics<br/>& node-exporter"] -->|"Métricas Clúster"| PROM["🔥 Prometheus"]
+        SM -->|"Scrape cross-namespace"| PROM
+        PROM -->|"DataSource"| GRAF["📈 Grafana<br/>(Dashboards Seguridad & Clúster)"]
+    end
+
+    GRAF -->|"Acceso"| USER["👤 Port-Forward (:3000/grafana/)<br/>o Gateway API (/grafana)"]
+
+    style TrivyNS fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95
+    style MonNS fill:#fff7ed,stroke:#ea580c,color:#7c2d12
     style TRIVY fill:#7c3aed,color:#fff
     style SM fill:#0284c7,color:#fff
     style PROM fill:#ea580c,color:#fff
     style GRAF fill:#16a34a,color:#fff
+    style USER fill:#475569,color:#fff
 ```
 
 ---

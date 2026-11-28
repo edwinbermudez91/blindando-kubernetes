@@ -16,23 +16,33 @@
 ## 🗺️ Arquitectura de Escaneo (CLI vs Operator)
 
 ```mermaid
-flowchart TB
-    subgraph Manual["💻 Escaneo Bajo Demanda"]
-        CLI["trivy k8s<br/>(CLI local)"] -->|"Escanea clúster"| R1["Reporte en terminal<br/>(CVEs + Misconfigs)"]
+flowchart LR
+    subgraph Admission["🚧 Control de Admisión (Antes de desplegar)"]
+        KYV["🛡️ Kyverno ClusterPolicy<br/>(image-policy.yaml)"] -->|"❌ Bloquea registros<br/>no autorizados"| DENY["🚫 Pod Rechazado"]
+        KYV -->|"✅ Imagen confiable +<br/>SecurityContext Hardened"| ALLOW["📦 Workload Permitido"]
     end
 
-    subgraph Auto["🔄 Escaneo Continuo (In-Cluster)"]
-        OP["Trivy Operator<br/>(trivy-system)"] -->|"Genera CRDs"| VR["VulnerabilityReport"]
-        OP -->|"Evalúa Rego"| CAR["ConfigAuditReport"]
-        VR & CAR -->|"Visualiza"| DASH["Trivy Dashboard<br/>(:8900 o Gateway /trivy)"]
+    subgraph Auto["🔄 Escaneo Continuo (Namespace: trivy-system)"]
+        OP["🔍 Trivy Operator"] -->|"CVEs"| VR["📄 VulnerabilityReport"]
+        OP -->|"Rego"| CAR["📋 ConfigAuditReport"]
+        VR & CAR --> DASH["📊 Trivy Dashboard<br/>(:8900 o /trivy)"]
     end
 
-    KYV["🛡️ Kyverno ClusterPolicy<br/>(image-policy.yaml)"] -.->|"Audita registros<br/>autorizados"| OP
+    subgraph Manual["💻 Bajo Demanda (Local)"]
+        CLI["⌨️ trivy k8s<br/>(CLI)"] --> R1["📑 Reporte terminal"]
+    end
 
-    style CLI fill:#0284c7,color:#fff
+    ALLOW -->|"Escaneado continuamente"| OP
+
+    style Admission fill:#fffbeb,stroke:#d97706,color:#78350f
+    style Auto fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95
+    style Manual fill:#eff6ff,stroke:#0284c7,color:#1e3a8a
+    style KYV fill:#d97706,color:#fff
+    style DENY fill:#dc2626,color:#fff
+    style ALLOW fill:#16a34a,color:#fff
     style OP fill:#7c3aed,color:#fff
     style DASH fill:#16a34a,color:#fff
-    style KYV fill:#d97706,color:#fff
+    style CLI fill:#0284c7,color:#fff
 ```
 
 ---

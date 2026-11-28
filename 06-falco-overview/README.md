@@ -19,11 +19,18 @@ Para hacer este laboratorio más realista y de nivel profesional, **diseñaremos
 
 ```mermaid
 flowchart LR
-    POD["🐳 Pod Simulador<br/>(xmrig / stratum+tcp)"] -->|"Syscall execve"| KERNEL["🐧 Kernel Linux<br/>(eBPF / Driver)"]
-    KERNEL -->|"Eventos en tiempo real"| FALCO["🦅 Falco DaemonSet<br/>(custom-miner-rules.yaml)"]
-    FALCO -->|"Prioridad CRITICAL"| LOGS["📜 kubectl logs<br/>(ALERTA CRITICA)"]
-    FALCO -->|"Reenvía evento"| UI["📊 Falcosidekick UI<br/>(:2802 o Gateway /falco)"]
+    subgraph Host["🐧 Nodo Linux (Kernel)"]
+        POD["🐳 Pod Simulador<br/>(xmrig / stratum+tcp)"] -->|"Syscall execve"| KERNEL["⚡ Kernel eBPF Probe"]
+    end
 
+    subgraph FalcoNS["🦅 Namespace: falco"]
+        KERNEL -->|"Eventos en vivo"| FALCO["🛡️ Falco DaemonSet<br/>(custom-miner-rules.yaml)"]
+        FALCO -->|"Prioridad CRITICAL"| LOGS["📜 kubectl logs<br/>(Alerta en consola)"]
+        FALCO -->|"Webhook JSON"| UI["📊 Falcosidekick UI<br/>(:2802 o Gateway /falco)"]
+    end
+
+    style Host fill:#fef2f2,stroke:#dc2626,color:#7f1d1d
+    style FalcoNS fill:#eff6ff,stroke:#0284c7,color:#1e3a8a
     style POD fill:#dc2626,color:#fff
     style KERNEL fill:#475569,color:#fff
     style FALCO fill:#0284c7,color:#fff

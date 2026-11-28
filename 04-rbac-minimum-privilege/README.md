@@ -17,17 +17,25 @@
 
 ```mermaid
 flowchart LR
-    SA["🪪 ServiceAccount: viewer<br/>(Namespace: security-lab)"] -->|"Vinculada vía<br/>RoleBinding"| ROLE["📜 Role: pod-reader<br/>(get, list, watch pods)"]
-    ROLE -->|"✅ Permitido"| GET["kubectl get pods"]
-    ROLE -->|"❌ Denegado (403)"| DEL["kubectl delete / create"]
+    subgraph RBAC["🔐 Control de Permisos (Namespace: security-lab)"]
+        SA["🪪 ServiceAccount: viewer"] -->|"RoleBinding"| ROLE["📜 Role: pod-reader<br/>(get, list, watch pods)"]
+        ROLE -->|"✅ Permitido"| GET["kubectl get pods"]
+        ROLE -->|"❌ 403 Forbidden"| DEL["kubectl delete / create"]
+    end
 
-    POD["🛡️ Pod Hardened<br/>(automountServiceAccountToken: false)"] -.->|"Bloquea montaje de<br/>/var/run/secrets/.../token"| SA
+    subgraph Hardening["🛡️ Protección contra Robo de Token"]
+        POD_BAD["⚠️ Pod estándar<br/>(Token montado en /var/run/...)"] -.->|"Riesgo si hay RCE"| SA
+        POD_OK["✅ Pod Hardened<br/>(automountServiceAccountToken: false)"] -->|"❌ Sin token en disco"| SAFE["Sin acceso al API Server"]
+    end
 
+    style RBAC fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
+    style Hardening fill:#f0fdf4,stroke:#16a34a,color:#14532d
     style SA fill:#0284c7,color:#fff
     style ROLE fill:#7c3aed,color:#fff
     style GET fill:#16a34a,color:#fff
     style DEL fill:#dc2626,color:#fff
-    style POD fill:#0f766e,color:#fff
+    style POD_BAD fill:#d97706,color:#fff
+    style POD_OK fill:#0f766e,color:#fff
 ```
 
 ---

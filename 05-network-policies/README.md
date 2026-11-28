@@ -17,9 +17,13 @@
 
 ```mermaid
 flowchart LR
-    FE["🟢 Pod: frontend<br/>(app: frontend)"] -->|"✅ Permitido<br/>(Puerto 8080)"| BE["🔵 Pod: backend<br/>(app: backend)"]
-    ATT["🔴 Pod: attacker<br/>(Sin etiqueta frontend)"] -->|"❌ Bloqueado<br/>(default-deny-all)"| BE
+    subgraph NS["🚧 Namespace: security-lab (Política base: default-deny-all)"]
+        direction LR
+        FE["🟢 Pod: frontend<br/>(label: app=frontend)"] -->|"✅ Permitido (allow-frontend)<br/>Puerto TCP 8080"| BE["🔵 Pod: backend<br/>(label: app=backend)"]
+        ATT["🔴 Pod: attacker<br/>(Sin etiqueta autorizada)"] -->|"❌ Drop silencioso (Timeout)<br/>Bloqueado por CNI"| BE
+    end
 
+    style NS fill:#f8fafc,stroke:#334155,color:#0f172a
     style FE fill:#16a34a,color:#fff
     style BE fill:#0284c7,color:#fff
     style ATT fill:#dc2626,color:#fff
