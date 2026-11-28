@@ -19,40 +19,9 @@ Este repositorio está diseñado como una guía interactiva y paso a paso de **D
 
 ## 🏗️ Arquitectura de Defensa en Profundidad (Los 9 Módulos)
 
-```mermaid
-flowchart TD
-    subgraph Edge["🌐 1. Perímetro y Tráfico de Entrada"]
-        M1["Lab 01: Gateway API<br/>(Envoy Gateway + Separación de Roles)"]
-    end
-
-    subgraph ControlPlane["🏛️ 2. Plano de Control y Datos en Reposo"]
-        M2["Lab 02: Auditoría CIS<br/>(kube-bench)"]
-        M8["Lab 08: Cifrado en etcd<br/>(Encryption at Rest)"]
-    end
-
-    subgraph Workloads["📦 3. Workloads, Secretos y Supply Chain"]
-        M3["Lab 03: Escaneo de Vulnerabilidades<br/>(Trivy CLI + Trivy Operator)"]
-        M7["Lab 07: Secretos para GitOps<br/>(Bitnami Sealed Secrets)"]
-    end
-
-    subgraph ZeroTrust["🔐 4. Identidad (RBAC) y Red Zero-Trust"]
-        M4["Lab 04: Mínimo Privilegio<br/>(RBAC + ServiceAccount Hardening)"]
-        M5["Lab 05: Microsegmentación<br/>(NetworkPolicies)"]
-    end
-
-    subgraph Runtime["🚨 5. Detección Runtime y Observabilidad"]
-        M6["Lab 06: Seguridad en Ejecución<br/>(Falco eBPF + Reglas Custom)"]
-        M9["Lab 09: Monitoreo y Postura<br/>(Prometheus + Grafana + Trivy)"]
-    end
-
-    Edge --> ControlPlane --> Workloads --> ZeroTrust --> Runtime
-
-    style Edge fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
-    style ControlPlane fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95
-    style Workloads fill:#fffbeb,stroke:#d97706,color:#78350f
-    style ZeroTrust fill:#f0fdf4,stroke:#16a34a,color:#14532d
-    style Runtime fill:#fef2f2,stroke:#dc2626,color:#7f1d1d
-```
+<div align="center">
+  <img src="./assets/arquitectura-defensa.svg" width="100%" alt="Arquitectura de Defensa en Profundidad — Los 9 Módulos de Blindando Kubernetes" />
+</div>
 
 ---
 

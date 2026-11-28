@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 510" width="920" height="510">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#091326"/>
+    </linearGradient>
+    <linearGradient id="headerBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="2" y="2" width="916" height="506" rx="18" fill="url(#bg)" stroke="#1E293B" stroke-width="2"/>
+  <rect x="2" y="2" width="916" height="6" rx="3" fill="url(#headerBar)"/>
+
+  <!-- Title -->
+  <text x="460" y="38" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, sans-serif" font-size="18" font-weight="800" text-anchor="middle">ARQUITECTURA DE DEFENSA EN PROFUNDIDAD — 9 MÓDULOS DE HARDENING</text>
+  <text x="460" y="58" fill="#94A3B8" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12.5" text-anchor="middle">Protección por capas desde el perímetro de entrada hasta la detección en tiempo de ejecución</text>
+
+  <!-- CAPA 1: PERIMETRO -->
+  <rect x="34" y="76" width="852" height="72" rx="12" fill="#0C1B33" stroke="#38BDF8" stroke-width="1.8"/>
+  <rect x="34" y="76" width="8" height="72" rx="4" fill="#38BDF8"/>
+  <text x="58" y="102" fill="#38BDF8" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="800">CAPA 1 · PERÍMETRO Y TRÁFICO DE ENTRADA</text>
+  <text x="58" y="122" fill="#CBD5E1" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12">Separación de roles entre Plataforma y Apps en el punto de acceso externo</text>
+  <rect x="615" y="88" width="252" height="48" rx="9" fill="#0F294A" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="741" y="109" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">🌐 Lab 01 · Gateway API</text>
+  <text x="741" y="126" fill="#7DD3FC" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11" text-anchor="middle">Envoy Gateway + HTTPRoute</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="460" y1="148" x2="460" y2="162" stroke="#475569" stroke-width="2"/>
+  <polygon points="455,158 465,158 460,164" fill="#64748B"/>
+
+  <!-- CAPA 2: CONTROL PLANE & ETCD -->
+  <rect x="34" y="164" width="852" height="72" rx="12" fill="#171230" stroke="#A78BFA" stroke-width="1.8"/>
+  <rect x="34" y="164" width="8" height="72" rx="4" fill="#A78BFA"/>
+  <text x="58" y="190" fill="#C4B5FD" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="800">CAPA 2 · PLANO DE CONTROL Y DATOS EN REPOSO</text>
+  <text x="58" y="210" fill="#CBD5E1" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12">Cumplimiento CIS Benchmark del clúster y cifrado criptográfico de Secretos</text>
+  <rect x="485" y="176" width="184" height="48" rx="9" fill="#241B4B" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="577" y="197" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🛡️ Lab 02 · CIS Audit</text>
+  <text x="577" y="214" fill="#DDD6FE" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11" text-anchor="middle">kube-bench</text>
+  <rect x="683" y="176" width="184" height="48" rx="9" fill="#241B4B" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="775" y="197" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🔒 Lab 08 · etcd At Rest</text>
+  <text x="775" y="214" fill="#DDD6FE" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11" text-anchor="middle">EncryptionConfig (aescbc)</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="460" y1="236" x2="460" y2="250" stroke="#475569" stroke-width="2"/>
+  <polygon points="455,246 465,246 460,252" fill="#64748B"/>
+
+  <!-- CAPA 3: WORKLOADS & SUPPLY CHAIN -->
+  <rect x="34" y="252" width="852" height="72" rx="12" fill="#1F160B" stroke="#FBBF24" stroke-width="1.8"/>
+  <rect x="34" y="252" width="8" height="72" rx="4" fill="#FBBF24"/>
+  <text x="58" y="278" fill="#FDE047" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="800">CAPA 3 · WORKLOADS, IMÁGENES Y SECRETOS GITOPS</text>
+  <text x="58" y="298" fill="#CBD5E1" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12">Escaneo de CVEs, endurecimiento de contenedores y cifrado asimétrico</text>
+  <rect x="485" y="264" width="184" height="48" rx="9" fill="#33220D" stroke="#FBBF24" stroke-width="1.2"/>
+  <text x="577" y="285" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🔍 Lab 03 · Trivy K8s</text>
+  <text x="577" y="302" fill="#FDE68A" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11" text-anchor="middle">CVEs + SecurityContext</text>
+  <rect x="683" y="264" width="184" height="48" rx="9" fill="#33220D" stroke="#FBBF24" stroke-width="1.2"/>
+  <text x="775" y="285" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🔑 Lab 07 · Sealed Secrets</text>
+  <text x="775" y="302" fill="#FDE68A" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11" text-anchor="middle">kubeseal + Scopes</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="460" y1="324" x2="460" y2="338" stroke="#475569" stroke-width="2"/>
+  <polygon points="455,334 465,334 460,340" fill="#64748B"/>
+
+  <!-- CAPA 4: IDENTIDAD RBAC & RED ZERO TRUST -->
+  <rect x="34" y="340" width="852" height="72" rx="12" fill="#092118" stroke="#34D399" stroke-width="1.8"/>
+  <rect x="34" y="340" width="8" height="72" rx="4" fill="#34D399"/>
+  <text x="58" y="366" fill="#34D399" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="800">CAPA 4 · IDENTIDAD (RBAC) Y RED ZERO-TRUST</text>
+  <text x="58" y="386" fill="#CBD5E1" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12">Mínimo privilegio en API Server y microsegmentación Pod-a-Pod</text>
+  <rect x="485" y="352" width="184" height="48" rx="9" fill="#0E3325" stroke="#34D399" stroke-width="1.2"/>
+  <text x="577" y="373" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🔐 Lab 04 · RBAC</text>
+  <text x="577" y="390" fill="#A7F3D0" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11" text-anchor="middle">Roles + Token Hardening</text>
+  <rect x="683" y="352" width="184" height="48" rx="9" fill="#0E3325" stroke="#34D399" stroke-width="1.2"/>
+  <text x="775" y="373" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🕸️ Lab 05 · NetPolicy</text>
+  <text x="775" y="390" fill="#A7F3D0" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11" text-anchor="middle">Default-Deny + Allow</text>
+
+  <!-- Arrow 4->5 -->
+  <line x1="460" y1="412" x2="460" y2="426" stroke="#475569" stroke-width="2"/>
+  <polygon points="455,422 465,422 460,428" fill="#64748B"/>
+
+  <!-- CAPA 5: RUNTIME & OBSERVABILIDAD -->
+  <rect x="34" y="428" width="852" height="72" rx="12" fill="#240E14" stroke="#FB7185" stroke-width="1.8"/>
+  <rect x="34" y="428" width="8" height="72" rx="4" fill="#FB7185"/>
+  <text x="58" y="454" fill="#FB7185" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="800">CAPA 5 · DETECCIÓN EN RUNTIME Y OBSERVABILIDAD</text>
+  <text x="58" y="474" fill="#CBD5E1" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12">Alertas de syscalls anómalas en el kernel y dashboards de postura</text>
+  <rect x="485" y="440" width="184" height="48" rx="9" fill="#3B1520" stroke="#FB7185" stroke-width="1.2"/>
+  <text x="577" y="461" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🦅 Lab 06 · Falco eBPF</text>
+  <text x="577" y="478" fill="#FECDD3" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11" text-anchor="middle">Syscalls + Reglas Custom</text>
+  <rect x="683" y="440" width="184" height="48" rx="9" fill="#3B1520" stroke="#FB7185" stroke-width="1.2"/>
+  <text x="775" y="461" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12" font-weight="700" text-anchor="middle">📊 Lab 09 · Grafana</text>
+  <text x="775" y="478" fill="#FECDD3" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11" text-anchor="middle">Prometheus + Trivy UI</text>
+</svg>
