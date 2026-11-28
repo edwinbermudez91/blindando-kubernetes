@@ -51,16 +51,16 @@ Primero, descargamos el stack oficial de la comunidad. Este Helm chart instala P
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo update
 
-# Crear un namespace dedicado para monitoreo
-kubectl create namespace monitoring
+# Crear un namespace dedicado para monitoreo (idempotente)
+kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
 
 # Instalar el stack con nuestros valores personalizados
-helm install kube-prometheus prometheus-community/kube-prometheus-stack \
+helm upgrade --install kube-prometheus prometheus-community/kube-prometheus-stack \
   --namespace monitoring \
   -f values-prometheus.yaml
 ```
 
-Verifica que todos los componentes se estén iniciando:
+Verifica que todos los componentes estén en `Running` (puede tardar 1–2 minutos la primera vez):
 ```bash
 kubectl get pods -n monitoring
 ```
@@ -73,20 +73,25 @@ Existen dos formas de acceder al dashboard de Grafana.
 ```bash
 kubectl port-forward service/kube-prometheus-grafana 3000:80 -n monitoring --address 0.0.0.0
 ```
-Abre tu navegador en `http://localhost:3000/grafana/` o utiliza el botón de "Acceso a puertos" si estás en un entorno de laboratorio en la nube.
+Abre tu navegador en **`http://localhost:3000/grafana/`** *(es obligatorio incluir `/grafana/` porque `serve_from_sub_path: true` está activo en `values-prometheus.yaml`)*.  
 *(Usuario: `admin`, Contraseña: `prom-operator`).*
 
-#### Opción B: Gateway API (Recomendado)
-Si tienes `envoy-gateway` configurado, expón Grafana a través de un `HTTPRoute`:
+#### Opción B: Gateway API (Si completaste el Lab 01)
+Si tienes `envoy-gateway` y `gateway-lab` desplegados (del Lab 01), expón Grafana a través de un `HTTPRoute`:
 
-1. Aplica el manifiesto de la ruta que expone Grafana bajo el prefijo `/grafana`:
+1. Aplica el manifiesto de la ruta que expone Grafana bajo el prefijo `/grafana` y verifica que sea aceptada:
    ```bash
    kubectl apply -f grafana-route.yaml
+   kubectl get httproute grafana-route -n monitoring
    ```
-2. Obtén el puerto de tu Gateway:
+   > 💡 **Respuesta esperada:** `ACCEPTED: True` y `RECONCILED: True` (si `Parent` falla, asegúrate de haber desplegado `01-gateway.yaml` del Lab 01).
+
+2. Obtén la IP del nodo y el puerto de tu Gateway:
    ```bash
+   export NODE_IP=$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
    export NODE_PORT=$(kubectl get service -n envoy-gateway-system -l gateway.envoyproxy.io/owning-gateway-name=gateway-lab -o jsonpath='{.items[0].spec.ports[0].nodePort}')
-   echo "Accede a Grafana en: http://localhost:$NODE_PORT/grafana/"
+   echo "Accede en clúster/iximiuz: http://$NODE_IP:$NODE_PORT/grafana/"
+   echo "Accede en Docker Desktop:   http://localhost:$NODE_PORT/grafana/"
    ```
 
 **🌟 Explora tu Clúster:** 
@@ -96,11 +101,12 @@ Una vez en Grafana, ve al menú **Dashboards** > **General**. Abre el dashboard 
 Ahora conectaremos los escaneos de seguridad y cumplimiento (CIS benchmarks/kube-bench) que hace Trivy Operator, para visualizarlos aquí mismo.
 
 1. **Crear el ServiceMonitor para Trivy:**
-   Aplicaremos una regla que le dice a Prometheus que comience a raspar las métricas expuestas por el Trivy Operator.
+   Aplicaremos una regla que le dice a Prometheus que comience a raspar las métricas expuestas por el Trivy Operator (requiere que `trivy-system` del Lab 03 exista).
    ```bash
    kubectl apply -f trivy-servicemonitor.yaml
+   kubectl get servicemonitor -n trivy-system
    ```
-   *Nota: Prometheus detectará este nuevo ServiceMonitor automáticamente gracias a la configuración en `values-prometheus.yaml`.*
+   > 💡 **Respuesta esperada:** verás `trivy-operator-monitor` en `trivy-system`. Prometheus lo detecta automáticamente gracias a `serviceMonitorSelectorNilUsesHelmValues: false` en `values-prometheus.yaml`. *(Para verificar el target en la UI de Prometheus: `kubectl port-forward svc/kube-prometheus-kube-prome-prometheus 9090:9090 -n monitoring` y entra a **Status ➔ Targets**).*
 
 2. **Importar el Dashboard de Trivy en Grafana:**
    - En la interfaz de Grafana, ve al menú lateral izquierdo, haz clic en el ícono del símbolo **"+"** y selecciona **Import**.
