@@ -64,6 +64,7 @@ Verifica que todos los componentes se estén iniciando:
 ```bash
 kubectl get pods -n monitoring
 ```
+> 💡 **Respuesta esperada:** verás en estado **`Running`** los Pods de `kube-prometheus-kube-state-metrics-*`, `kube-prometheus-prometheus-node-exporter-*`, `prometheus-kube-prometheus-prometheus-0`, `alertmanager-*` y `kube-prometheus-grafana-*`.
 
 ### 2️⃣ Acceso a Grafana y Monitoreo del Clúster 📈
 Existen dos formas de acceder al dashboard de Grafana.

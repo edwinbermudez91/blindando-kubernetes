@@ -162,6 +162,9 @@ curl -s --cacert $CACERT -H "Authorization: Bearer $TOKEN" https://kubernetes.de
 # Salir del pod atacado
 exit
 ```
+> 💡 **Respuesta esperada:**
+> - El `GET` a `/secrets` devuelve un JSON (`"kind": "SecretList"`) exponiendo `valioso-secreto` en Base64.
+> - El `POST` responde `"kind": "Secret"` con `"name": "pwned-secret"`, y el `grep pwned-secret` confirma que el secreto malicioso quedó guardado en `security-lab`.
 > **🎯 Éxito para el atacante:** Se ha demostrado cómo un token montado automáticamente, combinado con exceso de privilegios (como editar roles o gestionar secretos), permite a un atacante tomar control de los recursos del namespace y escalar su ataque.
 
 ### 8️⃣ Deshabilitar el Montaje Automático del Token (automountServiceAccountToken)

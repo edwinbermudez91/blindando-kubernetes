@@ -98,6 +98,9 @@ kubectl exec -it deployments/frontend -n security-lab -- curl -s http://backend-
 ```bash
 kubectl exec -it attacker -n security-lab -- curl --max-time 3 http://backend-svc
 ```
+> 💡 **Respuesta esperada:**
+> - Desde **`frontend`**: responde inmediatamente con el mensaje/HTML del `backend` (tráfico permitido por `podSelector: app: frontend`).
+> - Desde **`attacker`**: tras 3 segundos imprime **`curl: (28) Connection timed out after ... milliseconds`** (tráfico bloqueado por la política `default-deny-all`).
 > El atacante ya no puede acceder al backend. ¡Hemos protegido la aplicación!
 
 ---

@@ -1,0 +1,41 @@
+name: 🔍 Validar YAML y Scripts
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Validar sintaxis YAML y scripts
+    runs-on: ubuntu-24.04
+    steps:
+      - name: 📥 Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: 🧪 Validar todos los manifiestos YAML
+        run: |
+          python3 - <<'EOF'
+          import glob, os, sys, yaml
+
+          errors = 0
+          for path in sorted(glob.glob("**/*.y*ml", recursive=True)):
+              if path.startswith(".github/"):
+                  continue
+              if not path.endswith((".yaml", ".yml")):
+                  continue
+              try:
+                  list(yaml.safe_load_all(open(path, encoding="utf-8")))
+              except Exception as exc:
+                  print(f"❌ Error YAML en {path}: {exc}")
+                  errors += 1
+          print(f"Validación YAML finalizada con {errors} error(es).")
+          sys.exit(1 if errors else 0)
+          EOF
+
+      - name: 🛠️ Validar sintaxis de scripts Bash
+        run: bash -n scripts/check-env.sh

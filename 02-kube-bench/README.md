@@ -68,6 +68,20 @@ Si prefieres filtrar directamente para ver solo los problemas y el resumen final
 ```bash
 grep -E "\[FAIL\]|\[WARN\]|Summary" kube-bench-results.txt
 ```
+> 💡 **Respuesta esperada:**
+> Verás líneas clasificadas por severidad y un resumen por sección al final:
+> ```text
+> [PASS] 1.2.1 Ensure that the --anonymous-auth argument is set to false
+> [FAIL] 1.2.6 Ensure that the --kubelet-certificate-authority argument is set as appropriate
+> [WARN] 1.2.10 Ensure that the admission control plugin EventRateLimit is set
+> == Summary total ==
+> 42 checks PASS
+> 12 checks FAIL
+> 18 checks WARN
+> ```
+> - **`[PASS]`**: cumple con el CIS Benchmark.
+> - **`[FAIL]`**: riesgo detectado que requiere remediación/hardening.
+> - **`[WARN]`**: verificación manual recomendada (depende de tu arquitectura).
 
 5. Elegir 1–2 hallazgos relevantes y discutir:
 

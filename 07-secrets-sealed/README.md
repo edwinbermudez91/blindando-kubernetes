@@ -194,6 +194,10 @@ kubectl apply -f manifests/cluster-wide/pod-frontend.yaml
 kubectl get pod cluster-dev-pod -n dev
 kubectl get pod cluster-frontend-pod -n frontend
 ```
+> 💡 **Respuesta esperada en los 3 scopes:**
+> - **`strict`:** `strict-success-pod` queda en **`Running`**, mientras `strict-fail-pod` queda atascado en **`ContainerCreating`** (en `kubectl describe pod` verás `MountVolume.SetUp failed for volume ... secret "..." not found`).
+> - **`namespace-wide`:** `ns-success-pod` en `backend` pasa a **`Running`**, mientras `ns-fail-pod` en `frontend` queda en **`ContainerCreating`**.
+> - **`cluster-wide`:** tanto `cluster-dev-pod` como `cluster-frontend-pod` pasan a **`Running`**.
 > **⚠️ Riesgo de Seguridad**: Si sellas las credenciales de Producción como `cluster-wide`, cualquier desarrollador podría aplicarlas en `dev`, montar el secreto y obtener acceso a datos reales. Usa este scope solo para configuraciones genéricas compartidas.
 
 ### Rotación de Llaves

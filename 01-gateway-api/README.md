@@ -222,6 +222,10 @@ kubectl auth can-i create httproutes \
   --namespace demo-app \
   --as system:serviceaccount:demo-app:default
 ```
+> 💡 **Respuesta esperada:**
+> - En `kubectl get httproute -n demo-app`: `ACCEPTED: True` y `RECONCILED: True` (si dice `False`, revisa `kubectl describe httproute`).
+> - En `curl -v http://localhost:$NODE_PORT/`: **`< HTTP/1.1 200 OK`** con el HTML de `Welcome to nginx!`.
+> - En `kubectl auth can-i create gateways -n envoy-gateway-system ...`: **`no`** (el equipo de app no puede tocar la infraestructura del Gateway).
 
 > **🔍 Reflexión:** En el modelo `Ingress` clásico, no había forma nativa de separar quién podía modificar los puntos de entrada del clúster de quién definía las rutas. Con la Gateway API, puedes otorgar permisos de `HTTPRoute` a los equipos de app sin darles acceso al `Gateway` de infraestructura. Este laboratorio demuestra exactamente esa separación con dos namespaces independientes.
 
