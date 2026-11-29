@@ -171,9 +171,9 @@ Para aprovechar al máximo estos laboratorios sin bloqueos técnicos, asegúrate
 
 Material diseñado y mantenido por **Edwin Bermúdez** — *Senior DevOps & SRE | Cloud Native Instructor*.
 
-- 🔗 **LinkedIn:** [linkedin.com/in/edwin-bermudez-cuervo](https://www.linkedin.com/in/edwin-bermudez-cuervo)
-- 🐙 **GitHub:** [@edwinbermudez91](https://github.com/edwinbermudez91)
-- 🚢 **Curso Fundamentos de Kubernetes:** [edwinbermudez91/Fundamentos-Kubernetes](https://github.com/edwinbermudez91/Fundamentos-Kubernetes)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-edwin--bermudez--cuervo-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/edwin-bermudez-cuervo)
+[![GitHub](https://img.shields.io/badge/GitHub-@edwinbermudez91-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/edwinbermudez91)
+[![Fundamentos de Kubernetes](https://img.shields.io/badge/Curso-Fundamentos_de_Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes)
 
 ---
 
