@@ -1,0 +1,88 @@
+name: CI Validation
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  validate:
+    name: Validate YAML, Shell & Markdown Links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Validate YAML files
+        run: |
+          python3 - <<'EOF'
+          import pathlib, sys, yaml
+
+          errors = []
+          count = 0
+          for path in sorted(pathlib.Path(".").rglob("*.y*ml")):
+              if ".git" in path.parts:
+                  continue
+              count += 1
+              try:
+                  with open(path, "r", encoding="utf-8") as f:
+                      list(yaml.safe_load_all(f))
+              except Exception as exc:
+                  errors.append(f"{path}: {exc}")
+
+          print(f"Checked {count} YAML files.")
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          EOF
+
+      - name: Validate Shell scripts syntax
+        run: |
+          for f in scripts/*.sh; do
+            echo "Checking $f"
+            bash -n "$f"
+          done
+
+      - name: Validate Community Health Files & Internal Markdown Links
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys, urllib.parse
+
+          required = ["README.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md"]
+          missing_req = [r for r in required if not pathlib.Path(r).exists()]
+          if missing_req:
+              print(f"Missing required files: {missing_req}", file=sys.stderr)
+              sys.exit(1)
+
+          link_re = re.compile(r'\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)')
+          href_re = re.compile(r'href="([^"#]+)(?:#[^"]*)?"')
+          broken = []
+
+          for md in sorted(pathlib.Path(".").rglob("*.md")):
+              if ".git" in md.parts or ".github" in md.parts:
+                  continue
+              text = md.read_text(encoding="utf-8")
+              targets = link_re.findall(text) + href_re.findall(text)
+              for raw in targets:
+                  target = raw.strip()
+                  if not target or target.startswith(("http://", "https://", "mailto:", "file://")):
+                      continue
+                  target = urllib.parse.unquote(target)
+                  resolved = (md.parent / target).resolve()
+                  if not resolved.exists():
+                      broken.append(f"{md}: broken link -> {raw}")
+
+          if broken:
+              print("\n".join(broken), file=sys.stderr)
+              sys.exit(1)
+          print("All community health files and internal Markdown links are valid.")
+          EOF

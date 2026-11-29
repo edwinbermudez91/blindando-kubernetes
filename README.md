@@ -6,6 +6,7 @@
 [![Envoy Gateway](https://img.shields.io/badge/Gateway_API-Envoy_Gateway-F8C517?style=for-the-badge&logo=envoyproxy&logoColor=black)](./01-gateway-api/README.md)
 [![Trivy & Falco](https://img.shields.io/badge/SecOps-Trivy_•_Falco_•_Sealed_Secrets-D32F2F?style=for-the-badge&logo=aquasecurity&logoColor=white)](./03-trivy-k8s/README.md)
 [![Observabilidad](https://img.shields.io/badge/Observabilidad-Prometheus_&_Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)](./09-monitoring-prometheus-grafana/README.md)
+[![CI Validation](https://github.com/edwinbermudez91/blindando-kubernetes/actions/workflows/ci.yml/badge.svg)](https://github.com/edwinbermudez91/blindando-kubernetes/actions/workflows/ci.yml)
 [![Instructor](https://img.shields.io/badge/Autor-Edwin_Bermúdez-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/edwin-bermudez-cuervo)
 [![License: MIT](https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge)](./LICENSE)
 
