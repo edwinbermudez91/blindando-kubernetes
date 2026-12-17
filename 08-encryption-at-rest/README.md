@@ -17,24 +17,19 @@ Este módulo cubre la configuración del cifrado de datos en reposo para los rec
 ## 🗺️ Flujo de Cifrado en Reposo (etcd)
 
 ```mermaid
-flowchart LR
-    subgraph Before["⚠️ Sin cifrado (Por defecto)"]
-        U1["👤 Secret plano"] -->|"Base64"| E1[("🗄️ etcd<br/>Legible con etcdctl")]
-    end
+flowchart TB
+    accTitle: Escritura de un Secret en etcd
+    A["kubectl create secret"] -->|"HTTPS"| B["kube-apiserver"]:::core
+    B -->|"Sin cifrado en reposo"| C["Escritura sin cifrar"] --> D["etcd · Contenido legible"]:::bad
+    B -->|"Con EncryptionConfiguration"| E["aescbc cifra los datos<br/>antes de escribir"] --> F["etcd · Contenido cifrado<br/>k8s:enc:aescbc:v1:…"]:::ok
 
-    subgraph After["🛡️ Con EncryptionConfiguration (aescbc)"]
-        U2["👤 kubectl create secret"] -->|"HTTPS"| API["⚙️ kube-apiserver<br/>(1. aescbc · 2. identity)"]
-        API -->|"Cifra antes de guardar<br/>k8s:enc:aescbc:v1:key1:..."| E2[("🔐 etcd<br/>Ilegible sin la llave")]
-    end
-
-    style Before fill:#fef2f2,stroke:#dc2626,color:#7f1d1d
-    style After fill:#f0fdf4,stroke:#16a34a,color:#14532d
-    style U1 fill:#d97706,color:#fff
-    style E1 fill:#dc2626,color:#fff
-    style U2 fill:#0284c7,color:#fff
-    style API fill:#7c3aed,color:#fff
-    style E2 fill:#16a34a,color:#fff
+    classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
+    classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
+    classDef bad fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d,stroke-width:1.5px
 ```
+
+Con `aescbc` primero e `identity` después, las nuevas escrituras se cifran. Los Secrets anteriores siguen siendo legibles y deben reescribirse para quedar cifrados.
 
 ---
 

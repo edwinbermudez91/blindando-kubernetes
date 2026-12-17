@@ -16,33 +16,17 @@
 ## 🗺️ Arquitectura de Escaneo (CLI vs Operator)
 
 ```mermaid
-flowchart LR
-    subgraph Admission["🚧 Control de Admisión (Antes de desplegar)"]
-        KYV["🛡️ Kyverno ClusterPolicy<br/>(image-policy.yaml)"] -->|"❌ Bloquea registros<br/>no autorizados"| DENY["🚫 Pod Rechazado"]
-        KYV -->|"✅ Imagen confiable +<br/>SecurityContext Hardened"| ALLOW["📦 Workload Permitido"]
-    end
+flowchart TB
+    accTitle: Escaneo de cargas
+    A["Kyverno · Audit<br/>Verifica el registro de la imagen"]:::note -->|"Registra infracciones sin bloquear"| B["Carga desplegada"]:::core
+    B -->|"Análisis puntual"| C["CLI · trivy k8s"] --> D["Informe en la terminal"]:::ok
+    B -->|"Análisis continuo"| E["Trivy Operator<br/>trivy-system"] --> F["VulnerabilityReport<br/>Vulnerabilidades"] --> G["Panel de Trivy<br/>Puerto 8900 o /trivy"]:::ok
+    E --> H["ConfigAuditReport<br/>Configuración"] --> G
 
-    subgraph Auto["🔄 Escaneo Continuo (Namespace: trivy-system)"]
-        OP["🔍 Trivy Operator"] -->|"CVEs"| VR["📄 VulnerabilityReport"]
-        OP -->|"Rego"| CAR["📋 ConfigAuditReport"]
-        VR & CAR --> DASH["📊 Trivy Dashboard<br/>(:8900 o /trivy)"]
-    end
-
-    subgraph Manual["💻 Bajo Demanda (Local)"]
-        CLI["⌨️ trivy k8s<br/>(CLI)"] --> R1["📑 Reporte terminal"]
-    end
-
-    ALLOW -->|"Escaneado continuamente"| OP
-
-    style Admission fill:#fffbeb,stroke:#d97706,color:#78350f
-    style Auto fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95
-    style Manual fill:#eff6ff,stroke:#0284c7,color:#1e3a8a
-    style KYV fill:#d97706,color:#fff
-    style DENY fill:#dc2626,color:#fff
-    style ALLOW fill:#16a34a,color:#fff
-    style OP fill:#7c3aed,color:#fff
-    style DASH fill:#16a34a,color:#fff
-    style CLI fill:#0284c7,color:#fff
+    classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
+    classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
+    classDef note fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-width:1.5px
 ```
 
 ---

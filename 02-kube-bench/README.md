@@ -15,32 +15,18 @@ En este laboratorio ejecutarás **kube-bench** como un Job dentro del clúster p
 ## 🗺️ Flujo de Auditoría CIS
 
 ```mermaid
-flowchart LR
-    subgraph Cluster["☸️ Namespace: security-lab"]
-        JOB["📋 Job: kube-bench<br/>(Toleration Control-Plane · hostPID)"]
-    end
+flowchart TB
+    accTitle: Auditoría del nodo
+    A["Job · kube-bench<br/>Acceso a procesos con hostPID"] -->|"hostPath de solo lectura"| B["Configuración del nodo<br/>Kubernetes, kubelet y etcd"] --> C["Evaluación de controles CIS"]:::core
+    C --> D["PASS<br/>Cumple el control"]:::ok
+    C --> E["WARN<br/>Revisar manualmente"]:::note
+    C --> F["FAIL<br/>Corregir y repetir la prueba"]:::bad
 
-    subgraph Host["🖥️ Nodo Host (Control Plane / Worker)"]
-        FILES["📂 Archivos del Clúster (Solo Lectura)<br/>/etc/kubernetes · /var/lib/etcd · kubelet"]
-    end
-
-    subgraph Report["📊 Resultado CIS Benchmark"]
-        direction TB
-        P["✅ [PASS] Configuración segura"]
-        W["⚠️ [WARN] Revisar manualmente"]
-        F["❌ [FAIL] Brecha ➔ Aplicar Hardening"]
-    end
-
-    JOB -->|"Monta hostPath (RO)"| FILES
-    FILES -->|"Audita controles CIS"| Report
-
-    style Cluster fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
-    style Host fill:#f8fafc,stroke:#475569,color:#0f172a
-    style Report fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
-    style JOB fill:#0284c7,color:#fff
-    style P fill:#16a34a,color:#fff
-    style W fill:#d97706,color:#fff
-    style F fill:#dc2626,color:#fff
+    classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
+    classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
+    classDef bad fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d,stroke-width:1.5px
+    classDef note fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-width:1.5px
 ```
 
 ## Pasos

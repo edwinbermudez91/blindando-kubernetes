@@ -27,30 +27,19 @@
 ### Arquitectura y Separación de Roles
 
 ```mermaid
-flowchart LR
-    Client["🌐 Cliente HTTP"] -->|"Tráfico (NodePort)"| EP
+flowchart TB
+    accTitle: Tráfico y configuración de Gateway API
+    A["Cliente HTTP"] -->|"NodePort"| B["Proxy Envoy<br/>HTTP · puerto 80"]:::core -->|"Ruta /"| C["Service · demo-app<br/>Puerto 80"] --> D["Pod · demo-app<br/>NGINX"]:::ok
+    E["GatewayClass · eg"] -.-> F["Gateway · gateway-lab<br/>envoy-gateway-system"] -.->|"Configura"| B
+    G["HTTPRoute · demo-app-route<br/>demo-app"] -.->|"Se vincula a"| F
+    G -.->|"Selecciona"| C
 
-    subgraph Infra["🏢 Namespace: envoy-gateway-system (Plataforma)"]
-        direction TB
-        GC["📜 GatewayClass: eg<br/>(Controlador Envoy)"] -->|"Gestiona"| GW["🚪 Gateway: gateway-lab<br/>(Puerto 80 · allowedRoutes: All)"]
-        EP["⚡ EnvoyProxy Pod/Svc<br/>(Data Plane · NodePort)"] --- GW
-    end
-
-    subgraph App["🚀 Namespace: demo-app (Aplicación)"]
-        direction TB
-        HR["🔀 HTTPRoute: demo-app-route<br/>(Path: /)"] -->|"Enruta"| SVC["🔌 Service: demo-app<br/>(ClusterIP)"]
-        SVC --> POD["🛡️ Pod: demo-app<br/>(Nginx Hardened)"]
-    end
-
-    GW -->|"Acepta ruta<br/>Cross-Namespace"| HR
-
-    style Infra fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
-    style App fill:#f0fdf4,stroke:#16a34a,color:#14532d
-    style Client fill:#475569,color:#fff
-    style GW fill:#2563eb,color:#fff
-    style EP fill:#1d4ed8,color:#fff
-    style HR fill:#16a34a,color:#fff
+    classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
+    classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
 ```
+
+Las líneas continuas siguen la petición HTTP. Las discontinuas indican relaciones de configuración.
 
 ---
 

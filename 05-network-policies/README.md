@@ -16,18 +16,21 @@
 ## 🗺️ Aislamiento Zero Trust con NetworkPolicies
 
 ```mermaid
-flowchart LR
-    subgraph NS["🚧 Namespace: security-lab (Política base: default-deny-all)"]
-        direction LR
-        FE["🟢 Pod: frontend<br/>(label: app=frontend)"] -->|"✅ Permitido (allow-frontend)<br/>Puerto TCP 8080"| BE["🔵 Pod: backend<br/>(label: app=backend)"]
-        ATT["🔴 Pod: attacker<br/>(Sin etiqueta autorizada)"] -->|"❌ Drop silencioso (Timeout)<br/>Bloqueado por CNI"| BE
-    end
+flowchart TB
+    accTitle: Acceso al backend con las dos políticas activas
+    A["Pod · frontend<br/>app=frontend"] --> B["backend-svc · puerto 80"]
+    C["Pod · attacker"] --> B
+    B --> D{"¿Origen con app=frontend<br/>y destino TCP 8080?"}:::core
+    D -->|"Sí"| E["Permitido<br/>Pod con app=backend"]:::ok
+    D -->|"No"| F["Bloqueado<br/>La conexión expira"]:::bad
 
-    style NS fill:#f8fafc,stroke:#334155,color:#0f172a
-    style FE fill:#16a34a,color:#fff
-    style BE fill:#0284c7,color:#fff
-    style ATT fill:#dc2626,color:#fff
+    classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
+    classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
+    classDef bad fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d,stroke-width:1.5px
 ```
+
+`backend-deny-all` aísla la entrada a los pods del backend. `backend-allow-frontend` permite el tráfico del frontend en el mismo namespace hacia el puerto 8080.
 
 ---
 

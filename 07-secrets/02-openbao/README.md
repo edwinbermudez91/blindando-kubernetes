@@ -9,35 +9,20 @@ En esta segunda parte del **Lab 07** aprenderás un enfoque completamente distin
 ## 🗺️ Arquitectura del Laboratorio (Frontend + Backend + API)
 
 ```mermaid
-flowchart LR
-    User["🌐 Navegador<br/>(localhost:8081)"] -->|"port-forward :8081"| FE
+flowchart TB
+    accTitle: Peticiones HTTP y permisos en OpenBao
+    A["Navegador · localhost:8081"] -->|"port-forward"| B["Frontend · frontend-sa<br/>Sin acceso a OpenBao"] -->|"/api/status"| C["Backend · backend-sa"]:::core -->|"X-API-Key"| D["API · api-sa"]:::core
+    C -.->|"backend-policy"| E["Lectura del backend<br/>secret/data/app/backend"]:::ok
+    C -.-> F["403 · Acceso denegado<br/>secret/data/app/api"]:::bad
+    D -.->|"api-policy"| G["Lectura de la API<br/>secret/data/app/api"]:::ok
 
-    subgraph APP["📦 Namespace: demo-openbao (❌ 0 Secrets en etcd)"]
-        direction TB
-        FE["🖥️ Frontend (nginx)<br/>SA: frontend-sa<br/>Sin acceso a OpenBao"] -->|"/api/status"| BE["⚙️ Backend (python + vault-agent)<br/>SA: backend-sa<br/>⚡ /vault/secrets/config (tmpfs RAM)"]
-        BE -->|"Header: X-API-Key"| API["🗄️ API (python + vault-agent)<br/>SA: api-sa<br/>⚡ /vault/secrets/config (tmpfs RAM)"]
-    end
-
-    subgraph BAO_NS["🏦 Namespace: openbao"]
-        BAO["🛡️ OpenBao Server<br/>+ Agent Injector"]
-        P_BE["📜 backend-policy<br/>secret/data/app/backend"]
-        P_API["📜 api-policy<br/>secret/data/app/api"]
-        BAO --- P_BE
-        BAO --- P_API
-    end
-
-    P_BE -->|"JWT K8s Auth (Solo lectura)"| BE
-    P_API -->|"JWT K8s Auth (Solo lectura)"| API
-    BE -.->|"❌ 403 Permission Denied"| P_API
-
-    style APP fill:#f8fafc,stroke:#334155,color:#0f172a
-    style BAO_NS fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
-    style User fill:#475569,color:#fff
-    style FE fill:#0284c7,color:#fff
-    style BE fill:#7c3aed,color:#fff
-    style API fill:#16a34a,color:#fff
-    style BAO fill:#0f172a,color:#fff
+    classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
+    classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
+    classDef bad fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d,stroke-width:1.5px
 ```
+
+Las líneas continuas siguen la petición HTTP. Las discontinuas muestran los permisos en OpenBao. En cada pod autorizado, el agente usa el JWT de su cuenta y escribe el secreto en `/vault/secrets/config` sobre `tmpfs`.
 
 **Regla de mínimo privilegio aplicada:**
 - **Frontend (`frontend-sa`):** no tiene anotaciones de OpenBao; **no accede a ningún secreto**.

@@ -18,24 +18,17 @@ Para hacer este laboratorio más realista y de nivel profesional, **diseñaremos
 ## 🗺️ Arquitectura de Detección en Tiempo de Ejecución
 
 ```mermaid
-flowchart LR
-    subgraph Host["🐧 Nodo Linux (Kernel)"]
-        POD["🐳 Pod Simulador<br/>(xmrig / stratum+tcp)"] -->|"Syscall execve"| KERNEL["⚡ Kernel eBPF Probe"]
-    end
+flowchart TB
+    accTitle: Detección de minería en contenedores
+    A["El simulador inicia un proceso<br/>en un contenedor"] -->|"execve"| B["Sonda eBPF del nodo"] --> C{"Falco · DaemonSet<br/>¿Nombre de minero conocido<br/>o comando con stratum+tcp?"}:::core
+    C -->|"No"| D["Esta regla no genera alerta"]
+    C -->|"Sí"| E["Alerta CRITICAL<br/>Pod, usuario y comando"]:::bad
+    E --> F["Registro de Falco<br/>kubectl logs"]
+    E -->|"Webhook JSON"| G["Falcosidekick"] --> H["Falcosidekick UI<br/>Puerto 2802 o /falco"]
 
-    subgraph FalcoNS["🦅 Namespace: falco"]
-        KERNEL -->|"Eventos en vivo"| FALCO["🛡️ Falco DaemonSet<br/>(custom-miner-rules.yaml)"]
-        FALCO -->|"Prioridad CRITICAL"| LOGS["📜 kubectl logs<br/>(Alerta en consola)"]
-        FALCO -->|"Webhook JSON"| UI["📊 Falcosidekick UI<br/>(:2802 o Gateway /falco)"]
-    end
-
-    style Host fill:#fef2f2,stroke:#dc2626,color:#7f1d1d
-    style FalcoNS fill:#eff6ff,stroke:#0284c7,color:#1e3a8a
-    style POD fill:#dc2626,color:#fff
-    style KERNEL fill:#475569,color:#fff
-    style FALCO fill:#0284c7,color:#fff
-    style LOGS fill:#d97706,color:#fff
-    style UI fill:#16a34a,color:#fff
+    classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
+    classDef bad fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d,stroke-width:1.5px
 ```
 
 ---

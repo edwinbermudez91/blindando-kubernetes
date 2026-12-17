@@ -16,27 +16,15 @@ Por defecto, los objetos `Secret` de Kubernetes solo están codificados en **Bas
 | **Caso de uso ideal** | Repos GitOps simples (Argo CD / Flux) sin infraestructura extra de Vault | Microservicios (`Frontend + Backend + API`), mínimo privilegio estricto y cumplimiento CKS |
 
 ```mermaid
-flowchart LR
-    subgraph S1["🔐 Enfoque 1: Sealed Secrets (GitOps estático)"]
-        direction LR
-        GIT["📄 YAML cifrado<br/>(SealedSecret en Git)"] -->|"kubectl apply"| CTRL["⚙️ Controller"]
-        CTRL -->|"Descifra"| ETCD["💾 Secret en etcd<br/>(Base64)"]
-        ETCD -->|"Env / Volume"| POD1["📦 Pod"]
-    end
+flowchart TB
+    accTitle: Entrega de secretos
+    A["SealedSecret cifrado en Git"] -->|"kubectl apply"| B["El controlador descifra los datos"]:::core --> C["Secret de Kubernetes<br/>Persistido en etcd"]:::note --> D["El pod lee una variable<br/>o un volumen"]:::ok
+    E["JWT de la cuenta del pod"] -->|"Autenticación de Kubernetes"| F["OpenBao valida la identidad<br/>y los permisos de lectura"]:::core --> G["El agente escribe en memoria<br/>/vault/secrets/config"] --> H["La aplicación lee el archivo"]:::ok
 
-    subgraph S2["🛡️ Enfoque 2: OpenBao (Zero Static Secrets)"]
-        direction LR
-        SA["🪪 ServiceAccount<br/>(JWT del Pod)"] -->|"Auth K8s"| BAO["🏦 OpenBao<br/>(Políticas por ruta)"]
-        BAO -->|"Sidecar Injector"| RAM["⚡ tmpfs en RAM<br/>(/vault/secrets/config)"]
-        RAM -->|"Lectura directa"| POD2["📦 Pod<br/>(❌ 0 Secrets en etcd)"]
-    end
-
-    style S1 fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
-    style S2 fill:#f0fdf4,stroke:#16a34a,color:#14532d
-    style ETCD fill:#d97706,color:#fff
-    style RAM fill:#16a34a,color:#fff
-    style BAO fill:#0f172a,color:#fff
-    style GIT fill:#0284c7,color:#fff
+    classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
+    classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
+    classDef note fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-width:1.5px
 ```
 
 ---

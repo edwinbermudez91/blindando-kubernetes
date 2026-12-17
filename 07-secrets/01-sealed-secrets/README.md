@@ -9,25 +9,23 @@ El problema: Los **Secrets** estándar de Kubernetes solo están codificados en 
 ## 🗺️ Flujo de Cifrado y Scopes
 
 ```mermaid
-flowchart LR
-    subgraph Local["💻 Máquina Local / GitOps"]
-        RAW["Secret plano<br/>(Base64 - NO seguro)"] -->|"kubeseal + Llave Pública<br/>(--format=yaml)"| SS["SealedSecret<br/>(Cifrado - Seguro para Git)"]
-        SS -->|"Scope: strict (default)"| S1["Mismo Namespace + Nombre"]
-        SS -->|"Scope: namespace-wide"| S2["Mismo Namespace (cualquier Nombre)"]
-        SS -->|"Scope: cluster-wide"| S3["Cualquier Namespace y Nombre"]
-    end
+flowchart TB
+    accTitle: Cifrado local y descifrado en el clúster
+    A["Secret local sin cifrar<br/>Excluir de Git"]:::note -->|"kubeseal · clave pública"| B["SealedSecret cifrado<br/>Se puede versionar en Git"]:::core -->|"kubectl apply"| C["Controlador de Sealed Secrets<br/>Valida el alcance y usa la clave privada"] -->|"Descifrado correcto"| D["Secret de Kubernetes"]:::ok
 
-    subgraph Cluster["☸️ Clúster Kubernetes"]
-        CTRL["Sealed Secrets Controller<br/>(Llave Privada)"] -->|"Descifra"| SEC["Secret nativo de K8s"]
-    end
-
-    SS -->|"kubectl apply"| CTRL
-
-    style RAW fill:#dc2626,color:#fff
-    style SS fill:#0284c7,color:#fff
-    style CTRL fill:#7c3aed,color:#fff
-    style SEC fill:#16a34a,color:#fff
+    classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
+    classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
+    classDef note fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-width:1.5px
 ```
+
+El alcance elegido al cifrar determina dónde puede descifrarse el recurso.
+
+| Alcance | Namespace | Nombre del Secret |
+| --- | --- | --- |
+| `strict` (predeterminado) | Original | Original |
+| `namespace-wide` | Original | Cualquiera |
+| `cluster-wide` | Cualquiera | Cualquiera |
 
 ---
 

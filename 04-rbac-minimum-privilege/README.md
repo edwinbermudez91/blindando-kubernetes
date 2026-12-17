@@ -16,27 +16,19 @@
 ## 🗺️ Modelo RBAC y Hardening de Tokens
 
 ```mermaid
-flowchart LR
-    subgraph RBAC["🔐 Control de Permisos (Namespace: security-lab)"]
-        SA["🪪 ServiceAccount: viewer"] -->|"RoleBinding"| ROLE["📜 Role: pod-reader<br/>(get, list, watch pods)"]
-        ROLE -->|"✅ Permitido"| GET["kubectl get pods"]
-        ROLE -->|"❌ 403 Forbidden"| DEL["kubectl delete / create"]
-    end
+flowchart TB
+    accTitle: Permisos en security-lab
+    A["ServiceAccount · viewer"] -->|"RoleBinding · ns-readonly-binding"| B["Role · ns-readonly<br/>Pods, Services y Deployments"]:::core
+    B --> C["Permitido<br/>get, list, watch"]:::ok
+    B --> D["Sin permiso en este rol<br/>create, delete"]:::bad
 
-    subgraph Hardening["🛡️ Protección contra Robo de Token"]
-        POD_BAD["⚠️ Pod estándar<br/>(Token montado en /var/run/...)"] -.->|"Riesgo si hay RCE"| SA
-        POD_OK["✅ Pod Hardened<br/>(automountServiceAccountToken: false)"] -->|"❌ Sin token en disco"| SAFE["Sin acceso al API Server"]
-    end
-
-    style RBAC fill:#eff6ff,stroke:#2563eb,color:#1e3a8a
-    style Hardening fill:#f0fdf4,stroke:#16a34a,color:#14532d
-    style SA fill:#0284c7,color:#fff
-    style ROLE fill:#7c3aed,color:#fff
-    style GET fill:#16a34a,color:#fff
-    style DEL fill:#dc2626,color:#fff
-    style POD_BAD fill:#d97706,color:#fff
-    style POD_OK fill:#0f766e,color:#fff
+    classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
+    classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
+    classDef bad fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d,stroke-width:1.5px
 ```
+
+El rol define qué puede hacer `viewer`. Configurar `automountServiceAccountToken: false` evita el montaje automático del token en el pod y conserva los permisos de la cuenta.
 
 ---
 
