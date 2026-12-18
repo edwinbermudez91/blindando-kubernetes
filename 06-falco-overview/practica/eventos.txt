@@ -1,0 +1,4 @@
+10:01:02 Critical ALERTA CRITICA: (usuario=root pod=crypto-miner-abc namespaces=security-lab proc=xmrig comando=simulado contenedor=abc)
+10:01:12 Critical ALERTA CRITICA: (usuario=root pod=crypto-miner-abc namespaces=security-lab proc=xmrig comando=simulado contenedor=abc)
+10:01:15 Critical ALERTA CRITICA: (usuario=root pod=otro-abc namespaces=otro proc=xmrig comando=simulado contenedor=def)
+10:01:20 Warning Reintento de descarga de una imagen

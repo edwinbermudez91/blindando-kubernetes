@@ -2,6 +2,8 @@
 
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-04`, comprueba con `make test-04` y al terminar usa `make clean-04`.
 
+**[Práctica ampliada · Separación de funciones y revocación](./practica/README.md)** · 15 min. Separa el equipo que observa aplicaciones del que revisa eventos y comprueba que la revocación no afecte a terceros.
+
 ¡Adéntrate en el mundo de la autorización en Kubernetes! 🧭 En este laboratorio pondremos en práctica el principio de **Mínimo Privilegio**. Crearás un **Role** con permisos estrictamente de solo lectura (`read-only`) para un namespace específico y lo asignarás a una **ServiceAccount** mediante un **RoleBinding**.
 
 ---

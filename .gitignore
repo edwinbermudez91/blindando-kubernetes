@@ -78,3 +78,8 @@ enc.yaml
 /.lab/
 __pycache__/
 /.venv/
+
+# Artefactos de las prácticas ampliadas
+/01-gateway-api/practica/tls-local/
+/03-trivy-k8s/practica/inventarios/
+/08-encryption-at-rest/practica/fases/

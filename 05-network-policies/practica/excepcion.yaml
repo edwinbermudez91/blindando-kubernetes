@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: frontend-salida-eco
+  namespace: security-lab
+spec:
+  podSelector:
+    matchLabels:
+      app: frontend
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: destino-lab05
+          podSelector:
+            matchLabels:
+              app: eco
+      ports:
+        - protocol: TCP
+          port: 8080

@@ -18,7 +18,8 @@ install_chart() {
 chart() {
   case "$1" in
     eg) install_chart eg envoy-gateway-system oci://docker.io/envoyproxy/gateway-helm v1.5.9 ;;
-    trivy-operator) install_chart trivy-operator trivy-system trivy-operator 0.38.1 --repo https://aquasecurity.github.io/helm-charts/ ;;
+    trivy-operator) install_chart trivy-operator trivy-system trivy-operator 0.38.1 --repo https://aquasecurity.github.io/helm-charts/ \
+      --set targetNamespaces=security-lab,operator.scanJobsConcurrentLimit=1,operator.scanJobTimeout=10m ;;
     falco) install_chart falco falco falco 9.2.2 --repo https://falcosecurity.github.io/charts -f "$root/06-falco-overview/falco-values.yaml" \
       --set falcosidekick.enabled=true,falcosidekick.webui.enabled=true,falcosidekick.webui.redis.storageEnabled=false ;;
     sealed-secrets-controller) install_chart sealed-secrets-controller kube-system sealed-secrets 2.22.0 --repo https://bitnami.github.io/sealed-secrets ;;
@@ -39,7 +40,7 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
   done
   if [[ ${1:-} == schemas ]]; then
     cd "$root"
-    git ls-files -z '0[1-9]*/*.yaml' ':!*values*.yaml' |
+    git ls-files --cached --others --exclude-standard -z '0[1-9]*/*.yaml' ':!*values*.yaml' |
       xargs -0 kubeconform -strict -summary -kubernetes-version 1.34.0 \
         -schema-location "$schema_dir/{{.ResourceKind}}-{{.ResourceAPIVersion}}.json" -schema-location default
   fi

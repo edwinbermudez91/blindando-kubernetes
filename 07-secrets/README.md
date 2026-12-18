@@ -2,6 +2,8 @@
 
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-07`, comprueba con `make test-07` y al terminar usa `make clean-07`. Requiere kubeseal.
 
+**[Práctica ampliada · Recuperación de Secrets y revocación de sesiones](./practica/README.md)** · 25 min. Compara qué sucede al retirar una credencial gestionada por un controlador y una sesión emitida por OpenBao.
+
 ¡Bienvenido al laboratorio de gestión de secretos en Kubernetes! 🚀  
 Por defecto, los objetos `Secret` de Kubernetes solo están codificados en **Base64** (no cifrados) y se almacenan en **`etcd`**. En este laboratorio aprenderás **dos enfoques complementarios** usados en entornos productivos, organizados paso a paso:
 

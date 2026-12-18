@@ -13,7 +13,7 @@ class SchemaLoader(getattr(yaml, 'CSafeLoader', yaml.SafeLoader)):
 # Las listas de operadores de Prometheus contienen el escalar '='.
 SchemaLoader.add_constructor('tag:yaml.org,2002:value', SchemaLoader.construct_scalar)
 output = Path(sys.argv[1])
-kinds = {'Gateway', 'GatewayClass', 'EnvoyProxy', 'HTTPRoute', 'ServiceMonitor', 'ClusterPolicy', 'SealedSecret'}
+kinds = {'Gateway', 'GatewayClass', 'EnvoyProxy', 'HTTPRoute', 'ServiceMonitor', 'ClusterPolicy', 'SealedSecret', 'PrometheusRule'}
 for block in re.split(r'^---\s*$', sys.stdin.read(), flags=re.MULTILINE):
     if not re.search(r'^kind: CustomResourceDefinition\s*$', block, re.MULTILINE):
         continue

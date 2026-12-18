@@ -2,7 +2,7 @@ PROFILE ?= kind
 export PROFILE
 .PHONY: help doctor cluster-up bootstrap status cluster-down validate lab-08
 help:
-	@echo 'make doctor | cluster-up | bootstrap | status | validate | charts | schemas | cluster-down'
+	@echo 'make doctor | cluster-up | bootstrap | status | validate | practicas | charts | schemas | cluster-down'
 	@echo 'make lab-05 | test-05 | clean-05  (01 a 09)'
 doctor bootstrap status:
 	@./scripts/setup.sh $@
@@ -28,3 +28,8 @@ charts:
 .PHONY: schemas
 schemas:
 	@bash scripts/charts.sh schemas
+
+
+.PHONY: practicas
+practicas:
+	@python3 -m unittest discover -s tests -p 'test_practicas.py' -v

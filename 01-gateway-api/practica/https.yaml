@@ -1,0 +1,82 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: acceso-tls
+  namespace: envoy-gateway-system
+spec:
+  gatewayClassName: eg
+  listeners:
+    - name: http
+      hostname: demo.lab.test
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same
+    - name: https
+      hostname: demo.lab.test
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: demo-lab-tls
+            kind: Secret
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: demo-app
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: redirigir-a-https
+  namespace: envoy-gateway-system
+spec:
+  parentRefs:
+    - name: acceso-tls
+      sectionName: http
+  hostnames: [demo.lab.test]
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            port: 443
+            statusCode: 301
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: demo-https
+  namespace: demo-app
+spec:
+  parentRefs:
+    - name: acceso-tls
+      namespace: envoy-gateway-system
+      sectionName: https
+  hostnames: [demo.lab.test]
+  rules:
+    - backendRefs:
+        - name: demo-app
+          port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: origen-no-autorizado
+  namespace: envoy-gateway-system
+spec:
+  parentRefs:
+    - name: acceso-tls
+      sectionName: https
+  hostnames: [demo.lab.test]
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /otra

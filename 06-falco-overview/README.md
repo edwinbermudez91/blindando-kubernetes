@@ -2,6 +2,8 @@
 
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-06`, comprueba con `make test-06` y al terminar usa `make clean-06`.
 
+**[Práctica ampliada · Clasificar alertas y verificar la contención](./practica/README.md)** · 20 min. Distingue varias ejecuciones de un mismo proceso de incidentes independientes y comprueba el cese de actividad.
+
 ¡Llegamos a la fase de monitoreo de seguridad en tiempo real! 🚨 En este laboratorio utilizaremos **Falco**, considerado la "Cámara de Seguridad" de Kubernetes. Falco analiza las llamadas al sistema (syscalls) a nivel del kernel de Linux en tiempo real para detectar comportamientos anómalos o maliciosos en tus contenedores.
 
 Para hacer este laboratorio más realista y de nivel profesional, **diseñaremos y cargaremos una regla personalizada** en Falco capaz de detectar un contenedor malicioso que simula realizar actividades de minería de criptomonedas (Cryptomining) y conexión a un pool de minería usando el protocolo **Stratum**.

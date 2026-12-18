@@ -2,6 +2,8 @@
 
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-08`, comprueba con `make test-08` y al terminar usa `make clean-08`. Crea y retira un Kind independiente.
 
+**[Práctica ampliada · Rotación gradual de la clave de cifrado](./practica/README.md)** · 35 min. Ensaya una rotación manteniendo la capacidad de leer los datos escritos con la clave anterior.
+
 Este módulo cubre la configuración del cifrado de datos en reposo para los recursos almacenados en la API de Kubernetes (como los Secrets), basándose en la [documentación oficial de Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/).
 
 ## Conceptos Clave

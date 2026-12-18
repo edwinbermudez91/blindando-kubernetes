@@ -1,0 +1,22 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: lab09-trivy
+  namespace: monitoring
+  labels:
+    release: kube-prometheus
+spec:
+  groups:
+    - name: lab09.trivy
+      interval: 30s
+      rules:
+        - alert: TrivySinMetricas
+          expr: |
+            (max(up{namespace="trivy-system",service="trivy-operator"}) or vector(0)) == 0
+          for: 2m
+          labels:
+            severity: warning
+            lab: "09"
+          annotations:
+            summary: "Trivy lleva dos minutos sin un destino disponible"
+            description: "Comprueba el operador, el ServiceMonitor y los destinos de Prometheus."

@@ -1,0 +1,31 @@
+{
+  "title": "Seguridad · Cobertura de Trivy",
+  "uid": "lab09-trivy",
+  "schemaVersion": 39,
+  "tags": ["seguridad", "lab09"],
+  "refresh": "30s",
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Destinos disponibles",
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "sum(up{namespace=\"trivy-system\",service=\"trivy-operator\"}) or vector(0)", "instant": true}],
+      "fieldConfig": {"defaults": {"thresholds": {"mode": "absolute", "steps": [{"color":"red","value":null},{"color":"green","value":1}]}}, "overrides": []}
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Disponibilidad por destino",
+      "gridPos": {"x": 8, "y": 0, "w": 16, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "up{namespace=\"trivy-system\",service=\"trivy-operator\"}", "legendFormat": "{{instance}}"}],
+      "fieldConfig": {"defaults": {"min": 0, "max": 1, "unit": "percentunit"}, "overrides": []}
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Vulnerabilidades reportadas por severidad",
+      "gridPos": {"x": 0, "y": 7, "w": 24, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "sum by (severity) (trivy_image_vulnerabilities)", "legendFormat": "{{severity}}"}],
+      "fieldConfig": {"defaults": {"min": 0, "decimals": 0}, "overrides": []}
+    }
+  ]
+}

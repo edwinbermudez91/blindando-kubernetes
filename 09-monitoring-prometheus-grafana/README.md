@@ -2,6 +2,8 @@
 
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-09`, comprueba con `make test-09` y al terminar usa `make clean-09`. Requiere `make lab-03`.
 
+**[Práctica ampliada · De una métrica ausente a una alerta verificable](./practica/README.md)** · 25 min. Distingue un operador sin métricas de una aplicación sin vulnerabilidades notificadas.
+
 ¡Bienvenido al laboratorio final de observabilidad! En este módulo aprenderás a instalar el estándar de la industria para monitoreo en Kubernetes: **kube-prometheus-stack**. Este conjunto de herramientas extrae y grafica automáticamente las métricas de todos tus nodos y pods. Además, integraremos los resultados de seguridad del **Lab 03 (Trivy)** para tener un único dashboard que combine rendimiento y seguridad.
 
 ---

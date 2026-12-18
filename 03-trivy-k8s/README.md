@@ -2,6 +2,8 @@
 
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-03`, comprueba con `make test-03` y al terminar usa `make clean-03`.
 
+**[Práctica ampliada · Inventario de imágenes y admisión progresiva](./practica/README.md)** · 30 min. Compara las bibliotecas de dos imágenes y verifica la diferencia entre avisar y denegar una creación de Pod.
+
 ¡Bienvenido al laboratorio de escaneo de vulnerabilidades y configuraciones! 🚀 En este laboratorio aprenderás a utilizar **Trivy**, una potente herramienta open-source, para escanear tu clúster de Kubernetes y un Deployment de prueba. El objetivo es identificar vulnerabilidades de software y malas prácticas de configuración (misconfigurations) antes de que un atacante pueda explotarlas.
 
 ---
@@ -51,6 +53,8 @@ Antes de comenzar, asegúrate de tener lo siguiente:
 
 ### Instalación de Trivy Operator
 Trivy Operator se ejecuta de forma continua en tu clúster para encontrar vulnerabilidades y malas configuraciones de forma automática, generando Custom Resources (CRDs) con los resultados. Puedes revisar su [documentación oficial aquí](https://github.com/aquasecurity/trivy-operator).
+
+La ruta Make limita los escaneos de cargas a `security-lab` y a un Job simultáneo para reducir el consumo local. El comando manual siguiente conserva el alcance general del operador. Elige una sola ruta.
 
 Para instalarlo usando Helm:
 ```bash

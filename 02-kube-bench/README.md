@@ -2,6 +2,8 @@
 
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-02`, comprueba con `make test-02` y al terminar usa `make clean-02`.
 
+**[Práctica ampliada · Comparación de auditorías CIS](./practica/README.md)** · 20 min. Determina qué controles cambiaron aunque dos informes tengan el mismo número de fallos.
+
 ## ¿Qué es kube-bench?
 
 [kube-bench](https://github.com/aquasecurity/kube-bench) es una herramienta de código abierto desarrollada por Aqua Security que comprueba si Kubernetes está desplegado de forma segura según las directrices de seguridad documentadas en el **CIS (Center for Internet Security) Kubernetes Benchmark**.

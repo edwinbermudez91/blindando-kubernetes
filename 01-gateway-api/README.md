@@ -2,6 +2,8 @@
 
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-01`, comprueba con `make test-01` y al terminar usa `make clean-01`.
 
+**[Práctica ampliada · HTTPS y límites entre equipos](./practica/README.md)** · 25 min. Demuestra que solo demo-app puede publicar contenido por HTTPS mientras la plataforma conserva el control de la redirección.
+
 ¡Bienvenido al laboratorio de **Gateway API**! 🚀 En este módulo aprenderás a instalar y configurar **Kubernetes Gateway API**, la evolución oficial del recurso `Ingress`. Esta API permite gestionar el tráfico de entrada al clúster de forma estandarizada, segura y con una clara separación de responsabilidades entre equipos de plataforma y de aplicación.
 
 ---

@@ -1,0 +1,3 @@
+[PASS] 1.2.1 Control A
+[FAIL] 1.2.2 Control B
+[WARN] 1.2.3 Control C

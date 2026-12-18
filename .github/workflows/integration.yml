@@ -29,6 +29,26 @@ jobs:
           python3 -m pip install PyYAML
           make validate
           make doctor
+      - name: Generar SBOM y comparar imágenes del 03
+        if: matrix.lab == '03'
+        run: |
+          archive="$RUNNER_TEMP/trivy.tar.gz"
+          curl -fsSL --retry 3 https://github.com/aquasecurity/trivy/releases/download/v0.70.0/trivy_0.70.0_Linux-64bit.tar.gz -o "$archive"
+          echo "8b4376d5d6befe5c24d503f10ff136d9e0c49f9127a4279fd110b727929a5aa9  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" trivy
+          export PATH="$RUNNER_TEMP:$PATH"
+          03-trivy-k8s/practica/sbom.sh "$RUNNER_TEMP/inventarios"
+          for sbom in "$RUNNER_TEMP"/inventarios/*.cdx.json; do
+            trivy sbom --severity HIGH,CRITICAL --format table "$sbom"
+          done
+      - name: Evaluar los cinco escenarios de alertas del 09
+        if: matrix.lab == '09'
+        run: |
+          archive="$RUNNER_TEMP/prometheus.tar.gz"
+          curl -fsSL --retry 3 https://github.com/prometheus/prometheus/releases/download/v3.5.0/prometheus-3.5.0.linux-amd64.tar.gz -o "$archive"
+          echo "e811827af26d822afb09a4f28314f61b618b12cff5369835a67f674d8b46f39a  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" prometheus-3.5.0.linux-amd64/promtool
+          PATH="$RUNNER_TEMP/prometheus-3.5.0.linux-amd64:$PATH" python3 09-monitoring-prometheus-grafana/practica/probar-alerta.py
       - name: Instalar kubeseal para el laboratorio 07
         if: matrix.lab == '07'
         run: |

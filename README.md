@@ -47,6 +47,12 @@ make cluster-down
 
 El perfil predeterminado usa Kind y Calico. Cada laboratorio tiene objetivos `lab-NN`, `test-NN` y `clean-NN`. El 08 usa un Kind independiente que se retira con `make clean-08`. Para monitorización, inicia el 03 antes del 09 y limpia en orden inverso.
 
+### [Nueve prácticas de profundización](./docs/practicas.md)
+
+Cada módulo incluye una ampliación con pruebas de contraste, un reto y criterios de evaluación. Completa la ampliación antes de retirar el entorno base. Los ejercicios 02, 06, 08 y 09 incluyen casos que puedes probar sin clúster.
+
+[Resultados de validación de la fase 3](./docs/validacion-fase-3.md)
+
 ### Dependencias y limpieza
 
 Consulta los registros de [estabilización](./docs/validacion-fase-1.md) y [automatización](./docs/validacion-fase-2.md) para distinguir qué se comprobó contra Kubernetes y qué requiere operadores o un CNI específico.
