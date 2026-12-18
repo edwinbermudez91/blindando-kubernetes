@@ -14,7 +14,7 @@ class Dispatch(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
-        for folder in [Path("scripts"), *Path(".").glob("[01][0-9]-*")]:
+        for folder in [Path("scripts"), Path("proyectos"), *Path(".").glob("[01][0-9]-*")]:
             shutil.copytree(folder, self.root / folder.name, ignore=shutil.ignore_patterns('sealed-*.yaml'))
         shutil.copy('Makefile', self.root)
         self.env = dict(os.environ, PATH=f'{self.root}:{os.environ["PATH"]}', PROFILE='kind')
@@ -42,6 +42,23 @@ for ((i=1; i<=$#; i++)); do
 done
 case "$*" in
   'config current-context') echo "kind-$(cat "$state/name")" ;;
+  'create -f - -o '*) grep -q 'name: proyecto-p' || exit 42; echo uid ;;
+  'get ns proyecto-'*) echo uid ;;
+  'auth can-i list pods -n proyecto-p1 '*)
+    if [[ -e $state/revoked ]]; then echo no; exit 1; fi
+    echo yes ;;
+  '-n proyecto-p1 delete rolebinding consulta') touch "$state/revoked" ;;
+  '-n proyecto-p1 apply -f proyectos/p1/acceso.yaml') rm -f "$state/revoked" ;;
+  '-n proyecto-p2 get pod api '*) echo 10.10.0.2 ;;
+  '-n proyecto-p2 label pod cliente acceso-') echo bloqueado > "$state/http" ;;
+  '-n proyecto-p2 label pod cliente acceso=autorizado'*) echo permitido > "$state/http" ;;
+  '-n proyecto-p2 exec cliente '*)
+    if [[ -e $state/fail && $(cat "$state/http") == bloqueado ]]; then exit 23; fi
+    cat "$state/http" ;;
+  '-n proyecto-p3 scale deploy/web --replicas=1') touch "$state/free" ;;
+  '-n proyecto-p3 scale deploy/web --replicas=2') rm -f "$state/free" ;;
+  '-n proyecto-p3 create --dry-run=server '*)
+    if [[ ! -e $state/free ]]; then echo 'exceeded quota: equipo'; exit 1; fi ;;
   'create -f namespace.yaml '*|'get ns lab-'*) echo uid ;;
   *'create --dry-run=server -f rechazado.yaml') echo 'violates PodSecurity'; exit 1 ;;
   *'create --dry-run=server -f exceso.yaml') echo 'exceeded quota: equipo'; exit 1 ;;
@@ -107,3 +124,20 @@ esac
         marker.write_text('previous-uid')
         self.make('clean-10', False)
         self.assertNotIn('delete namespace', (self.root / 'log').read_text())
+
+    def test_projects(self):
+        self.make('proyectos')
+        calls = (self.root / 'log').read_text()
+        for n in range(1, 4):
+            self.assertEqual(calls.count(f'delete ns proyecto-p{n} '), 1)
+        self.assertNotIn('delete ns security-lab', calls)
+
+    def test_project_failure_restores_access(self):
+        self.make('proyecto-p2')
+        state = self.root / '.lab/kind'
+        (state / 'fail').touch()
+        self.make('test-p2', False)
+        self.assertEqual((state / 'http').read_text().strip(), 'permitido')
+        (state / 'blindando-0123456789-p2').write_text('foreign')
+        self.make('clean-p2', False)
+        self.assertNotIn('delete ns proyecto-p2', (self.root / 'log').read_text())

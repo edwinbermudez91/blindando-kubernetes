@@ -108,3 +108,7 @@ El [workflow de integración](../.github/workflows/integration.yml) se inicia ma
 Si el inicio se interrumpe, consulta `kind get clusters` y el nombre en `.lab/kind/name`. Si se creó el kubeconfig y quedó registrada la identidad del nodo, reintenta `make cluster-up`. Si Kind retiró el nodo tras un fallo, reintenta el mismo comando. El script consulta Docker antes de descartar el estado incompleto. En equipos con pocos recursos termina el perfil principal antes de iniciar el 08. Nunca apuntes los scripts a tu kubeconfig habitual.
 
 [Volver al índice](../README.md) · [Continuar al 01](../01-gateway-api/README.md)
+
+## Proyectos integradores
+
+Con el entorno activo, sigue la [guía de los tres proyectos](../proyectos/README.md). No requieren conservar recursos de otros laboratorios.

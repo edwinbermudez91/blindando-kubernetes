@@ -40,7 +40,7 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
   done
   if [[ ${1:-} == schemas ]]; then
     cd "$root"
-    git ls-files --cached --others --exclude-standard -z '0[1-9]*/*.yaml' '1[0-3]*/*.yaml' ':!*values*.yaml' |
+    git ls-files --cached --others --exclude-standard -z '0[1-9]*/*.yaml' '1[0-3]*/*.yaml' 'proyectos/*/*.yaml' ':!*values*.yaml' |
       xargs -0 kubeconform -strict -summary -kubernetes-version 1.34.0 \
         -schema-location "$schema_dir/{{.ResourceKind}}-{{.ResourceAPIVersion}}.json" -schema-location default
   fi

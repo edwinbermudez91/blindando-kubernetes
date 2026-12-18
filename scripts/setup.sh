@@ -65,7 +65,7 @@ PY
     else
       minikube delete -p "$name"
     fi
-    rm -f "$state"/{name,node,uid,config,cni-installed,calico.yaml} "$state/$name"-0[1-9] "$state/$name"-1[0-3]
+    rm -f "$state"/{name,node,uid,config,cni-installed,calico.yaml} "$state/$name"-0[1-9] "$state/$name"-1[0-3] "$state/$name"-p[123]
     ;;
   *) die 'Usa doctor, up, bootstrap, status o down' ;;
 esac

@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api
+  labels: {app: api}
+spec:
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 2
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile: {type: RuntimeDefault}
+  containers:
+    - name: api
+      image: busybox:1.36.1
+      command: ["httpd", "-f", "-p", "8080", "-h", "/srv"]
+      readinessProbe:
+        httpGet: {path: /, port: 8080}
+        periodSeconds: 3
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities: {drop: ["ALL"]}
+      volumeMounts:
+        - {name: contenido, mountPath: /srv, readOnly: true}
+  volumes:
+    - name: contenido
+      configMap: {name: respuesta}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: respuesta
+data:
+  index.html: "pedido-42"

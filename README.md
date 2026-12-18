@@ -18,15 +18,15 @@ Este repositorio está diseñado como una guía interactiva y paso a paso de **D
 
 ---
 
-## 🏗️ Arquitectura de Defensa en Profundidad (Módulos 01 a 13)
+## 🏗️ Arquitectura de Defensa en Profundidad (Labs 00–13 + Proyectos P1–P3)
 
 <div align="center">
-  <img src="./assets/arquitectura-defensa.svg" width="100%" alt="Arquitectura de Defensa en Profundidad — 13 Módulos de Hardening de Blindando Kubernetes" />
+  <img src="./assets/arquitectura-defensa.svg" width="100%" alt="Arquitectura de Defensa en Profundidad — Labs 00 a 13 y Proyectos Integradores P1 a P3 de Blindando Kubernetes" />
 </div>
 
 ---
 
-## 📚 Ruta de Aprendizaje y Laboratorios (13 módulos)
+## 📚 Ruta de Aprendizaje y Laboratorios (14 módulos + 3 proyectos integradores)
 
 Usa un clúster desechable y comprueba el contexto con `kubectl config current-context`. Ejecuta cada guía desde su directorio. El laboratorio 08 requiere un entorno separado. Usa solo datos ficticios y evita exponer los paneles fuera de la red de pruebas.
 
@@ -45,41 +45,9 @@ make clean-05
 make cluster-down
 ```
 
-El perfil predeterminado usa Kind y Calico. Cada laboratorio tiene objetivos `lab-NN`, `test-NN` y `clean-NN`. El 08 usa un Kind independiente que se retira con `make clean-08`. Para monitorización, inicia el 03 antes del 09 y limpia en orden inverso.
+El perfil predeterminado usa Kind y Calico. Cada laboratorio tiene objetivos `lab-NN`, `test-NN` y `clean-NN`. El 08 usa un Kind independiente que se retira con `make clean-08`. Para monitorización, inicia el 03 antes del 09 y limpia en orden inverso (y conserva el Gateway del 01 si usas rutas opcionales en 03, 06 o 09).
 
-### [Nueve prácticas de profundización](./docs/practicas.md)
-
-Cada módulo del 01 al 09 incluye una ampliación con pruebas de contraste, un reto y criterios de evaluación. Completa la ampliación antes de retirar el entorno base. Los ejercicios 02, 06, 08 y 09 incluyen casos que puedes probar sin clúster.
-
-[Resultados de validación de la fase 3](./docs/validacion-fase-3.md)
-
-### Laboratorios independientes del 10 al 13
-
-Los cuatro módulos usan el entorno 00 y se pueden completar en cualquier orden. Reserva unos 75 minutos en total. Cada `make clean-NN` de esta serie elimina el namespace dedicado y su contenido. [Ver las pruebas de la fase 4](./docs/validacion-fase-4.md).
-
-### Dependencias y limpieza
-
-Consulta los registros de [estabilización](./docs/validacion-fase-1.md) y [automatización](./docs/validacion-fase-2.md) para distinguir qué se comprobó contra Kubernetes y qué requiere operadores o un CNI específico.
-
-**Ruta acumulativa.** Conserva el Gateway del 01 para las rutas opcionales de 03, 06 y 09. Conserva Trivy del 03 hasta terminar el 09. Al finalizar, retira primero el 09, luego las rutas y aplicaciones de 06 y 03 y finalmente el 01.
-
-**Ruta individual.** Prepara los requisitos de la tabla y limpia solo los recursos creados durante tu sesión. Omite las instrucciones opcionales que no hayas ejecutado. Si existen recursos con los mismos nombres, usa otro entorno. Los namespaces y CRD pueden estar compartidos y se conservan al limpiar.
-
-| Lab | Antes de empezar | Cómo comprobar el resultado |
-| --- | --- | --- |
-| 01 | Helm y permisos para instalar CRD | Ruta aceptada y respuesta HTTP de demo-app |
-| 02 | Nodo con etiqueta de plano de control y acceso a hostPID y hostPath | Job terminado e informe CIS |
-| 03 | Trivy CLI y Helm. Kyverno es opcional | Informes del operador en security-lab |
-| 04 | Permisos RBAC y de suplantación | viewer puede leer pods y no puede borrarlos |
-| 05 | CNI que aplique NetworkPolicy | Ambas conexiones funcionan al inicio y solo frontend al final |
-| 06 | Nodo Linux compatible con el driver de Falco | Evento CRITICAL del simulador en logs |
-| 07 | Helm y kubeseal para Sealed Secrets. OpenBao usa modo dev | Alcances comprobados y lectura cruzada denegada |
-| 08 | Clúster dedicado de un solo plano de control con etcd local | Prefijo de cifrado en etcd y lectura correcta por la API |
-| 09 | Operador del 03 activo en trivy-system | Target de Trivy en estado UP en Prometheus |
-| 10 | Entorno 00 con lab-10 libre | Admitido · Rechazado |
-| 11 | Entorno 00 con lab-11 libre | 50m disponibles · Supera 100m |
-| 12 | Entorno 00 con lab-12 libre | informes.lab · 600 s · Desactivado |
-| 13 | Entorno 00 con lab-13 libre | Una interrupción · Sin margen |
+> 💡 **Prácticas ampliadas y proyectos integradores:** los módulos `01`–`09` incluyen una carpeta `practica/` ([índice](./docs/practicas.md)). Al terminar los laboratorios, puedes ejecutar los tres escenarios integradores (**P1–P3**) con `make proyectos` ([guía y ficha de evidencia](./proyectos/README.md)).
 
 <table width="100%">
   <thead>
@@ -92,58 +60,64 @@ Consulta los registros de [estabilización](./docs/validacion-fase-1.md) y [auto
   </thead>
   <tbody>
     <tr>
+      <td><b>00 · Preparación del Entorno</b><br/><code>00-environment-setup/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Básico-16A34A?style=flat-square" alt="Básico" /><br/><sub>⏱️ ~10 min</sub></td>
+      <td>Clúster reproducible con <b>Kind + Calico</b>, guías para <b>Minikube</b> y <b>kubeadm</b>, y automatización vía <code>Makefile</code>.</td>
+      <td align="center"><a href="./00-environment-setup/README.md">⚙️ Guía</a><br/><sub><a href="./00-environment-setup">📂 Setup</a></sub></td>
+    </tr>
+    <tr>
       <td><b>01 · Kubernetes Gateway API</b><br/><code>01-gateway-api/</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~20 min</sub></td>
       <td>Tráfico de entrada con <b>Envoy Gateway</b>, <code>HTTPRoute</code> y separación de roles entre plataforma y apps.</td>
-      <td align="center"><a href="./01-gateway-api/README.md">📖 Guía</a><br/><sub><a href="./01-gateway-api/manifests">📂 YAMLs</a></sub></td>
+      <td align="center"><a href="./01-gateway-api/README.md">📖 Guía</a><br/><sub><a href="./01-gateway-api/practica/README.md">🧪 Práctica</a></sub></td>
     </tr>
     <tr>
       <td><b>02 · Auditoría CIS Benchmark</b><br/><code>02-kube-bench/</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Básico-16A34A?style=flat-square" alt="Básico" /><br/><sub>⏱️ ~15 min</sub></td>
       <td>Cumplimiento del plano de control y nodos con <b>kube-bench</b> (<code>[PASS]</code>, <code>[WARN]</code>, <code>[FAIL]</code>).</td>
-      <td align="center"><a href="./02-kube-bench/README.md">🛡️ Guía</a><br/><sub><a href="./02-kube-bench/kube-bench-job.yaml">📄 Job</a></sub></td>
+      <td align="center"><a href="./02-kube-bench/README.md">🛡️ Guía</a><br/><sub><a href="./02-kube-bench/practica/README.md">🧪 Práctica</a></sub></td>
     </tr>
     <tr>
       <td><b>03 · Escaneo &amp; Hardening</b><br/><code>03-trivy-k8s/</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~25 min</sub></td>
       <td>CVEs con <b>Trivy CLI &amp; Operator</b>, <code>securityContext</code> endurecido y políticas de registros confiables.</td>
-      <td align="center"><a href="./03-trivy-k8s/README.md">🔍 Guía</a><br/><sub><a href="./03-trivy-k8s">📂 YAMLs</a></sub></td>
+      <td align="center"><a href="./03-trivy-k8s/README.md">🔍 Guía</a><br/><sub><a href="./03-trivy-k8s/practica/README.md">🧪 Práctica</a></sub></td>
     </tr>
     <tr>
       <td><b>04 · RBAC y Mínimo Privilegio</b><br/><code>04-rbac-minimum-privilege/</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~20 min</sub></td>
       <td><code>Role</code>, <code>ClusterRole</code>, impersonación, simulación de robo de token y <code>automountServiceAccountToken: false</code>.</td>
-      <td align="center"><a href="./04-rbac-minimum-privilege/README.md">🔐 Guía</a><br/><sub><a href="./04-rbac-minimum-privilege">📂 YAMLs</a></sub></td>
+      <td align="center"><a href="./04-rbac-minimum-privilege/README.md">🔐 Guía</a><br/><sub><a href="./04-rbac-minimum-privilege/practica/README.md">🧪 Práctica</a></sub></td>
     </tr>
     <tr>
       <td><b>05 · NetworkPolicies Zero-Trust</b><br/><code>05-network-policies/</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~15 min</sub></td>
       <td>Aislamiento Pod-a-Pod con <code>backend-deny-all</code> y apertura controlada mediante <code>podSelector</code>.</td>
-      <td align="center"><a href="./05-network-policies/README.md">🕸️ Guía</a><br/><sub><a href="./05-network-policies">📂 YAMLs</a></sub></td>
+      <td align="center"><a href="./05-network-policies/README.md">🕸️ Guía</a><br/><sub><a href="./05-network-policies/practica/README.md">🧪 Práctica</a></sub></td>
     </tr>
     <tr>
       <td><b>06 · Detección en Runtime</b><br/><code>06-falco-overview/</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Avanzado-DC2626?style=flat-square" alt="Avanzado" /><br/><sub>⏱️ ~25 min</sub></td>
       <td>Inspección de <i>syscalls</i> en tiempo real con <b>Falco (eBPF)</b>, <b>Falcosidekick</b> y detección de crypto-miners.</td>
-      <td align="center"><a href="./06-falco-overview/README.md">🦅 Guía</a><br/><sub><a href="./06-falco-overview">📂 YAMLs</a></sub></td>
+      <td align="center"><a href="./06-falco-overview/README.md">🦅 Guía</a><br/><sub><a href="./06-falco-overview/practica/README.md">🧪 Práctica</a></sub></td>
     </tr>
     <tr>
       <td><b>07 · Gestión Segura de Secretos</b><br/><code>07-secrets/</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~40 min</sub></td>
       <td>Dos enfoques: <b>Sealed Secrets</b> (GitOps con <code>kubeseal</code>) y <b>OpenBao + Agent Injector</b> (credenciales de aplicación en <code>tmpfs</code>).</td>
-      <td align="center"><a href="./07-secrets/README.md">🔑 Guía</a><br/><sub><a href="./07-secrets">📂 Módulos</a></sub></td>
+      <td align="center"><a href="./07-secrets/README.md">🔑 Guía</a><br/><sub><a href="./07-secrets/practica/README.md">🧪 Práctica</a></sub></td>
     </tr>
     <tr>
       <td><b>08 · Cifrado en Reposo (etcd)</b><br/><code>08-encryption-at-rest/</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Avanzado-DC2626?style=flat-square" alt="Avanzado" /><br/><sub>⏱️ ~20 min</sub></td>
       <td>Protección criptográfica <code>aescbc</code> en <code>kube-apiserver</code> y verificación directa con <code>etcdctl</code>.</td>
-      <td align="center"><a href="./08-encryption-at-rest/README.md">🔒 Guía</a><br/><sub><a href="./08-encryption-at-rest">📂 Docs</a></sub></td>
+      <td align="center"><a href="./08-encryption-at-rest/README.md">🔒 Guía</a><br/><sub><a href="./08-encryption-at-rest/practica/README.md">🧪 Práctica</a></sub></td>
     </tr>
     <tr>
       <td><b>09 · Monitoreo de Seguridad</b><br/><code>09-monitoring-prometheus-grafana/</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~25 min</sub></td>
       <td><b>Prometheus</b>, <b>Grafana</b> y <code>ServiceMonitor</code> para visualizar CVEs de Trivy Operator en tiempo real.</td>
-      <td align="center"><a href="./09-monitoring-prometheus-grafana/README.md">📊 Guía</a><br/><sub><a href="./09-monitoring-prometheus-grafana">📂 YAMLs</a></sub></td>
+      <td align="center"><a href="./09-monitoring-prometheus-grafana/README.md">📊 Guía</a><br/><sub><a href="./09-monitoring-prometheus-grafana/practica/README.md">🧪 Práctica</a></sub></td>
     </tr>
     <tr>
       <td><b>10 · Pod Security Admission</b><br/><code>10-pod-security/</code></td>
@@ -169,12 +143,31 @@ Consulta los registros de [estabilización](./docs/validacion-fase-1.md) y [auto
       <td><code>PodDisruptionBudget</code> (<code>minAvailable</code>) y transición de <code>disruptionsAllowed</code> para mantenimientos seguros sin bloquear <code>drain</code>.</td>
       <td align="center"><a href="./13-disruption-budget/README.md">🔄 Guía</a><br/><sub><a href="./13-disruption-budget">📂 YAMLs</a></sub></td>
     </tr>
+    <tr>
+      <td><b>P1 · Acceso Temporal</b><br/><code>proyectos/p1/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Integrador-6366F1?style=flat-square" alt="Integrador" /><br/><sub>⏱️ ~25 min</sub></td>
+      <td>Escenario combinado de <b>RBAC</b>, <b>Pod Security Admission</b> y <b>tokens proyectados</b> (integra labs 04, 10 y 12).</td>
+      <td align="center"><a href="./proyectos/p1/README.md">🧩 Guía</a><br/><sub><a href="./proyectos/README.md">📋 Rúbrica</a></sub></td>
+    </tr>
+    <tr>
+      <td><b>P2 · Aislar API de Pedidos</b><br/><code>proyectos/p2/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Integrador-6366F1?style=flat-square" alt="Integrador" /><br/><sub>⏱️ ~30 min</sub></td>
+      <td>Escenario combinado de <b>NetworkPolicies Zero-Trust</b> y <b>Pods restringidos</b> (integra labs 05 y 10).</td>
+      <td align="center"><a href="./proyectos/p2/README.md">🧩 Guía</a><br/><sub><a href="./proyectos/README.md">📋 Rúbrica</a></sub></td>
+    </tr>
+    <tr>
+      <td><b>P3 · Mantenimiento con Cuota</b><br/><code>proyectos/p3/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Integrador-6366F1?style=flat-square" alt="Integrador" /><br/><sub>⏱️ ~35 min</sub></td>
+      <td>Escenario combinado de <b>Cuotas</b>, <b>Admisión</b> y <b>PodDisruptionBudget</b> (integra labs 10, 11 y 13).</td>
+      <td align="center"><a href="./proyectos/p3/README.md">🧩 Guía</a><br/><sub><a href="./proyectos/README.md">📋 Rúbrica</a></sub></td>
+    </tr>
   </tbody>
 </table>
 
 <details>
 <summary>✅ <strong>Checklist de Progreso del Estudiante (CKS / Hardening)</strong></summary>
 
+- [ ] **Lab 00:** Preparar el entorno reproducible con `make cluster-up`, `make bootstrap` y validar el contexto con `make doctor`.
 - [ ] **Lab 01:** Exponer servicios con `GatewayClass`, `Gateway` y `HTTPRoute` separando roles entre namespaces.
 - [ ] **Lab 02:** Auditar el nodo del plano de control con `kube-bench` e interpretar hallazgos `[FAIL]` / `[WARN]`.
 - [ ] **Lab 03:** Detectar CVEs y aplicar `securityContext` endurecido + políticas de registros confiables con Trivy/Kyverno.
@@ -188,6 +181,9 @@ Consulta los registros de [estabilización](./docs/validacion-fase-1.md) y [auto
 - [ ] **Lab 11:** Combinar `LimitRange` y `ResourceQuota` para distinguir `requests`, `limits` y margen de cuota.
 - [ ] **Lab 12:** Proyectar un `serviceAccountToken` con audiencia (`informes.lab`) y expiración corta (`600 s`).
 - [ ] **Lab 13:** Configurar un `PodDisruptionBudget` y comprobar la variación de `disruptionsAllowed`.
+- [ ] **Proyecto P1:** Integrar RBAC, admisión y tokens proyectados en acceso temporal.
+- [ ] **Proyecto P2:** Aislar la API de pedidos con NetworkPolicies y Pods restringidos.
+- [ ] **Proyecto P3:** Planificar mantenimiento con cuotas, admisión y disponibilidad (`PDB`).
 
 </details>
 
@@ -211,7 +207,8 @@ blindando-kubernetes/
 ├── 📂 11-resource-quotas/               # LimitRange y ResourceQuota
 ├── 📂 12-projected-tokens/              # Tokens proyectados con audiencia y expiración
 ├── 📂 13-disruption-budget/             # PodDisruptionBudget y margen de desalojo
-├── 📂 docs/                             # Guías de prácticas y reportes de validación (Fases 1–4)
+├── 📂 docs/                             # Guías de prácticas y reportes de validación (Fases 1–5)
+├── 📂 proyectos/                        # Tres escenarios integradores y rúbrica de evaluación
 ├── 📂 scripts/                          # Gestión del entorno, despliegue y pruebas
 ├── 📂 tests/                            # Validaciones locales y aislamiento del contexto
 └── Makefile                            # Comandos comunes para los laboratorios
