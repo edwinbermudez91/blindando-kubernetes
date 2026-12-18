@@ -3,7 +3,7 @@ export PROFILE
 .PHONY: help doctor cluster-up bootstrap status cluster-down validate lab-08
 help:
 	@echo 'make doctor | cluster-up | bootstrap | status | validate | practicas | charts | schemas | cluster-down'
-	@echo 'make lab-05 | test-05 | clean-05  (01 a 09)'
+	@echo 'make lab-05 | test-05 | clean-05  (01 a 13)'
 doctor bootstrap status:
 	@./scripts/setup.sh $@
 cluster-up:

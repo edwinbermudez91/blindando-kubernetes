@@ -2,12 +2,17 @@
 source "$(dirname "$0")/environment.sh"
 action=${1:-}
 lab=${2:-}
-[[ $lab =~ ^0[1-9]$ && $action =~ ^(run|test|clean)$ ]] || die 'Se espera run, test o clean y un número entre 01 y 09'
+[[ $lab =~ ^(0[1-9]|1[0-3])$ && $action =~ ^(run|test|clean)$ ]] || die 'Se espera run, test o clean y un número entre 01 y 13'
 if [[ $lab == 08 ]]; then exec scripts/encryption.sh "$action"; fi
 guard
 root=$PWD
 cd "$lab"-*/
 marker="$state/$name-$lab"
+if [[ $lab == 1? ]]; then
+  source "$root/scripts/controles.sh"
+  echo "OK · $action $lab"
+  exit 0
+fi
 if [[ $action == run ]]; then
   case $lab in
     05)

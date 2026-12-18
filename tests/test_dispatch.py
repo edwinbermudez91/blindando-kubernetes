@@ -14,7 +14,7 @@ class Dispatch(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
-        for folder in [Path("scripts"), *Path(".").glob("0[0-9]-*")]:
+        for folder in [Path("scripts"), *Path(".").glob("[01][0-9]-*")]:
             shutil.copytree(folder, self.root / folder.name, ignore=shutil.ignore_patterns('sealed-*.yaml'))
         shutil.copy('Makefile', self.root)
         self.env = dict(os.environ, PATH=f'{self.root}:{os.environ["PATH"]}', PROFILE='kind')
@@ -42,6 +42,11 @@ for ((i=1; i<=$#; i++)); do
 done
 case "$*" in
   'config current-context') echo "kind-$(cat "$state/name")" ;;
+  'create -f namespace.yaml '*|'get ns lab-'*) echo uid ;;
+  *'create --dry-run=server -f rechazado.yaml') echo 'violates PodSecurity'; exit 1 ;;
+  *'create --dry-run=server -f exceso.yaml') echo 'exceeded quota: equipo'; exit 1 ;;
+  '-n lab-11 get pod cliente '*) echo 100m ;;
+  '-n lab-12 get pod cliente '*) cat carga.yaml | python3 -c 'import yaml,json,sys; print(json.dumps(yaml.safe_load(sys.stdin)))' ;;
   *'get ns kube-system'*) echo uid ;;
   *'get service backend-svc'*) echo 10.0.0.1 ;;
   *'apply -f backend-deny-all.yaml'*) echo deny > "$state/net" ;;
@@ -75,7 +80,7 @@ esac
 
     def test_cycle(self):
         self.make('clean-01', False)
-        for n in range(1, 10):
+        for n in range(1, 14):
             lab = f'{n:02}'
             with self.subTest(lab=lab):
                 self.make('lab-' + lab)
@@ -91,4 +96,14 @@ esac
                     self.make('clean-' + lab)
         self.make('clean-03')
         self.assertFalse((self.root / '.lab/encryption/enc.yaml').exists())
+        deletions = [line for line in (self.root / 'log').read_text().splitlines()
+                     if 'delete namespace' in line]
+        self.assertEqual(deletions, [f'kubectl delete namespace lab-{n} --ignore-not-found --timeout=5m'
+                                     for n in range(10, 14)])
+
+    def test_replaced_namespace(self):
+        self.make('lab-10')
+        marker = self.root / '.lab/kind/blindando-0123456789-10'
+        marker.write_text('previous-uid')
+        self.make('clean-10', False)
         self.assertNotIn('delete namespace', (self.root / 'log').read_text())

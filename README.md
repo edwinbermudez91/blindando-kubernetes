@@ -18,15 +18,15 @@ Este repositorio está diseñado como una guía interactiva y paso a paso de **D
 
 ---
 
-## 🏗️ Arquitectura de Defensa en Profundidad (Los 9 Módulos)
+## 🏗️ Arquitectura de Defensa en Profundidad (Módulos 01 a 09)
 
 <div align="center">
-  <img src="./assets/arquitectura-defensa.svg" width="100%" alt="Arquitectura de Defensa en Profundidad — Los 9 Módulos de Blindando Kubernetes" />
+  <img src="./assets/arquitectura-defensa.svg" width="100%" alt="Arquitectura de Defensa en Profundidad — Módulos 01 a 09 de Blindando Kubernetes" />
 </div>
 
 ---
 
-## 📚 Ruta de Aprendizaje y Laboratorios (9 Módulos)
+## 📚 Ruta de Aprendizaje y Laboratorios (13 módulos)
 
 Usa un clúster desechable y comprueba el contexto con `kubectl config current-context`. Ejecuta cada guía desde su directorio. El laboratorio 08 requiere un entorno separado. Usa solo datos ficticios y evita exponer los paneles fuera de la red de pruebas.
 
@@ -49,9 +49,13 @@ El perfil predeterminado usa Kind y Calico. Cada laboratorio tiene objetivos `la
 
 ### [Nueve prácticas de profundización](./docs/practicas.md)
 
-Cada módulo incluye una ampliación con pruebas de contraste, un reto y criterios de evaluación. Completa la ampliación antes de retirar el entorno base. Los ejercicios 02, 06, 08 y 09 incluyen casos que puedes probar sin clúster.
+Cada módulo del 01 al 09 incluye una ampliación con pruebas de contraste, un reto y criterios de evaluación. Completa la ampliación antes de retirar el entorno base. Los ejercicios 02, 06, 08 y 09 incluyen casos que puedes probar sin clúster.
 
 [Resultados de validación de la fase 3](./docs/validacion-fase-3.md)
+
+### Laboratorios independientes del 10 al 13
+
+Los cuatro módulos usan el entorno 00 y se pueden completar en cualquier orden. Reserva unos 75 minutos en total. Cada `make clean-NN` de esta serie elimina el namespace dedicado y su contenido. [Ver las pruebas de la fase 4](./docs/validacion-fase-4.md).
 
 ### Dependencias y limpieza
 
@@ -72,6 +76,10 @@ Consulta los registros de [estabilización](./docs/validacion-fase-1.md) y [auto
 | 07 | Helm y kubeseal para Sealed Secrets. OpenBao usa modo dev | Alcances comprobados y lectura cruzada denegada |
 | 08 | Clúster dedicado de un solo plano de control con etcd local | Prefijo de cifrado en etcd y lectura correcta por la API |
 | 09 | Operador del 03 activo en trivy-system | Target de Trivy en estado UP en Prometheus |
+| 10 | Entorno 00 con lab-10 libre | Admitido · Rechazado |
+| 11 | Entorno 00 con lab-11 libre | 50m disponibles · Supera 100m |
+| 12 | Entorno 00 con lab-12 libre | informes.lab · 600 s · Desactivado |
+| 13 | Entorno 00 con lab-13 libre | Una interrupción · Sin margen |
 
 <table width="100%">
   <thead>
@@ -137,6 +145,30 @@ Consulta los registros de [estabilización](./docs/validacion-fase-1.md) y [auto
       <td><b>Prometheus</b>, <b>Grafana</b> y <code>ServiceMonitor</code> para visualizar CVEs de Trivy Operator en tiempo real.</td>
       <td align="center"><a href="./09-monitoring-prometheus-grafana/README.md">📊 Guía</a><br/><sub><a href="./09-monitoring-prometheus-grafana">📂 YAMLs</a></sub></td>
     </tr>
+    <tr>
+      <td><b>10 · Pod Security Admission</b><br/><code>10-pod-security/</code></td>
+      <td align="center">Intermedio<br/><sub>⏱️ ~15 min</sub></td>
+      <td>Aplicar el perfil restricted.</td>
+      <td align="center"><a href="./10-pod-security/README.md">📘 Guía</a></td>
+    </tr>
+    <tr>
+      <td><b>11 · Cuotas de recursos</b><br/><code>11-resource-quotas/</code></td>
+      <td align="center">Intermedio<br/><sub>⏱️ ~20 min</sub></td>
+      <td>Distinguir solicitudes, límites y cuota.</td>
+      <td align="center"><a href="./11-resource-quotas/README.md">📘 Guía</a></td>
+    </tr>
+    <tr>
+      <td><b>12 · Tokens proyectados</b><br/><code>12-projected-tokens/</code></td>
+      <td align="center">Intermedio<br/><sub>⏱️ ~20 min</sub></td>
+      <td>Limitar la exposición de la identidad del pod.</td>
+      <td align="center"><a href="./12-projected-tokens/README.md">📘 Guía</a></td>
+    </tr>
+    <tr>
+      <td><b>13 · Interrupciones voluntarias</b><br/><code>13-disruption-budget/</code></td>
+      <td align="center">Intermedio<br/><sub>⏱️ ~20 min</sub></td>
+      <td>Medir el margen para mantenimiento.</td>
+      <td align="center"><a href="./13-disruption-budget/README.md">📘 Guía</a></td>
+    </tr>
   </tbody>
 </table>
 
@@ -152,6 +184,10 @@ Consulta los registros de [estabilización](./docs/validacion-fase-1.md) y [auto
 - [ ] **Lab 07:** Sellar secretos para GitOps y comprobar los límites de `strict`, `namespace-wide` y `cluster-wide`.
 - [ ] **Lab 08:** Configurar cifrado `aescbc` en `kube-apiserver` y verificar secretos cifrados en `etcd`.
 - [ ] **Lab 09:** Integrar métricas de Trivy Operator en Prometheus y visualizarlas en Grafana.
+- [ ] **Lab 10** · Aplicar el perfil restricted.
+- [ ] **Lab 11** · Distinguir solicitudes, límites y cuota.
+- [ ] **Lab 12** · Limitar la exposición de la identidad del pod.
+- [ ] **Lab 13** · Medir el margen para mantenimiento.
 
 </details>
 
@@ -171,6 +207,10 @@ blindando-kubernetes/
 ├── 📂 07-secrets/                       # Gestión de secretos: Sealed Secrets (GitOps) y OpenBao (credenciales en memoria)
 ├── 📂 08-encryption-at-rest/            # Cifrado de secretos en reposo en etcd (aescbc / KMS)
 ├── 📂 09-monitoring-prometheus-grafana/ # Observabilidad del clúster e integración con Trivy Operator
+├── 📂 10-pod-security/                     # Pod Security Admission
+├── 📂 11-resource-quotas/                  # Cuotas de recursos
+├── 📂 12-projected-tokens/                 # Tokens proyectados
+├── 📂 13-disruption-budget/                # Interrupciones voluntarias
 ├── 📂 scripts/                          # Gestión del entorno, despliegue y pruebas
 ├── 📂 tests/                            # Validaciones locales y aislamiento del contexto
 └── Makefile                            # Comandos comunes para los laboratorios

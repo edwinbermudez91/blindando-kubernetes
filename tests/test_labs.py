@@ -26,7 +26,7 @@ def spec(number, path):
 
 class Labs(unittest.TestCase):
     def test_00_guides(self):
-        for number in range(10):
+        for number in range(14):
             for path in folder(number).rglob('*.yaml'):
                 if path.name.startswith('sealed-'):
                     continue
@@ -112,3 +112,36 @@ class Labs(unittest.TestCase):
         self.assertEqual(monitor['selector']['matchLabels']['app.kubernetes.io/name'], 'trivy-operator')
         self.assertEqual(monitor['endpoints'][0]['port'], 'metrics')
         self.assertNotIn('adminPassword', document(9, 'values-prometheus.yaml')['grafana'])
+
+    def test_10_restricted(self):
+        labels = document(10, 'namespace.yaml')['metadata']['labels']
+        self.assertEqual(labels['pod-security.kubernetes.io/enforce'], 'restricted')
+        pod = spec(10, 'carga.yaml')
+        context = pod['containers'][0]['securityContext']
+        self.assertFalse(context['allowPrivilegeEscalation'])
+        context['allowPrivilegeEscalation'] = True
+        self.assertEqual(pod, spec(10, 'rechazado.yaml'))
+
+    def test_11_budget(self):
+        limits, quota = yaml.safe_load_all(read(11, 'limites.yaml'))
+        default = limits['spec']['limits'][0]['defaultRequest']['cpu']
+        extra = spec(11, 'exceso.yaml')['containers'][0]['resources']['requests']['cpu']
+        hard = quota['spec']['hard']['requests.cpu']
+        self.assertEqual((default, extra, hard), ('50m', '80m', '100m'))
+        self.assertNotIn('resources', spec(11, 'carga.yaml')['containers'][0])
+
+    def test_12_projection(self):
+        pod = spec(12, 'carga.yaml')
+        account = document(12, 'cuenta.yaml')
+        self.assertEqual(pod['serviceAccountName'], account['metadata']['name'])
+        for obj in (pod, account):
+            self.assertIs(obj['automountServiceAccountToken'], False)
+        mount, = pod['containers'][0]['volumeMounts']
+        self.assertTrue(mount['readOnly'])
+        self.assertEqual(mount['name'], pod['volumes'][0]['name'])
+
+    def test_13_availability(self):
+        workload = spec(13, 'carga.yaml')
+        budget = spec(13, 'presupuesto.yaml')
+        self.assertEqual(workload['template']['metadata']['labels'], budget['selector']['matchLabels'])
+        self.assertEqual(workload['replicas'] - budget['minAvailable'], 1)

@@ -14,7 +14,7 @@ Al terminar tendrás un clúster de prácticas separado de tu contexto habitual 
 flowchart TB
     accTitle: Preparación y ciclo de vida de los entornos de práctica
     A["make doctor<br/>Herramientas y Docker"] --> B{"¿Qué ejercicio vas a ejecutar?"}:::core
-    B -->|"01–07 y 09"| C["make cluster-up<br/>Kind o Minikube con Calico"]
+    B -->|"01–07 y 09–13"| C["make cluster-up<br/>Kind o Minikube con Calico"]
     C --> D["make bootstrap<br/>Namespace security-lab"]
     D --> E["make lab-NN<br/>Despliegue del ejercicio"]
     E --> F["make test-NN<br/>Verificación funcional"]:::ok
@@ -45,7 +45,7 @@ make doctor
 
 `make validate` comprueba los archivos y sus relaciones sin contactar con un clúster. `make charts` renderiza los seis charts de la ruta automática y el chart de Kyverno para Kubernetes 1.34 y requiere acceso a los registros o `CHART_DIR` con los paquetes correspondientes. El catálogo de versiones está en [charts.sh](../scripts/charts.sh).
 
-Para validar también los esquemas instala Kubeconform 0.7.0 en el PATH y ejecuta `make schemas`. El comando procesa los manifiestos YAML versionados de los módulos 01–09, extrae los CRD de los charts y descarga los esquemas estándar de Kubernetes 1.34. Los archivos de valores se comprueban con Helm. El 08 se comprueba desde su plantilla con `make validate`.
+Para validar también los esquemas instala Kubeconform 0.7.0 en el PATH y ejecuta `make schemas`. El comando procesa los manifiestos YAML versionados de los módulos 01–13, extrae los CRD de los charts y descarga los esquemas estándar de Kubernetes 1.34. Los archivos de valores se comprueban con Helm. El 08 se comprueba desde su plantilla con `make validate`.
 
 ## 2. Crear el entorno
 
@@ -75,7 +75,7 @@ make clean-05
 
 El despliegue se detiene si una comprobación falla. Si queda una política de una ejecución anterior, examina el estado y usa `make clean-05` antes de repetir. No confundas errores de descarga, falta de endpoints o fallos de `kubectl exec` con un bloqueo.
 
-## 4. Recorrer los nueve módulos
+## 4. Recorrer los trece módulos
 
 Sustituye NN por dos dígitos en `make lab-NN`, `make test-NN` y `make clean-NN`. Elige un módulo y completa su prueba antes de limpiar. Las guías amplían el escenario automatizado.
 
@@ -90,6 +90,10 @@ Sustituye NN por dos dígitos en `make lab-NN`, `make test-NN` y `make clean-NN`
 | [07](../07-secrets/README.md) | Sealed Secrets estricto y OpenBao dev | Secret sincronizado y archivos inyectados en los dos servicios |
 | [08](../08-encryption-at-rest/README.md) | Segundo Kind con cifrado desde el arranque | Prefijo de cifrado en etcd y valor original por la API |
 | [09](../09-monitoring-prometheus-grafana/README.md) | Prometheus, Grafana y ServiceMonitor | Grafana disponible y target de Trivy en estado UP |
+| [10](../10-pod-security/README.md) | Pod Security Admission | Aplicar el perfil restricted |
+| [11](../11-resource-quotas/README.md) | Cuotas de recursos | Distinguir solicitudes, límites y cuota |
+| [12](../12-projected-tokens/README.md) | Tokens proyectados | Limitar la exposición de la identidad del pod |
+| [13](../13-disruption-budget/README.md) | Interrupciones voluntarias | Medir el margen para mantenimiento |
 
 Para el 09 ejecuta primero `make lab-03` y conserva Trivy hasta después de `make clean-09`. El 08 funciona independientemente. Genera una clave aleatoria por clúster. La guía manual enseña la migración y recuperación. El 07 usa credenciales ficticias y pierde sus datos al retirar OpenBao.
 

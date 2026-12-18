@@ -48,7 +48,7 @@ jobs:
               sys.exit(1)
           EOF
 
-      - name: Validar scripts y contratos de los laboratorios 00–09
+      - name: Validar scripts y contratos de los laboratorios 00–13
         run: make validate
 
       - name: Validate Community Health Files & Internal Markdown Links
