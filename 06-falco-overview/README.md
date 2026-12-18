@@ -1,5 +1,7 @@
 # 🦅 Lab 06: Detección de Amenazas en Tiempo de Ejecución con Falco (Simulación de Crypto-Mining)
 
+> **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-06`, comprueba con `make test-06` y al terminar usa `make clean-06`.
+
 ¡Llegamos a la fase de monitoreo de seguridad en tiempo real! 🚨 En este laboratorio utilizaremos **Falco**, considerado la "Cámara de Seguridad" de Kubernetes. Falco analiza las llamadas al sistema (syscalls) a nivel del kernel de Linux en tiempo real para detectar comportamientos anómalos o maliciosos en tus contenedores.
 
 Para hacer este laboratorio más realista y de nivel profesional, **diseñaremos y cargaremos una regla personalizada** en Falco capaz de detectar un contenedor malicioso que simula realizar actividades de minería de criptomonedas (Cryptomining) y conexión a un pool de minería usando el protocolo **Stratum**.
@@ -88,7 +90,7 @@ helm repo add falcosecurity https://falcosecurity.github.io/charts
 helm repo update
 
 # 2. Instalamos Falco junto con el dashboard visual (Falcosidekick-UI) y nuestra regla personalizada
-helm install falco falcosecurity/falco \
+helm install falco falcosecurity/falco --version 9.2.2 \
   --namespace falco \
   --create-namespace \
   -f falco-values.yaml \
@@ -119,10 +121,11 @@ Esto asegura que Falco tenga tiempo de sobra para enganchar la llamada al sistem
 
 ```bash
 # Crear el namespace si no existe
-kubectl create namespace security-lab || true
+kubectl create namespace security-lab --dry-run=client -o yaml | kubectl apply -f -
 
 # Desplegar el simulador de minería
 kubectl apply -f miner-deploy.yaml -n security-lab
+kubectl rollout status deployment/crypto-miner -n security-lab --timeout=10m
 ```
 
 ---
@@ -149,7 +152,7 @@ Durante la instalación habilitamos la UI de Falcosidekick. Para acceder al pane
 
 ```bash
 # 1. Abre un tunel seguro hacia el servicio de la UI
-kubectl port-forward svc/falco-falcosidekick-ui -n falco --address 0.0.0.0 2802:2802
+kubectl port-forward svc/falco-falcosidekick-ui -n falco 2802:2802
 ```
 
 **2. Accede desde tu navegador web:**
@@ -160,7 +163,7 @@ kubectl port-forward svc/falco-falcosidekick-ui -n falco --address 0.0.0.0 2802:
 *(Allí verás gráficos de torta por nivel de severidad y el flujo de alertas de malware organizado de forma elegante).*
 
 #### Opción C: A través del Gateway API (Ruta /falco)
-Si desplegaste el entorno base con el Gateway API, puedes exponer la interfaz web utilizando el archivo preconfigurado `falco-httproute.yaml`. Este manifiesto enruta el tráfico que entra por `/falco` (y sus recursos estáticos) directamente hacia el pod de Falcosidekick.
+Usa esta alternativa únicamente en una red de laboratorio aislada. El panel usa credenciales de demostración y la ruta HTTP no cifra la sesión. Si desplegaste el entorno base con el Gateway API, puedes exponer la interfaz web utilizando el archivo preconfigurado `falco-httproute.yaml`. Este manifiesto enruta el tráfico que entra por `/falco` (y sus recursos estáticos) directamente hacia el pod de Falcosidekick.
 
 ```bash
 # Aplica la regla de enrutamiento HTTPRoute
@@ -188,11 +191,11 @@ Para revertir todos los cambios realizados y desinstalar las herramientas:
 ```bash
 # Eliminar el simulador de minería y la ruta
 kubectl delete -f miner-deploy.yaml -n security-lab --ignore-not-found
+# Solo si creaste la ruta opcional del 01
 kubectl delete -f falco-httproute.yaml --ignore-not-found
 
 # Desinstalar Falco del clúster
-helm uninstall falco -n falco || true
-kubectl delete namespace falco --ignore-not-found
+helm uninstall falco -n falco
 ```
 
 

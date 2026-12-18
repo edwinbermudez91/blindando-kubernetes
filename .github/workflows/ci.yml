@@ -2,9 +2,12 @@ name: CI Validation
 
 on:
   push:
-    branches: [master]
+    branches: [master, main]
   pull_request:
-    branches: [master]
+    branches: [master, main]
+
+permissions:
+  contents: read
 
 jobs:
   validate:
@@ -30,7 +33,7 @@ jobs:
           errors = []
           count = 0
           for path in sorted(pathlib.Path(".").rglob("*.y*ml")):
-              if ".git" in path.parts:
+              if set(path.parts) & {".git", ".lab", ".venv"}:
                   continue
               count += 1
               try:
@@ -45,12 +48,8 @@ jobs:
               sys.exit(1)
           EOF
 
-      - name: Validate Shell scripts syntax
-        run: |
-          for f in scripts/*.sh; do
-            echo "Checking $f"
-            bash -n "$f"
-          done
+      - name: Validar scripts y contratos de los laboratorios 00–09
+        run: make validate
 
       - name: Validate Community Health Files & Internal Markdown Links
         run: |
@@ -68,7 +67,7 @@ jobs:
           broken = []
 
           for md in sorted(pathlib.Path(".").rglob("*.md")):
-              if ".git" in md.parts or ".github" in md.parts:
+              if set(md.parts) & {".git", ".github", ".lab", ".venv"}:
                   continue
               text = md.read_text(encoding="utf-8")
               targets = link_re.findall(text) + href_re.findall(text)

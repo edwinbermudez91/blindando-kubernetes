@@ -1,0 +1,55 @@
+name: Laboratorios en Kind
+on:
+  workflow_dispatch:
+    inputs:
+      lab:
+        description: Módulo a ejecutar en un runner temporal
+        type: choice
+        options: ['05', '01', '02', '03', '04', '06', '07', '08', '09', 'todos']
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lab: ${{ fromJSON(inputs.lab == 'todos' && '["01","02","03","04","05","06","07","08","09"]' || format('["{0}"]', inputs.lab)) }}
+    env:
+      LAB: ${{ matrix.lab }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar dependencias y verificar el repositorio
+        run: |
+          python3 -m pip install PyYAML
+          make validate
+          make doctor
+      - name: Instalar kubeseal para el laboratorio 07
+        if: matrix.lab == '07'
+        run: |
+          go install github.com/bitnami-labs/sealed-secrets/cmd/kubeseal@v0.30.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Preparar Kind y Calico
+        if: matrix.lab != '08'
+        run: make cluster-up
+      - name: Preparar Trivy para monitorización
+        if: matrix.lab == '09'
+        run: make lab-03
+      - name: Desplegar y comprobar el laboratorio
+        run: |
+          make "lab-$LAB"
+          make "test-$LAB"
+          make "clean-$LAB"
+      - name: Retirar el entorno temporal
+        if: always() && matrix.lab != '08'
+        run: |
+          if test -s .lab/kind/node; then make cluster-down; fi
+      - name: Retirar el entorno de cifrado si falló la prueba
+        if: failure() && matrix.lab == '08'
+        run: |
+          if test -s .lab/encryption/node; then make clean-08; fi

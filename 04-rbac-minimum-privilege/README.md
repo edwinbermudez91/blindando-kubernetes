@@ -1,5 +1,7 @@
 # 🔐 Lab 04: Control de Acceso Basado en Roles (RBAC) y Mínimo Privilegio
 
+> **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-04`, comprueba con `make test-04` y al terminar usa `make clean-04`.
+
 ¡Adéntrate en el mundo de la autorización en Kubernetes! 🧭 En este laboratorio pondremos en práctica el principio de **Mínimo Privilegio**. Crearás un **Role** con permisos estrictamente de solo lectura (`read-only`) para un namespace específico y lo asignarás a una **ServiceAccount** mediante un **RoleBinding**.
 
 ---
@@ -42,7 +44,7 @@ Comencemos asegurando que nuestro espacio de trabajo (`namespace`) esté listo.
 
 ```bash
 # Crear el namespace si no existe
-kubectl create namespace security-lab || true
+kubectl create namespace security-lab --dry-run=client -o yaml | kubectl apply -f -
 ```
 
 ### 2️⃣ Creación de la Identidad (ServiceAccount)
@@ -188,6 +190,17 @@ kubectl exec -it automount-test -n security-lab -- ls /var/run/secrets/kubernete
 > **🎯 Éxito!** Recibirás un error indicando `No such file or directory` o similar. Esto garantiza que, incluso si un atacante toma control del contenedor, no tendrá credenciales pre-inyectadas para escalar privilegios en el clúster.
 
 ---
+
+### Verificación del mínimo privilegio
+
+Comprueba la autorización sin modificar los pods. En un entorno limpio, espera `yes`, `no` y `no`, respectivamente. Una denegación de `can-i` devuelve código 1. Si recibes un error de suplantación, revisa los permisos de tu propia cuenta.
+
+```bash
+viewer=system:serviceaccount:security-lab:viewer
+kubectl auth can-i list pods -n security-lab --as="$viewer"
+kubectl auth can-i delete pods -n security-lab --as="$viewer"
+kubectl auth can-i list pods -n default --as="$viewer"
+```
 
 ## 🧹 Limpieza del Laboratorio
 

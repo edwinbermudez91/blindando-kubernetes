@@ -1,5 +1,7 @@
 # 🛡️ Lab 03: Escaneo de Clúster y Workloads con Trivy
 
+> **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-03`, comprueba con `make test-03` y al terminar usa `make clean-03`.
+
 ¡Bienvenido al laboratorio de escaneo de vulnerabilidades y configuraciones! 🚀 En este laboratorio aprenderás a utilizar **Trivy**, una potente herramienta open-source, para escanear tu clúster de Kubernetes y un Deployment de prueba. El objetivo es identificar vulnerabilidades de software y malas prácticas de configuración (misconfigurations) antes de que un atacante pueda explotarlas.
 
 ---
@@ -43,7 +45,7 @@ Antes de comenzar, asegúrate de tener lo siguiente:
 - Un clúster de Kubernetes activo.
 - Haber creado el namespace de laboratorio (`security-lab`):
   ```bash
-  kubectl create namespace security-lab
+  kubectl create namespace security-lab --dry-run=client -o yaml | kubectl apply -f -
   ```
 - **(Opcional pero recomendado) [Helm](https://helm.sh/docs/intro/install/)** instalado para desplegar Trivy Operator.
 
@@ -57,9 +59,10 @@ helm repo add aqua https://aquasecurity.github.io/helm-charts/
 helm repo update
 
 # Instalar Trivy Operator en el namespace trivy-system
-helm install trivy-operator aqua/trivy-operator \
+helm install trivy-operator aqua/trivy-operator --version 0.38.1 \
   --namespace trivy-system \
   --create-namespace
+kubectl rollout status deployment/trivy-operator -n trivy-system --timeout=3m
 ```
 
 ---
@@ -104,10 +107,11 @@ Es hora de corregir los problemas encontrados.
 2. **Restricción de Registros de Confianza (Trusted Registries):**
    * El manifiesto seguro utiliza un nombre de imagen completamente calificado (FQIN) que especifica explícitamente el dominio de confianza: `docker.io/nginxinc/nginx-unprivileged:1.21-alpine` en lugar del valor implícito `nginxinc/...`.
    * En entornos de producción, es una buena práctica forzar que las imágenes provengan únicamente de dominios autorizados (por ejemplo, registros privados o repositorios de confianza) para prevenir ataques de suplantación de identidad (spoofing) o descargas accidentales de software malicioso.
-   * *(Opcional — requiere **Kyverno** instalado en el clúster)* Se incluye un archivo `image-policy.yaml` con una política de **Kyverno** que audita o bloquea cualquier pod que intente utilizar imágenes fuera de los registros autorizados (`docker.io`, `ghcr.io`, `gcr.io`):
+   * *(Opcional — requiere **Kyverno** instalado en el clúster)* Se incluye un archivo `image-policy.yaml` con una política de **Kyverno** en modo `Audit`. Registra incumplimientos sin bloquear el despliegue. La regla revisa `spec.containers` y admite `docker.io`, `ghcr.io`, `gcr.io` y `registry.k8s.io`. Es de alcance global y solo debe aplicarse en el clúster de prácticas:
      ```bash
      kubectl apply -f image-policy.yaml
      ```
+     > Compatibilidad comprobada con los CRD del chart Kyverno 3.10.0. Este esquema ya marca `kyverno.io/v1 ClusterPolicy` como obsoleto. Verifica su disponibilidad con `kubectl get crd clusterpolicies.kyverno.io` antes de usar el ejemplo.
    * Además, se incluye el archivo `trivy-trusted-registries-policy.yaml`, que configura el **Trivy Operator** para que reconozca los registros de confianza mediante una política Rego personalizada y deje de reportar la desconfiguración _"Container uses an image from an untrusted registry"_:
      ```bash
      kubectl apply -f trivy-trusted-registries-policy.yaml -n trivy-system
@@ -177,7 +181,7 @@ Si instalaste Trivy Operator en los prerrequisitos, este automáticamente escane
    #### Opción A: Acceso temporal vía Port-Forward
    Como el servicio se crea por defecto de tipo `ClusterIP` en el puerto `8900`, realiza un reenvío de puertos (port-forward) para poder acceder localmente:
    ```bash
-   kubectl port-forward service/trivy-operator-dashboard 8900:8900 -n trivy-system --address 0.0.0.0
+   kubectl port-forward service/trivy-operator-dashboard 8900:8900 -n trivy-system
    ```
 
    Abre tu navegador e ingresa a:
@@ -209,20 +213,26 @@ Si instalaste Trivy Operator en los prerrequisitos, este automáticamente escane
 
 ## 🧹 Limpieza del Laboratorio
 
-Para mantener tu clúster ordenado y liberar recursos, elimina los despliegues de prueba y los componentes instalados durante este ejercicio:
+**Ruta acumulativa hacia el 09.** Pospón toda esta sección hasta terminar el 09 para que sigan disponibles el operador y las aplicaciones de ejemplo.
+
+**Ruta individual o cierre de la ruta acumulativa.** Elimina primero los despliegues de prueba.
 
 ```bash
 # Eliminar despliegues, políticas y rutas del laboratorio
 kubectl delete -f secure-deployment.yaml -n security-lab --ignore-not-found
 kubectl delete -f insecure-deployment.yaml -n security-lab --ignore-not-found
+```
+
+Retira únicamente los componentes instalados por ti. Omite la política si no instalaste Kyverno y la ruta si no usaste el 01.
+
+```bash
 kubectl delete -f image-policy.yaml --ignore-not-found
 kubectl delete -f trivy-trusted-registries-policy.yaml -n trivy-system --ignore-not-found
 kubectl delete -f trivy-dashboard-route.yaml --ignore-not-found
 
-# (Opcional) Desinstalar Trivy Operator Dashboard y el operador
+# Desinstalar el panel solo si lo instalaste
 helm uninstall trivy-operator-dashboard -n trivy-system
 helm uninstall trivy-operator -n trivy-system
-kubectl delete namespace trivy-system --ignore-not-found
 ```
 
 

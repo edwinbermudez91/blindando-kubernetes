@@ -1,5 +1,7 @@
 # Lab 02 · Auditoría CIS con kube-bench
 
+> **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-02`, comprueba con `make test-02` y al terminar usa `make clean-02`.
+
 ## ¿Qué es kube-bench?
 
 [kube-bench](https://github.com/aquasecurity/kube-bench) es una herramienta de código abierto desarrollada por Aqua Security que comprueba si Kubernetes está desplegado de forma segura según las directrices de seguridad documentadas en el **CIS (Center for Internet Security) Kubernetes Benchmark**.
@@ -34,16 +36,17 @@ flowchart TB
 
 ## Pasos
 
-1. Crear namespace de laboratorio (opcional):
+1. Preparar el namespace compartido:
 
 ```bash
-kubectl create namespace security-lab
+kubectl create namespace security-lab --dry-run=client -o yaml | kubectl apply -f -
 ```
 
 2. Aplicar el Job de kube-bench:
 
 ```bash
 kubectl apply -f kube-bench-job.yaml -n security-lab
+kubectl wait -n security-lab --for=condition=complete job/kube-bench --timeout=10m
 kubectl get jobs -n security-lab
 ```
 
@@ -92,6 +95,8 @@ grep -E "\[FAIL\]|\[WARN\]|Summary" kube-bench-results.txt
 - ¿A qué componente afectan (API server, kubelet, etcd...)?
 - ¿Qué impacto tendría en producción?
 - ¿Cómo lo priorizarías en tu backlog de hardening?
+
+Si el Job no termina, revisa `kubectl describe job kube-bench -n security-lab` y los eventos del pod. El manifiesto exige la etiqueta `node-role.kubernetes.io/control-plane`. Para repetir la auditoría, elimina primero el Job anterior.
 
 ## Limpieza
 

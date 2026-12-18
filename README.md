@@ -28,7 +28,44 @@ Este repositorio está diseñado como una guía interactiva y paso a paso de **D
 
 ## 📚 Ruta de Aprendizaje y Laboratorios (9 Módulos)
 
-El aprendizaje está dividido en **9 módulos prácticos**. Aunque cada uno puede ejecutarse de forma independiente, seguirlos en orden te permite construir un clúster blindado de extremo a extremo:
+Usa un clúster desechable y comprueba el contexto con `kubectl config current-context`. Ejecuta cada guía desde su directorio. El laboratorio 08 requiere un entorno separado. Usa solo datos ficticios y evita exponer los paneles fuera de la red de pruebas.
+
+### [00 · Preparar el entorno y automatizar los ejercicios](./00-environment-setup/README.md)
+
+Desde la raíz, con los requisitos del 00 instalados, prueba el aislamiento de red de principio a fin.
+
+```bash
+make validate
+make doctor
+make cluster-up
+make bootstrap
+make lab-05
+make test-05
+make clean-05
+make cluster-down
+```
+
+El perfil predeterminado usa Kind y Calico. Cada laboratorio tiene objetivos `lab-NN`, `test-NN` y `clean-NN`. El 08 usa un Kind independiente que se retira con `make clean-08`. Para monitorización, inicia el 03 antes del 09 y limpia en orden inverso.
+
+### Dependencias y limpieza
+
+Consulta los registros de [estabilización](./docs/validacion-fase-1.md) y [automatización](./docs/validacion-fase-2.md) para distinguir qué se comprobó contra Kubernetes y qué requiere operadores o un CNI específico.
+
+**Ruta acumulativa.** Conserva el Gateway del 01 para las rutas opcionales de 03, 06 y 09. Conserva Trivy del 03 hasta terminar el 09. Al finalizar, retira primero el 09, luego las rutas y aplicaciones de 06 y 03 y finalmente el 01.
+
+**Ruta individual.** Prepara los requisitos de la tabla y limpia solo los recursos creados durante tu sesión. Omite las instrucciones opcionales que no hayas ejecutado. Si existen recursos con los mismos nombres, usa otro entorno. Los namespaces y CRD pueden estar compartidos y se conservan al limpiar.
+
+| Lab | Antes de empezar | Cómo comprobar el resultado |
+| --- | --- | --- |
+| 01 | Helm y permisos para instalar CRD | Ruta aceptada y respuesta HTTP de demo-app |
+| 02 | Nodo con etiqueta de plano de control y acceso a hostPID y hostPath | Job terminado e informe CIS |
+| 03 | Trivy CLI y Helm. Kyverno es opcional | Informes del operador en security-lab |
+| 04 | Permisos RBAC y de suplantación | viewer puede leer pods y no puede borrarlos |
+| 05 | CNI que aplique NetworkPolicy | Ambas conexiones funcionan al inicio y solo frontend al final |
+| 06 | Nodo Linux compatible con el driver de Falco | Evento CRITICAL del simulador en logs |
+| 07 | Helm y kubeseal para Sealed Secrets. OpenBao usa modo dev | Alcances comprobados y lectura cruzada denegada |
+| 08 | Clúster dedicado de un solo plano de control con etcd local | Prefijo de cifrado en etcd y lectura correcta por la API |
+| 09 | Operador del 03 activo en trivy-system | Target de Trivy en estado UP en Prometheus |
 
 <table width="100%">
   <thead>
@@ -67,7 +104,7 @@ El aprendizaje está dividido en **9 módulos prácticos**. Aunque cada uno pued
     <tr>
       <td><b>05 · NetworkPolicies Zero-Trust</b><br/><code>05-network-policies/</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~15 min</sub></td>
-      <td>Aislamiento Pod-a-Pod con <code>default-deny-all</code> y apertura controlada mediante <code>podSelector</code>.</td>
+      <td>Aislamiento Pod-a-Pod con <code>backend-deny-all</code> y apertura controlada mediante <code>podSelector</code>.</td>
       <td align="center"><a href="./05-network-policies/README.md">🕸️ Guía</a><br/><sub><a href="./05-network-policies">📂 YAMLs</a></sub></td>
     </tr>
     <tr>
@@ -79,7 +116,7 @@ El aprendizaje está dividido en **9 módulos prácticos**. Aunque cada uno pued
     <tr>
       <td><b>07 · Gestión Segura de Secretos</b><br/><code>07-secrets/</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~40 min</sub></td>
-      <td>Dos enfoques: <b>Sealed Secrets</b> (GitOps con <code>kubeseal</code>) y <b>OpenBao + Agent Injector</b> (cero secretos en <code>etcd</code> vía <code>tmpfs</code>).</td>
+      <td>Dos enfoques: <b>Sealed Secrets</b> (GitOps con <code>kubeseal</code>) y <b>OpenBao + Agent Injector</b> (credenciales de aplicación en <code>tmpfs</code>).</td>
       <td align="center"><a href="./07-secrets/README.md">🔑 Guía</a><br/><sub><a href="./07-secrets">📂 Módulos</a></sub></td>
     </tr>
     <tr>
@@ -101,10 +138,10 @@ El aprendizaje está dividido en **9 módulos prácticos**. Aunque cada uno pued
 <summary>✅ <strong>Checklist de Progreso del Estudiante (CKS / Hardening)</strong></summary>
 
 - [ ] **Lab 01:** Exponer servicios con `GatewayClass`, `Gateway` y `HTTPRoute` separando roles entre namespaces.
-- [ ] **Lab 02:** Auditar nodos y Control Plane con `kube-bench` e interpretar hallazgos `[FAIL]` / `[WARN]`.
+- [ ] **Lab 02:** Auditar el nodo del plano de control con `kube-bench` e interpretar hallazgos `[FAIL]` / `[WARN]`.
 - [ ] **Lab 03:** Detectar CVEs y aplicar `securityContext` endurecido + políticas de registros confiables con Trivy/Kyverno.
 - [ ] **Lab 04:** Diseñar roles de mínimo privilegio y desactivar el montaje automático de tokens (`automountServiceAccountToken: false`).
-- [ ] **Lab 05:** Aplicar política `default-deny-all` y habilitar tráfico selectivo por `podSelector`.
+- [ ] **Lab 05:** Aplicar política `backend-deny-all` y habilitar tráfico selectivo por `podSelector`.
 - [ ] **Lab 06:** Escribir reglas personalizadas en Falco para detectar binarios maliciosos y conexiones Stratum.
 - [ ] **Lab 07:** Sellar secretos para GitOps y comprobar los límites de `strict`, `namespace-wide` y `cluster-wide`.
 - [ ] **Lab 08:** Configurar cifrado `aescbc` en `kube-apiserver` y verificar secretos cifrados en `etcd`.
@@ -118,16 +155,19 @@ El aprendizaje está dividido en **9 módulos prácticos**. Aunque cada uno pued
 
 ```text
 blindando-kubernetes/
+├── 📂 00-environment-setup/             # Kind, Minikube y guía de kubeadm
 ├── 📂 01-gateway-api/                   # Gestión moderna de tráfico de entrada con Envoy Gateway
-├── 📂 02-kube-bench/                    # Auditoría CIS de nodos y componentes del Control Plane
+├── 📂 02-kube-bench/                    # Auditoría CIS del nodo de control
 ├── 📂 03-trivy-k8s/                     # Escaneo de vulnerabilidades, políticas y hardening de workloads
 ├── 📂 04-rbac-minimum-privilege/        # Diseño de Roles, simulación de robo de token y remediación
 ├── 📂 05-network-policies/              # Políticas Default-Deny y apertura controlada entre Pods
 ├── 📂 06-falco-overview/                # Reglas personalizadas en Falco para detectar Crypto-Miners
-├── 📂 07-secrets/                       # Gestión de secretos: Sealed Secrets (GitOps) y OpenBao (cero etcd)
+├── 📂 07-secrets/                       # Gestión de secretos: Sealed Secrets (GitOps) y OpenBao (credenciales en memoria)
 ├── 📂 08-encryption-at-rest/            # Cifrado de secretos en reposo en etcd (aescbc / KMS)
 ├── 📂 09-monitoring-prometheus-grafana/ # Observabilidad del clúster e integración con Trivy Operator
-└── 📂 scripts/                          # Script de verificación rápida de prerrequisitos (check-env.sh)
+├── 📂 scripts/                          # Gestión del entorno, despliegue y pruebas
+├── 📂 tests/                            # Validaciones locales y aislamiento del contexto
+└── Makefile                            # Comandos comunes para los laboratorios
 ```
 
 > 💡 **Tip de Aprendizaje:** Cada directorio contiene su propio archivo `README.md` detallado con explicaciones, comandos listos para copiar y todos los manifiestos YAML necesarios.
@@ -158,12 +198,14 @@ Para aprovechar al máximo estos laboratorios sin bloqueos técnicos, asegúrate
    cd blindando-kubernetes
    ```
 
-2. **Verifica los prerrequisitos y la conexión a tu clúster:**
+2. **Prepara tu entorno con el [laboratorio 00](./00-environment-setup/README.md)**. Si ya tienes un clúster de prácticas y sigues la ruta manual, verifica su contexto con
    ```bash
    ./scripts/check-env.sh
    ```
 
-3. **¡Inicia el primer laboratorio!** Entra a [`01-gateway-api/README.md`](./01-gateway-api/README.md) y avanza módulo por módulo.
+3. **Comprueba las descargas** si los pods tardan en arrancar. Desde el namespace del ejercicio, consulta `kubectl get events -n security-lab --sort-by=.lastTimestamp` y `kubectl describe pod NOMBRE -n security-lab`. En otros namespaces, ajusta `-n`. Si aparece `ImagePullBackOff`, revisa el acceso del nodo al registro, la etiqueta y la arquitectura antes de interpretar el fallo como un resultado del laboratorio. No desactives la validación TLS.
+
+4. **¡Inicia el primer laboratorio!** Entra a [`01-gateway-api/README.md`](./01-gateway-api/README.md) y avanza módulo por módulo.
 
 ---
 

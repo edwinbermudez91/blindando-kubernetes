@@ -1,5 +1,7 @@
 # 🔒 Lab 07: Gestión Segura de Secretos (Sealed Secrets vs. OpenBao)
 
+> **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-07`, comprueba con `make test-07` y al terminar usa `make clean-07`. Requiere kubeseal.
+
 ¡Bienvenido al laboratorio de gestión de secretos en Kubernetes! 🚀  
 Por defecto, los objetos `Secret` de Kubernetes solo están codificados en **Base64** (no cifrados) y se almacenan en **`etcd`**. En este laboratorio aprenderás **dos enfoques complementarios** usados en entornos productivos, organizados paso a paso:
 
@@ -14,6 +16,8 @@ Por defecto, los objetos `Secret` de Kubernetes solo están codificados en **Bas
 | **Autenticación** | Llave pública/privada del controlador en el clúster | **Kubernetes Auth Method** (JWT del `ServiceAccount` del pod + políticas por ruta) |
 | **Rotación de secretos** | Debes volver a cifrar con `kubeseal` y hacer commit/apply | **Dinámica en caliente:** actualizas en OpenBao y el sidecar refresca el archivo en memoria |
 | **Caso de uso ideal** | Repos GitOps simples (Argo CD / Flux) sin infraestructura extra de Vault | Microservicios (`Frontend + Backend + API`), mínimo privilegio estricto y cumplimiento CKS |
+
+Ambas prácticas son independientes. Usa datos ficticios y un entorno dedicado. Antes de retirar el controlador de Sealed Secrets, elimina sus recursos de prueba. En OpenBao, el modo dev pierde los datos al reiniciar el servidor. Sigue la limpieza de cada subguía antes de retirar sus componentes.
 
 ```mermaid
 flowchart TB

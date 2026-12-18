@@ -51,7 +51,7 @@ Instalamos OpenBao en modo `dev` (ligero para laboratorio local, sin base de dat
 helm repo add openbao https://openbao.github.io/openbao-helm
 helm repo update openbao
 
-helm upgrade --install openbao openbao/openbao \
+helm upgrade --install openbao openbao/openbao --version 0.30.8 \
   --namespace openbao \
   --create-namespace \
   --set "server.dev.enabled=true" \
@@ -79,47 +79,12 @@ Entramos al servidor OpenBao para:
 3. Crear políticas y roles que atan cada `ServiceAccount` únicamente a su ruta:
 
 ```bash
-kubectl exec -n openbao openbao-0 -- sh -c '
-export BAO_ADDR=http://127.0.0.1:8200
-export BAO_TOKEN=root
-
-# 1. Cargar secretos separados por capa
-bao kv put secret/app/backend INTERNAL_API_KEY=super-key-v1 JWT_SECRET=jwt-secret-v1
-bao kv put secret/app/api INTERNAL_API_KEY=super-key-v1 DB_PASSWORD=db-pass-super-secreta
-
-# 2. Habilitar autenticación con Kubernetes
-bao auth enable kubernetes || true
-bao write auth/kubernetes/config kubernetes_host="https://kubernetes.default.svc"
-
-# 3. Políticas de mínimo privilegio
-bao policy write backend-policy - <<EOF
-path "secret/data/app/backend" {
-  capabilities = ["read"]
-}
-EOF
-
-bao policy write api-policy - <<EOF
-path "secret/data/app/api" {
-  capabilities = ["read"]
-}
-EOF
-
-# 4. Vincular cada ServiceAccount a su política
-bao write auth/kubernetes/role/backend-role \
-  bound_service_account_names=backend-sa \
-  bound_service_account_namespaces=demo-openbao \
-  policies=backend-policy \
-  ttl=1h
-
-bao write auth/kubernetes/role/api-role \
-  bound_service_account_names=api-sa \
-  bound_service_account_namespaces=demo-openbao \
-  policies=api-policy \
-  ttl=1h
-'
+kubectl exec -i -n openbao openbao-0 -- sh -es < ../../scripts/configure-openbao.sh
 ```
 
 ---
+
+Consulta [el script de configuración](../../scripts/configure-openbao.sh) para revisar las políticas y los roles aplicados.
 
 ### 3️⃣ Desplegar la Aplicación (Frontend + Backend + API)
 
@@ -157,7 +122,7 @@ Visita **`http://localhost:8081`** y verás el panel respondiendo **`HTTP 200`**
 2. Verifica dónde viven los secretos dentro del pod `backend`:
    ```bash
    kubectl exec -n demo-openbao deploy/backend -c backend -- df -h /vault/secrets
-   kubectl exec -n demo-openbao deploy/backend -c backend -- cat /vault/secrets/config
+   kubectl exec -n demo-openbao deploy/backend -c backend -- test -s /vault/secrets/config
    ```
    > ✅ **Resultado esperado:** `/vault/secrets` está montado como **`tmpfs`** (memoria RAM volátil del pod). Si el pod muere, el archivo desaparece y nunca tocó disco ni `etcd`.
 
@@ -203,9 +168,11 @@ Tanto `api` como `backend` tienen la anotación `vault.hashicorp.com/template-st
 ## 🧹 Limpieza del Laboratorio
 
 ```bash
-kubectl delete -f manifests/ --ignore-not-found
+# 00-namespace-sa.yaml también define el namespace. Conserva ese recurso.
+kubectl delete -f manifests/03-frontend.yaml -f manifests/02-backend.yaml -f manifests/01-api.yaml --ignore-not-found
+kubectl delete serviceaccount frontend-sa backend-sa api-sa -n demo-openbao --ignore-not-found
+# Solo si instalaste esta instancia exclusiva en modo dev. Se perderán sus datos.
 helm uninstall openbao -n openbao
-kubectl delete namespace openbao
 ```
 
 ---

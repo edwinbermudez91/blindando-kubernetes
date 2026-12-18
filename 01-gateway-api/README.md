@@ -1,5 +1,7 @@
 # 🌐 Lab 01: Kubernetes Gateway API — El Sucesor Moderno del Ingress
 
+> **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-01`, comprueba con `make test-01` y al terminar usa `make clean-01`.
+
 ¡Bienvenido al laboratorio de **Gateway API**! 🚀 En este módulo aprenderás a instalar y configurar **Kubernetes Gateway API**, la evolución oficial del recurso `Ingress`. Esta API permite gestionar el tráfico de entrada al clúster de forma estandarizada, segura y con una clara separación de responsabilidades entre equipos de plataforma y de aplicación.
 
 ---
@@ -227,20 +229,20 @@ kubectl auth can-i create httproutes \
 
 ## 🧹 Limpieza del Laboratorio
 
-Elimina los recursos del laboratorio en orden:
+Si continúas con 03, 06 o 09, ejecuta solo el primer bloque. El manifiesto 02 incluye el namespace completo, por eso se eliminan sus recursos por nombre.
 
 ```bash
 # Eliminar los manifiestos del laboratorio
 kubectl delete -f manifests/03-httproute.yaml --ignore-not-found
-kubectl delete -f manifests/02-demo-app.yaml --ignore-not-found
+kubectl delete deployment/demo-app service/demo-app -n demo-app --ignore-not-found
+```
+
+Solo al terminar con todas las rutas dependientes y si instalaste el controlador en este laboratorio:
+
+```bash
 kubectl delete -f manifests/01-gateway.yaml --ignore-not-found
 
-# Eliminar el namespace de la aplicación
-kubectl delete namespace demo-app --ignore-not-found
-
-# (Opcional) Desinstalar Envoy Gateway (controlador + CRDs) y limpiar el namespace
 helm uninstall eg -n envoy-gateway-system
-kubectl delete namespace envoy-gateway-system --ignore-not-found
 ```
 
 ---

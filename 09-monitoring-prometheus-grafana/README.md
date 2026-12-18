@@ -1,5 +1,7 @@
 # 📊 Lab 09: Monitoreo Integral del Clúster y Postura de Seguridad (Trivy + Grafana)
 
+> **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-09`, comprueba con `make test-09` y al terminar usa `make clean-09`. Requiere `make lab-03`.
+
 ¡Bienvenido al laboratorio final de observabilidad! En este módulo aprenderás a instalar el estándar de la industria para monitoreo en Kubernetes: **kube-prometheus-stack**. Este conjunto de herramientas extrae y grafica automáticamente las métricas de todos tus nodos y pods. Además, integraremos los resultados de seguridad del **Lab 03 (Trivy)** para tener un único dashboard que combine rendimiento y seguridad.
 
 ---
@@ -38,6 +40,7 @@ El `ServiceMonitor` llamado `trivy-operator-monitor` selecciona el servicio de T
 
 - Un clúster de Kubernetes activo.
 - [Helm](https://helm.sh/docs/intro/install/) instalado.
+- Antes de instalar, verifica el operador con `kubectl rollout status deployment/trivy-operator -n trivy-system --timeout=2m`. Si falta, vuelve al paso de instalación del 03.
 - Haber completado el **Lab 03 (Trivy Operator)**, de modo que el namespace `trivy-system` ya exista y el operador esté corriendo.
 - (Opcional) Haber completado el **Lab 01 (Gateway API)** para exponer Grafana a través de Envoy.
 
@@ -57,7 +60,7 @@ helm repo update
 kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
 
 # Instalar el stack con nuestros valores personalizados
-helm upgrade --install kube-prometheus prometheus-community/kube-prometheus-stack \
+helm upgrade --install kube-prometheus prometheus-community/kube-prometheus-stack --version 94.2.0 \
   --namespace monitoring \
   -f values-prometheus.yaml
 ```
@@ -73,13 +76,18 @@ Existen dos formas de acceder al dashboard de Grafana.
 
 #### Opción A: Port-Forward (Local)
 ```bash
-kubectl port-forward service/kube-prometheus-grafana 3000:80 -n monitoring --address 0.0.0.0
+kubectl port-forward service/kube-prometheus-grafana 3000:80 -n monitoring
 ```
 Abre tu navegador en **`http://localhost:3000/grafana/`** *(es obligatorio incluir `/grafana/` porque `serve_from_sub_path: true` está activo en `values-prometheus.yaml`)*.  
-*(Usuario: `admin`, Contraseña: `prom-operator`).*
+En otra terminal, recupera la contraseña generada para `admin`. Evita compartir la salida o incluirla en capturas.
+
+```bash
+kubectl get secret kube-prometheus-grafana -n monitoring -o jsonpath='{.data.admin-password}' | base64 -d
+echo
+```
 
 #### Opción B: Gateway API (Si completaste el Lab 01)
-Si tienes `envoy-gateway` y `gateway-lab` desplegados (del Lab 01), expón Grafana a través de un `HTTPRoute`:
+Reserva la ruta HTTP para una red de laboratorio aislada. Prefiere el acceso local para iniciar sesión. Si tienes `envoy-gateway` y `gateway-lab` desplegados (del Lab 01), expón Grafana a través de un `HTTPRoute`:
 
 1. Aplica el manifiesto de la ruta que expone Grafana bajo el prefijo `/grafana` y verifica que sea aceptada:
    ```bash
@@ -122,19 +130,19 @@ Ahora conectaremos los escaneos de seguridad y cumplimiento (CIS benchmarks/kube
    - En la siguiente pantalla, selecciona **Prometheus** en el menú desplegable que aparece en la parte inferior y haz clic en **Import**.
 
 **¡Magia! ✨** 
-Ahora tienes un panel interactivo que te muestra exactamente cuántas vulnerabilidades Críticas y Altas hay en tu clúster, y un resumen de las malas configuraciones descubiertas por la lógica interna de kube-bench. Todo centralizado.
+Ahora tienes un panel interactivo que te muestra exactamente cuántas vulnerabilidades Críticas y Altas hay en tu clúster, y las configuraciones que reporta Trivy Operator. Todo centralizado.
 
 ---
 
 ## 🧹 Limpieza del Laboratorio
 
-Para eliminar los recursos creados:
+Retira el ServiceMonitor antes de desinstalar Prometheus. Elimina la ruta solo si la creaste. Después puedes completar la limpieza del [03](../03-trivy-k8s/README.md) y del [01](../01-gateway-api/README.md).
 
 ```bash
 kubectl delete -f trivy-servicemonitor.yaml --ignore-not-found
+# Opcional si usaste Gateway API
 kubectl delete -f grafana-route.yaml --ignore-not-found
 helm uninstall kube-prometheus -n monitoring
-kubectl delete namespace monitoring
 ```
 
 

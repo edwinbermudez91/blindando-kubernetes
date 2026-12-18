@@ -47,7 +47,7 @@ El alcance elegido al cifrar determina dónde puede descifrarse el recurso.
 - [Helm 3](https://helm.sh/docs/intro/install/) instalado.
 - CLI `kubeseal` instalada en tu máquina local:
   - **macOS**: `brew install kubeseal`
-  - **Linux**: Descarga el binario desde el [repo oficial](https://github.com/bitnami-labs/sealed-secrets/releases).
+  - **Linux**: Descarga el binario desde el [repo oficial](https://github.com/bitnami/sealed-secrets/releases).
 
 ---
 
@@ -58,17 +58,18 @@ El controlador es el cerebro que gestiona las llaves criptográficas y realiza e
 
 ```bash
 # 1. Añadimos el repositorio oficial
-helm repo add sealed-secrets https://bitnami-labs.github.io/sealed-secrets
+helm repo add sealed-secrets https://bitnami.github.io/sealed-secrets --force-update
 
 # 2. Instalamos el controlador
-helm install sealed-secrets-controller sealed-secrets/sealed-secrets -n kube-system
+helm install sealed-secrets-controller sealed-secrets/sealed-secrets --version 2.22.0 -n kube-system
 ```
 
 ### 2️⃣ Crear un Secreto local (Sin encriptar) ⚠️
 Primero generamos un secreto común. **Nota crítica:** Este archivo (`secret-raw.yaml`) contiene datos sensibles y nunca debe ser subido a Git.
 
 ```bash
-kubectl create secret generic my-db-creds \
+umask 077
+kubectl create secret generic my-db-creds -n default \
     --from-literal=username=admin \
     --from-literal=password=Passw0rd! \
     --dry-run=client -o yaml > secret-raw.yaml
@@ -87,17 +88,17 @@ Ahora aplicamos el recurso encriptado. El controlador detectará el `SealedSecre
 
 ```bash
 # Aplicamos el secreto sellado
-kubectl apply -f sealed-secret.yaml
+kubectl apply -n default -f sealed-secret.yaml
 
 # Verificamos que ambos recursos existan
-kubectl get sealedsecret my-db-creds
-kubectl get secret my-db-creds
+kubectl wait --for=condition=Synced sealedsecret/my-db-creds -n default --timeout=90s
+kubectl get secret my-db-creds -n default
 ```
 
 **Validar el contenido desencriptado:**
 ```bash
 # Ver el password original para confirmar que el controlador hizo su trabajo
-kubectl get secret my-db-creds -o jsonpath='{.data.password}' | base64 -d
+kubectl get secret my-db-creds -n default -o jsonpath='{.data.password}' | base64 -d
 ```
 
 ### 5️⃣ Limpieza de Seguridad (MUY IMPORTANTE) 🧹
@@ -131,7 +132,7 @@ kubeseal --scope strict --format=yaml < manifests/strict/secret-raw.yaml > manif
 # 2. ✅ Escenario de Éxito: Aplicar en 'default' y desplegar Pod
 kubectl apply -f manifests/strict/sealed-strict.yaml -n default
 kubectl apply -f manifests/strict/pod-success.yaml
-kubectl get pod strict-success-pod # Debería estar 'Running'
+kubectl get pod strict-success-pod -n default # Debería estar 'Running'
 
 # 3. ❌ Escenario de Fallo: Intentar aplicar el mismo secreto en 'dev'
 # Un atacante copia el archivo y cambia el namespace a 'dev' en el YAML para engañar a Kubernetes
@@ -144,7 +145,7 @@ kubectl apply -f manifests/strict/sealed-strict-hacked.yaml
 kubectl apply -f manifests/strict/pod-fail.yaml
 
 # Verificamos que falla. El controlador detectó la manipulación del namespace y NO descifró el secreto.
-kubectl get pod strict-fail-pod -n dev # Se quedará en 'ContainerCreating' (Error: SecretNotFound)
+kubectl get pod strict-fail-pod -n dev # Se quedará en 'CreateContainerConfigError' (Error: SecretNotFound)
 ```
 
 #### 2. Namespace-wide
@@ -172,7 +173,7 @@ kubectl apply -f manifests/namespace-wide/sealed-namespace-hacked.yaml
 kubectl apply -f manifests/namespace-wide/pod-fail.yaml
 
 # Verificamos que falla. Aunque el scope permite cambiar el nombre, NO permite cambiar el namespace.
-kubectl get pod ns-fail-pod -n frontend # Se quedará en 'ContainerCreating' porque el controlador no descifró el secreto.
+kubectl get pod ns-fail-pod -n frontend # Se quedará en 'CreateContainerConfigError' porque el controlador no descifró el secreto.
 ```
 
 #### 3. Cluster-wide
@@ -184,10 +185,10 @@ El secreto puede ser descifrado en **cualquier namespace** y con **cualquier nom
 kubeseal --scope cluster-wide --format=yaml < manifests/cluster-wide/secret-raw.yaml > manifests/cluster-wide/sealed-cluster.yaml
 
 # 2. ✅ Escenario de Éxito: Aplicar en múltiples namespaces
-kubectl apply -f manifests/cluster-wide/sealed-cluster.yaml -n dev
+sed 's/namespace: default/namespace: dev/g' manifests/cluster-wide/sealed-cluster.yaml | kubectl apply -n dev -f -
 kubectl apply -f manifests/cluster-wide/pod-dev.yaml
 
-kubectl apply -f manifests/cluster-wide/sealed-cluster.yaml -n frontend
+sed 's/namespace: default/namespace: frontend/g' manifests/cluster-wide/sealed-cluster.yaml | kubectl apply -n frontend -f -
 kubectl apply -f manifests/cluster-wide/pod-frontend.yaml
 
 # Ambos Pods funcionarán perfectamente
@@ -195,8 +196,8 @@ kubectl get pod cluster-dev-pod -n dev
 kubectl get pod cluster-frontend-pod -n frontend
 ```
 > 💡 **Respuesta esperada en los 3 scopes:**
-> - **`strict`:** `strict-success-pod` queda en **`Running`**, mientras `strict-fail-pod` queda atascado en **`ContainerCreating`** (en `kubectl describe pod` verás `MountVolume.SetUp failed for volume ... secret "..." not found`).
-> - **`namespace-wide`:** `ns-success-pod` en `backend` pasa a **`Running`**, mientras `ns-fail-pod` en `frontend` queda en **`ContainerCreating`**.
+> - **`strict`:** `strict-success-pod` queda en **`Running`**, mientras `strict-fail-pod` queda atascado en **`CreateContainerConfigError`** (en `kubectl describe pod` verás `Error: secret "..." not found`).
+> - **`namespace-wide`:** `ns-success-pod` en `backend` pasa a **`Running`**, mientras `ns-fail-pod` en `frontend` queda en **`CreateContainerConfigError`**.
 > - **`cluster-wide`:** tanto `cluster-dev-pod` como `cluster-frontend-pod` pasan a **`Running`**.
 > **⚠️ Riesgo de Seguridad**: Si sellas las credenciales de Producción como `cluster-wide`, cualquier desarrollador podría aplicarlas en `dev`, montar el secreto y obtener acceso a datos reales. Usa este scope solo para configuraciones genéricas compartidas.
 
@@ -207,16 +208,21 @@ Por defecto, el controlador genera una nueva llave cada 30 días. Los secretos v
 
 ## 🧹 Limpieza del Laboratorio
 
-Para dejar el clúster como estaba, eliminamos los recursos y el controlador:
+Elimina los pods y los SealedSecrets de las prácticas realizadas. Comprueba que los Secrets generados se retiren con sus propietarios. Conserva los namespaces.
 
 ```bash
-# Borrar los secretos creados
-kubectl delete sealedsecret my-db-creds
-kubectl delete secret my-db-creds
-
-# Desinstalar el controlador
-helm uninstall sealed-secrets-controller -n kube-system
+kubectl delete pod strict-success-pod -n default --ignore-not-found
+kubectl delete pod strict-fail-pod cluster-dev-pod -n dev --ignore-not-found
+kubectl delete pod ns-success-pod -n backend --ignore-not-found
+kubectl delete pod ns-fail-pod cluster-frontend-pod -n frontend --ignore-not-found
+kubectl delete sealedsecret my-db-creds strict-creds -n default --ignore-not-found
+kubectl delete sealedsecret strict-creds global-creds -n dev --ignore-not-found
+kubectl delete sealedsecret db-creds-api -n backend --ignore-not-found
+kubectl delete sealedsecret db-creds-api global-creds -n frontend --ignore-not-found
+kubectl get sealedsecrets -A
 ```
+
+Elimina la copia local de prueba `secret-raw.yaml` creada en este directorio. Conserva los ejemplos de `manifests/`. Solo si instalaste el controlador para este ejercicio y no quedan otros consumidores, ejecuta `helm uninstall sealed-secrets-controller -n kube-system`. No elimines las claves de sellado mientras necesites recuperar recursos cifrados.
 
 
 ---

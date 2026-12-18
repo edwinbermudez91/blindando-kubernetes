@@ -68,3 +68,13 @@ trivy-report*.txt
 *.tfstate
 *.tfstate.*
 *.tfvars
+
+# Archivos locales generados en los laboratorios 07 y 08
+/07-secrets/01-sealed-secrets/secret-raw.yaml
+enc.yaml
+*.snapshot.db
+
+# Estado privado del laboratorio 00
+/.lab/
+__pycache__/
+/.venv/
