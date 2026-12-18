@@ -21,51 +21,8 @@ Este repositorio está diseñado como una guía interactiva y paso a paso de **D
 ## 🏗️ Arquitectura de Defensa en Profundidad (Módulos 01 a 13)
 
 <div align="center">
-  <img src="./assets/arquitectura-defensa.svg" width="100%" alt="Arquitectura base de Defensa en Profundidad — Módulos 01 a 09 de Blindando Kubernetes" />
+  <img src="./assets/arquitectura-defensa.svg" width="100%" alt="Arquitectura de Defensa en Profundidad — 13 Módulos de Hardening de Blindando Kubernetes" />
 </div>
-
-<br/>
-
-```mermaid
-flowchart TB
-    accTitle: Arquitectura completa de Defensa en Profundidad (Módulos 01 a 13)
-
-    subgraph L1["🌐 Capa 1 · Borde y Red"]
-        M01["01 · Gateway API<br/>(Envoy Gateway)"]
-        M05["05 · NetworkPolicies<br/>(Zero-Trust L3/L4)"]
-    end
-
-    subgraph L2["🔐 Capa 2 · Identidad, Admisión y Cuotas"]
-        M04["04 · RBAC<br/>(Mínimo privilegio)"]
-        M12["12 · Tokens proyectados<br/>(Audiencia &amp; expiración)"]
-        M10["10 · Pod Security Admission<br/>(Perfil restricted)"]
-        M11["11 · Cuotas y LimitRange<br/>(requests / limits)"]
-    end
-
-    subgraph L3["🔑 Capa 3 · Secretos, Datos y Supply Chain"]
-        M03["03 · Trivy &amp; Hardening<br/>(CVEs &amp; registros)"]
-        M07["07 · Sealed Secrets &amp; OpenBao<br/>(GitOps &amp; tmpfs)"]
-        M08["08 · Encryption at Rest<br/>(aescbc en etcd)"]
-    end
-
-    subgraph L4["👁️ Capa 4 · Auditoría, Runtime y Resiliencia"]
-        M02["02 · kube-bench<br/>(CIS Benchmark)"]
-        M06["06 · Falco (eBPF)<br/>(Detección runtime)"]
-        M09["09 · Prometheus &amp; Grafana<br/>(Métricas Trivy)"]
-        M13["13 · PodDisruptionBudget<br/>(Continuidad en drain)"]
-    end
-
-    L1 --> L2 --> L3 --> L4
-
-    classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
-    style L1 fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
-    style L2 fill:#f8fafc,stroke:#16a34a,stroke-width:1.5px,color:#0f172a
-    style L3 fill:#f8fafc,stroke:#ea580c,stroke-width:1.5px,color:#0f172a
-    style L4 fill:#f8fafc,stroke:#7c3aed,stroke-width:1.5px,color:#0f172a
-    linkStyle default stroke:#334155,stroke-width:2px
-```
-
-<sub>El diagrama SVG superior ilustra el recorrido operativo base (módulos `01`–`09`); el diagrama Mermaid integra también los controles nativos de admisión, identidad, cuotas y continuidad (`10`–`13`).</sub>
 
 ---
 
