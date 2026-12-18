@@ -27,6 +27,8 @@ flowchart TB
     classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
     classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
     classDef note fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-width:1.5px
+
+    linkStyle default stroke:#159447,stroke-width:2.5px
 ```
 
 ---

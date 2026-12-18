@@ -26,6 +26,9 @@ flowchart TB
     classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
     classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
     classDef bad fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d,stroke-width:1.5px
+
+    linkStyle default stroke:#159447,stroke-width:2.5px
+    linkStyle 2 stroke:#e13b40,stroke-width:2.5px
 ```
 
 El rol define qué puede hacer `viewer`. Configurar `automountServiceAccountToken: false` evita el montaje automático del token en el pod y conserva los permisos de la cuenta.

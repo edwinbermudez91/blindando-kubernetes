@@ -27,6 +27,9 @@ flowchart TB
     classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
     classDef bad fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d,stroke-width:1.5px
     classDef note fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-width:1.5px
+
+    linkStyle default stroke:#159447,stroke-width:2.5px
+    linkStyle 4 stroke:#e13b40,stroke-width:2.5px
 ```
 
 ## Pasos

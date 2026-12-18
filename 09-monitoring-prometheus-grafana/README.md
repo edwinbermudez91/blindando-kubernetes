@@ -26,6 +26,8 @@ flowchart TB
 
     classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
     classDef core fill:#164e63,stroke:#155e75,color:#ffffff,stroke-width:1.5px
+
+    linkStyle default stroke:#159447,stroke-width:2.5px
 ```
 
 El `ServiceMonitor` llamado `trivy-operator-monitor` selecciona el servicio de Trivy por etiquetas y define la ruta y el intervalo de recolección.
