@@ -18,11 +18,54 @@ Este repositorio está diseñado como una guía interactiva y paso a paso de **D
 
 ---
 
-## 🏗️ Arquitectura de Defensa en Profundidad (Módulos 01 a 09)
+## 🏗️ Arquitectura de Defensa en Profundidad (Módulos 01 a 13)
 
 <div align="center">
-  <img src="./assets/arquitectura-defensa.svg" width="100%" alt="Arquitectura de Defensa en Profundidad — Módulos 01 a 09 de Blindando Kubernetes" />
+  <img src="./assets/arquitectura-defensa.svg" width="100%" alt="Arquitectura base de Defensa en Profundidad — Módulos 01 a 09 de Blindando Kubernetes" />
 </div>
+
+<br/>
+
+```mermaid
+flowchart TB
+    accTitle: Arquitectura completa de Defensa en Profundidad (Módulos 01 a 13)
+
+    subgraph L1["🌐 Capa 1 · Borde y Red"]
+        M01["01 · Gateway API<br/>(Envoy Gateway)"]
+        M05["05 · NetworkPolicies<br/>(Zero-Trust L3/L4)"]
+    end
+
+    subgraph L2["🔐 Capa 2 · Identidad, Admisión y Cuotas"]
+        M04["04 · RBAC<br/>(Mínimo privilegio)"]
+        M12["12 · Tokens proyectados<br/>(Audiencia &amp; expiración)"]
+        M10["10 · Pod Security Admission<br/>(Perfil restricted)"]
+        M11["11 · Cuotas y LimitRange<br/>(requests / limits)"]
+    end
+
+    subgraph L3["🔑 Capa 3 · Secretos, Datos y Supply Chain"]
+        M03["03 · Trivy &amp; Hardening<br/>(CVEs &amp; registros)"]
+        M07["07 · Sealed Secrets &amp; OpenBao<br/>(GitOps &amp; tmpfs)"]
+        M08["08 · Encryption at Rest<br/>(aescbc en etcd)"]
+    end
+
+    subgraph L4["👁️ Capa 4 · Auditoría, Runtime y Resiliencia"]
+        M02["02 · kube-bench<br/>(CIS Benchmark)"]
+        M06["06 · Falco (eBPF)<br/>(Detección runtime)"]
+        M09["09 · Prometheus &amp; Grafana<br/>(Métricas Trivy)"]
+        M13["13 · PodDisruptionBudget<br/>(Continuidad en drain)"]
+    end
+
+    L1 --> L2 --> L3 --> L4
+
+    classDef default fill:#eff6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    style L1 fill:#f8fafc,stroke:#0284c7,stroke-width:1.5px,color:#0f172a
+    style L2 fill:#f8fafc,stroke:#16a34a,stroke-width:1.5px,color:#0f172a
+    style L3 fill:#f8fafc,stroke:#ea580c,stroke-width:1.5px,color:#0f172a
+    style L4 fill:#f8fafc,stroke:#7c3aed,stroke-width:1.5px,color:#0f172a
+    linkStyle default stroke:#334155,stroke-width:2px
+```
+
+<sub>El diagrama SVG superior ilustra el recorrido operativo base (módulos `01`–`09`); el diagrama Mermaid integra también los controles nativos de admisión, identidad, cuotas y continuidad (`10`–`13`).</sub>
 
 ---
 
@@ -147,27 +190,27 @@ Consulta los registros de [estabilización](./docs/validacion-fase-1.md) y [auto
     </tr>
     <tr>
       <td><b>10 · Pod Security Admission</b><br/><code>10-pod-security/</code></td>
-      <td align="center">Intermedio<br/><sub>⏱️ ~15 min</sub></td>
-      <td>Aplicar el perfil restricted.</td>
-      <td align="center"><a href="./10-pod-security/README.md">📘 Guía</a></td>
+      <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~15 min</sub></td>
+      <td>Perfil <code>restricted</code> (<code>v1.34</code>) por etiquetas de namespace, bloqueo de <code>allowPrivilegeEscalation</code> y validación con <code>--dry-run=server</code>.</td>
+      <td align="center"><a href="./10-pod-security/README.md">🛡️ Guía</a><br/><sub><a href="./10-pod-security">📂 YAMLs</a></sub></td>
     </tr>
     <tr>
-      <td><b>11 · Cuotas de recursos</b><br/><code>11-resource-quotas/</code></td>
-      <td align="center">Intermedio<br/><sub>⏱️ ~20 min</sub></td>
-      <td>Distinguir solicitudes, límites y cuota.</td>
-      <td align="center"><a href="./11-resource-quotas/README.md">📘 Guía</a></td>
+      <td><b>11 · Cuotas de Recursos</b><br/><code>11-resource-quotas/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~20 min</sub></td>
+      <td><code>LimitRange</code> + <code>ResourceQuota</code>: diferencia entre <code>requests</code>, <code>limits</code> y rechazo por <code>exceeded quota</code>.</td>
+      <td align="center"><a href="./11-resource-quotas/README.md">📏 Guía</a><br/><sub><a href="./11-resource-quotas">📂 YAMLs</a></sub></td>
     </tr>
     <tr>
-      <td><b>12 · Tokens proyectados</b><br/><code>12-projected-tokens/</code></td>
-      <td align="center">Intermedio<br/><sub>⏱️ ~20 min</sub></td>
-      <td>Limitar la exposición de la identidad del pod.</td>
-      <td align="center"><a href="./12-projected-tokens/README.md">📘 Guía</a></td>
+      <td><b>12 · Tokens Proyectados</b><br/><code>12-projected-tokens/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~20 min</sub></td>
+      <td><code>automountServiceAccountToken: false</code> y proyección efímera con <code>audience: informes.lab</code> y vigencia de <code>600 s</code>.</td>
+      <td align="center"><a href="./12-projected-tokens/README.md">🪪 Guía</a><br/><sub><a href="./12-projected-tokens">📂 YAMLs</a></sub></td>
     </tr>
     <tr>
-      <td><b>13 · Interrupciones voluntarias</b><br/><code>13-disruption-budget/</code></td>
-      <td align="center">Intermedio<br/><sub>⏱️ ~20 min</sub></td>
-      <td>Medir el margen para mantenimiento.</td>
-      <td align="center"><a href="./13-disruption-budget/README.md">📘 Guía</a></td>
+      <td><b>13 · Interrupciones Voluntarias</b><br/><code>13-disruption-budget/</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Intermedio-0284C7?style=flat-square" alt="Intermedio" /><br/><sub>⏱️ ~20 min</sub></td>
+      <td><code>PodDisruptionBudget</code> (<code>minAvailable</code>) y transición de <code>disruptionsAllowed</code> para mantenimientos seguros sin bloquear <code>drain</code>.</td>
+      <td align="center"><a href="./13-disruption-budget/README.md">🔄 Guía</a><br/><sub><a href="./13-disruption-budget">📂 YAMLs</a></sub></td>
     </tr>
   </tbody>
 </table>
@@ -184,10 +227,10 @@ Consulta los registros de [estabilización](./docs/validacion-fase-1.md) y [auto
 - [ ] **Lab 07:** Sellar secretos para GitOps y comprobar los límites de `strict`, `namespace-wide` y `cluster-wide`.
 - [ ] **Lab 08:** Configurar cifrado `aescbc` en `kube-apiserver` y verificar secretos cifrados en `etcd`.
 - [ ] **Lab 09:** Integrar métricas de Trivy Operator en Prometheus y visualizarlas en Grafana.
-- [ ] **Lab 10** · Aplicar el perfil restricted.
-- [ ] **Lab 11** · Distinguir solicitudes, límites y cuota.
-- [ ] **Lab 12** · Limitar la exposición de la identidad del pod.
-- [ ] **Lab 13** · Medir el margen para mantenimiento.
+- [ ] **Lab 10:** Aplicar el perfil `restricted` con Pod Security Admission y corregir `allowPrivilegeEscalation`.
+- [ ] **Lab 11:** Combinar `LimitRange` y `ResourceQuota` para distinguir `requests`, `limits` y margen de cuota.
+- [ ] **Lab 12:** Proyectar un `serviceAccountToken` con audiencia (`informes.lab`) y expiración corta (`600 s`).
+- [ ] **Lab 13:** Configurar un `PodDisruptionBudget` y comprobar la variación de `disruptionsAllowed`.
 
 </details>
 
@@ -207,10 +250,11 @@ blindando-kubernetes/
 ├── 📂 07-secrets/                       # Gestión de secretos: Sealed Secrets (GitOps) y OpenBao (credenciales en memoria)
 ├── 📂 08-encryption-at-rest/            # Cifrado de secretos en reposo en etcd (aescbc / KMS)
 ├── 📂 09-monitoring-prometheus-grafana/ # Observabilidad del clúster e integración con Trivy Operator
-├── 📂 10-pod-security/                     # Pod Security Admission
-├── 📂 11-resource-quotas/                  # Cuotas de recursos
-├── 📂 12-projected-tokens/                 # Tokens proyectados
-├── 📂 13-disruption-budget/                # Interrupciones voluntarias
+├── 📂 10-pod-security/                  # Pod Security Admission (perfil restricted)
+├── 📂 11-resource-quotas/               # LimitRange y ResourceQuota
+├── 📂 12-projected-tokens/              # Tokens proyectados con audiencia y expiración
+├── 📂 13-disruption-budget/             # PodDisruptionBudget y margen de desalojo
+├── 📂 docs/                             # Guías de prácticas y reportes de validación (Fases 1–4)
 ├── 📂 scripts/                          # Gestión del entorno, despliegue y pruebas
 ├── 📂 tests/                            # Validaciones locales y aislamiento del contexto
 └── Makefile                            # Comandos comunes para los laboratorios
@@ -260,7 +304,9 @@ Para aprovechar al máximo estos laboratorios sin bloqueos técnicos, asegúrate
 Material diseñado y mantenido por **Edwin Bermúdez** — *Senior DevOps & SRE | Cloud Native Instructor*.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-edwin--bermudez--cuervo-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/edwin-bermudez-cuervo)
+[![YouTube](https://img.shields.io/badge/YouTube-@edwinbermudez91-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@edwinbermudez91)
 [![GitHub](https://img.shields.io/badge/GitHub-@edwinbermudez91-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/edwinbermudez91)
+[![Portafolio](https://img.shields.io/badge/Web-edwinbermudez91.github.io-0D9488?style=for-the-badge&logo=googlechrome&logoColor=white)](https://edwinbermudez91.github.io/)
 [![Fundamentos de Kubernetes](https://img.shields.io/badge/Curso-Fundamentos_de_Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes)
 
 ---
