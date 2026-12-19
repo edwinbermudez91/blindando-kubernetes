@@ -1,5 +1,7 @@
 # 🌐 Lab 01: Kubernetes Gateway API — El Sucesor Moderno del Ingress
 
+> ⬅️ [Anterior: Lab 00](../00-environment-setup/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Lab 02](../02-kube-bench/README.md) ➡️
+
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-01`, comprueba con `make test-01` y al terminar usa `make clean-01`.
 
 **[Práctica ampliada · HTTPS y límites entre equipos](./practica/README.md)** · 25 min. Demuestra que solo demo-app puede publicar contenido por HTTPS mientras la plataforma conserva el control de la redirección.

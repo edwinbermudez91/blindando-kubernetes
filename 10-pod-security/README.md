@@ -1,5 +1,7 @@
 # 🛡️ Lab 10: Pod Security Admission (Perfil `restricted`)
 
+> ⬅️ [Anterior: Lab 09](../09-monitoring-prometheus-grafana/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Lab 11](../11-resource-quotas/README.md) ➡️
+
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-10`, comprueba con `make test-10` y al terminar usa `make clean-10`.
 
 En Kubernetes moderno, **Pod Security Admission (PSA)** reemplaza a las antiguas `PodSecurityPolicy` y actúa como un controlador de admisión nativo que valida cada Pod antes de guardarlo en `etcd`. En este laboratorio aplicarás el perfil más estricto (`restricted`) en `v1.34`, compararás un Pod seguro contra uno inseguro y corregirás el campo exacto que provoca el rechazo.

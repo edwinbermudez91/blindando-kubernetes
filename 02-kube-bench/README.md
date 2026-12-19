@@ -1,5 +1,7 @@
 # Lab 02 · Auditoría CIS con kube-bench
 
+> ⬅️ [Anterior: Lab 01](../01-gateway-api/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Lab 03](../03-trivy-k8s/README.md) ➡️
+
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-02`, comprueba con `make test-02` y al terminar usa `make clean-02`.
 
 **[Práctica ampliada · Comparación de auditorías CIS](./practica/README.md)** · 20 min. Determina qué controles cambiaron aunque dos informes tengan el mismo número de fallos.

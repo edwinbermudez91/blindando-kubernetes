@@ -1,5 +1,7 @@
 # P2 · Aislar la API de pedidos
 
+> ⬅️ [Anterior: P1](../p1/README.md) · 🏠 [Inicio](../../README.md) · [Siguiente: P3](../p3/README.md) ➡️
+
 Una API devuelve el pedido ficticio 42. El equipo necesita demostrar que el acceso cambia con la identidad declarada del cliente y que la API sigue disponible.
 
 [Preparación y evaluación](../README.md) · [Red](../../05-network-policies/README.md) · [Admisión](../../10-pod-security/README.md)
@@ -39,3 +41,11 @@ Si el tráfico sigue permitido, revisa Calico y otras políticas que permitan la
 ```bash
 make clean-p2
 ```
+
+---
+
+<div align="center">
+
+⬅️ [Anterior: P1](../p1/README.md) · 🏠 [Inicio](../../README.md) · [Siguiente: P3](../p3/README.md) ➡️
+
+</div>

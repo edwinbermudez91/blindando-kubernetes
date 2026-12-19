@@ -1,5 +1,7 @@
 # 🦅 Lab 06: Detección de Amenazas en Tiempo de Ejecución con Falco (Simulación de Crypto-Mining)
 
+> ⬅️ [Anterior: Lab 05](../05-network-policies/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Lab 07](../07-secrets/README.md) ➡️
+
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-06`, comprueba con `make test-06` y al terminar usa `make clean-06`.
 
 **[Práctica ampliada · Clasificar alertas y verificar la contención](./practica/README.md)** · 20 min. Distingue varias ejecuciones de un mismo proceso de incidentes independientes y comprueba el cese de actividad.

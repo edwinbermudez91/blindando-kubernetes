@@ -1,5 +1,7 @@
 # 🔄 Lab 13: Presupuesto de Interrupciones (`PodDisruptionBudget`)
 
+> ⬅️ [Anterior: Lab 12](../12-projected-tokens/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Proyectos](../proyectos/README.md) ➡️
+
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-13`, comprueba con `make test-13` y al terminar usa `make clean-13`.
 
 Durante tareas de mantenimiento (actualizaciones de nodos, parches de kernel o `kubectl drain`), Kubernetes necesita desalojar Pods de forma controlada sin dejar tus servicios fuera de línea. Un **`PodDisruptionBudget` (PDB)** define cuántas réplicas deben permanecer disponibles ante **interrupciones voluntarias**.
@@ -112,4 +114,4 @@ make clean-13
 
 ---
 
-⬅️ [Lab 12: Tokens proyectados](../12-projected-tokens/README.md) · 🏠 [Volver al itinerario](../README.md)
+⬅️ [Lab 12: Tokens proyectados](../12-projected-tokens/README.md) · 🏠 [Volver al itinerario](../README.md) · [Siguiente: Proyectos](../proyectos/README.md) ➡️

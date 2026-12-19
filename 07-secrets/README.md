@@ -1,5 +1,7 @@
 # 🔒 Lab 07: Gestión Segura de Secretos (Sealed Secrets vs. OpenBao)
 
+> ⬅️ [Anterior: Lab 06](../06-falco-overview/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Lab 08](../08-encryption-at-rest/README.md) ➡️
+
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-07`, comprueba con `make test-07` y al terminar usa `make clean-07`. Requiere kubeseal.
 
 **[Práctica ampliada · Recuperación de Secrets y revocación de sesiones](./practica/README.md)** · 25 min. Compara qué sucede al retirar una credencial gestionada por un controlador y una sesión emitida por OpenBao.

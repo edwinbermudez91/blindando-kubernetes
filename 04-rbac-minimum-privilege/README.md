@@ -1,5 +1,7 @@
 # 🔐 Lab 04: Control de Acceso Basado en Roles (RBAC) y Mínimo Privilegio
 
+> ⬅️ [Anterior: Lab 03](../03-trivy-k8s/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Lab 05](../05-network-policies/README.md) ➡️
+
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-04`, comprueba con `make test-04` y al terminar usa `make clean-04`.
 
 **[Práctica ampliada · Separación de funciones y revocación](./practica/README.md)** · 15 min. Separa el equipo que observa aplicaciones del que revisa eventos y comprueba que la revocación no afecte a terceros.

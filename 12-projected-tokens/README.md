@@ -1,5 +1,7 @@
 # 🪪 Lab 12: Tokens Proyectados de ServiceAccount
 
+> ⬅️ [Anterior: Lab 11](../11-resource-quotas/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Lab 13](../13-disruption-budget/README.md) ➡️
+
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-12`, comprueba con `make test-12` y al terminar usa `make clean-12`.
 
 Por defecto, Kubernetes monta un token de `ServiceAccount` dentro de cada Pod en `/var/run/secrets/kubernetes.io/serviceaccount/token`, aunque la aplicación nunca hable con la API del clúster. En este laboratorio aplicarás el principio de **mínima exposición**: desactivarás el montaje automático y proyectarás un token efímero con **audiencia acotada (`informes.lab`)** y **vigencia corta (`600 s`)**.

@@ -1,5 +1,7 @@
 # 00 · Preparar, comprobar y retirar el entorno
 
+> 🏠 [Inicio](../README.md) · [Siguiente: Lab 01](../01-gateway-api/README.md) ➡️
+
 Al terminar tendrás un clúster de prácticas separado de tu contexto habitual y sabrás distinguir un fallo de despliegue de un control que realmente bloquea tráfico. Ejecuta los comandos `make` desde la raíz del repositorio, de uno en uno.
 
 | Perfil | Uso | Gestión |
@@ -112,3 +114,11 @@ Si el inicio se interrumpe, consulta `kind get clusters` y el nombre en `.lab/ki
 ## Proyectos integradores
 
 Con el entorno activo, sigue la [guía de los tres proyectos](../proyectos/README.md). No requieren conservar recursos de otros laboratorios.
+
+---
+
+<div align="center">
+
+🏠 [Inicio](../README.md) · [Siguiente: Lab 01](../01-gateway-api/README.md) ➡️
+
+</div>

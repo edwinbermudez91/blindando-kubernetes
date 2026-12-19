@@ -1,5 +1,7 @@
 # 🕸️ Lab 05: Aislamiento de Red con NetworkPolicies
 
+> ⬅️ [Anterior: Lab 04](../04-rbac-minimum-privilege/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Lab 06](../06-falco-overview/README.md) ➡️
+
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-05`, comprueba con `make test-05` y al terminar usa `make clean-05`.
 
 **[Práctica ampliada · Salida mínima, DNS y comunicación entre namespaces](./practica/README.md)** · 25 min. Mantén el acceso al backend y concede una única excepción hacia otro namespace.

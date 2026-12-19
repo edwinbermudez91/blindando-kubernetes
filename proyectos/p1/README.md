@@ -1,5 +1,7 @@
 # P1 · Acceso temporal al inventario
 
+> ⬅️ [Anterior: Proyectos](../README.md) · 🏠 [Inicio](../../README.md) · [Siguiente: P2](../p2/README.md) ➡️
+
 Un servicio de informes necesita consultar la lista de pods durante una revisión. El equipo debe poder revocar ese permiso manteniendo la carga en ejecución.
 
 [Preparación y evaluación](../README.md) · [RBAC](../../04-rbac-minimum-privilege/README.md) · [Admisión](../../10-pod-security/README.md) · [Tokens](../../12-projected-tokens/README.md)
@@ -40,3 +42,11 @@ Si falla la restauración, inspecciona el RoleBinding y vuelve a aplicar el arch
 ```bash
 make clean-p1
 ```
+
+---
+
+<div align="center">
+
+⬅️ [Anterior: Proyectos](../README.md) · 🏠 [Inicio](../../README.md) · [Siguiente: P2](../p2/README.md) ➡️
+
+</div>

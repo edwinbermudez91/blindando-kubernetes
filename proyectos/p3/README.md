@@ -1,5 +1,7 @@
 # P3 · Decidir un mantenimiento con cuota limitada
 
+> ⬅️ [Anterior: P2](../p2/README.md) · 🏠 [Inicio](../../README.md)
+
 Operaciones quiere añadir una réplica antes del mantenimiento. Calcula primero cuánta CPU queda y cuántas interrupciones voluntarias admite el presupuesto. Usa las [cuotas](../../11-resource-quotas/limites.yaml), el [presupuesto](../../13-disruption-budget/presupuesto.yaml) y el [perfil de admisión](../../10-pod-security/namespace.yaml).
 
 [Preparación y evaluación](../README.md)
@@ -38,3 +40,11 @@ Recoge la evidencia y retira el proyecto.
 ```bash
 make clean-p3
 ```
+
+---
+
+<div align="center">
+
+⬅️ [Anterior: P2](../p2/README.md) · 🏠 [Inicio](../../README.md)
+
+</div>

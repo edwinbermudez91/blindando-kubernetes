@@ -1,5 +1,7 @@
 # 🛡️ Lab 03: Escaneo de Clúster y Workloads con Trivy
 
+> ⬅️ [Anterior: Lab 02](../02-kube-bench/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Lab 04](../04-rbac-minimum-privilege/README.md) ➡️
+
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-03`, comprueba con `make test-03` y al terminar usa `make clean-03`.
 
 **[Práctica ampliada · Inventario de imágenes y admisión progresiva](./practica/README.md)** · 30 min. Compara las bibliotecas de dos imágenes y verifica la diferencia entre avisar y denegar una creación de Pod.

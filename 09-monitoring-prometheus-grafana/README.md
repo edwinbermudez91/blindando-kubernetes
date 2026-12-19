@@ -1,5 +1,7 @@
 # 📊 Lab 09: Monitoreo Integral del Clúster y Postura de Seguridad (Trivy + Grafana)
 
+> ⬅️ [Anterior: Lab 08](../08-encryption-at-rest/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Lab 10](../10-pod-security/README.md) ➡️
+
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-09`, comprueba con `make test-09` y al terminar usa `make clean-09`. Requiere `make lab-03`.
 
 **[Práctica ampliada · De una métrica ausente a una alerta verificable](./practica/README.md)** · 25 min. Distingue un operador sin métricas de una aplicación sin vulnerabilidades notificadas.

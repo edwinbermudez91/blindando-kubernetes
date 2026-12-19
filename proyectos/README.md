@@ -1,5 +1,7 @@
 # Fase 5 · Proyectos integradores
 
+> ⬅️ [Anterior: Lab 13](../13-disruption-budget/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: P1](./p1/README.md) ➡️
+
 Un equipo de pedidos necesita revisar permisos, separar el tráfico interno y programar un mantenimiento. Cada proyecto reproduce una decisión del equipo en un namespace independiente. Puedes hacerlos en cualquier orden. Reserva 90 minutos para resolver los tres.
 
 | Proyecto | Laboratorios | Decisión | Tiempo |

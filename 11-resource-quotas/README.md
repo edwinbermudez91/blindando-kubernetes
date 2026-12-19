@@ -1,5 +1,7 @@
 # 📏 Lab 11: Cuotas de Recursos (`LimitRange` y `ResourceQuota`)
 
+> ⬅️ [Anterior: Lab 10](../10-pod-security/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: Lab 12](../12-projected-tokens/README.md) ➡️
+
 > **[Ruta automatizada](../00-environment-setup/README.md)** · Desde la raíz, ejecuta `make lab-11`, comprueba con `make test-11` y al terminar usa `make clean-11`.
 
 En un clúster compartido, un solo equipo sin límites puede agotar la CPU o la memoria del nodo y afectar a todos los demás servicios. En este laboratorio combinarás **`LimitRange`** (valores por defecto por contenedor) con **`ResourceQuota`** (techo total del namespace) para controlar y auditar el consumo real de solicitudes.
