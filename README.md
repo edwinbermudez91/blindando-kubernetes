@@ -49,13 +49,17 @@ El perfil predeterminado usa Kind y Calico. Cada laboratorio tiene objetivos `la
 
 > 💡 **Prácticas ampliadas y proyectos integradores:** los módulos `01`–`09` incluyen una carpeta `practica/` ([índice](./docs/practicas.md)). Al terminar los laboratorios, puedes ejecutar los tres escenarios integradores (**P1–P3**) con `make proyectos` ([guía y ficha de evidencia](./proyectos/README.md)).
 
-### 🧭 Rutas recomendadas según tu objetivo
+<details>
+<summary>🧭 <strong>Rutas recomendadas según tu objetivo</strong></summary>
+<br>
 
 | Ruta | Módulos | Ideal para |
 | :--- | :--- | :--- |
 | **⚡ Ruta rápida (~1 h)** | `00` → `04` → `05` → `10` | Dominar entorno, RBAC, NetworkPolicies y Pod Security Admission. |
 | **🛡️ Ruta CKS completa** | `00` → `01` → … → `13` | Cubrir defensa en profundidad: perímetro, auditoría, runtime, secretos, cifrado y continuidad. |
 | **🧩 Evaluación práctica** | `P1` · `P2` · `P3` ([`proyectos/`](./proyectos/README.md)) | Validar decisiones reales combinando múltiples controles en namespaces aislados. |
+
+</details>
 
 <table width="100%">
   <thead>
@@ -271,13 +275,17 @@ Material diseñado y mantenido por **Edwin Bermúdez** — *Senior DevOps & SRE 
 [![Portafolio](https://img.shields.io/badge/Web-edwinbermudez91.github.io-0D9488?style=for-the-badge&logo=googlechrome&logoColor=white)](https://edwinbermudez91.github.io/)
 [![Fundamentos de Kubernetes](https://img.shields.io/badge/Curso-Fundamentos_de_Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes)
 
-### 🚀 Ecosistema de Repositorios Relacionados
+<details>
+<summary>🚀 <strong>Ecosistema de Repositorios Relacionados</strong></summary>
+<br>
 
 | Repositorio | Enfoque |
 | :--- | :--- |
 | [**☸️ `Fundamentos-Kubernetes`**](https://github.com/edwinbermudez91/Fundamentos-Kubernetes) | Punto de partida (7 semanas desde cero hasta Helm y Proyecto Final). |
 | [**📊 `labs-observabilidad`**](https://github.com/edwinbermudez91/labs-observabilidad) | Laboratorios de observabilidad con Prometheus, Grafana, Cilium y Gateway API. |
 | [**🔄 `argocd`**](https://github.com/edwinbermudez91/argocd) | Guía de estudio y laboratorios paso a paso para la certificación **CNCF CAPA**. |
+
+</details>
 
 ---
 
