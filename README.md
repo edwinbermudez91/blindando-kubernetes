@@ -50,7 +50,7 @@ El perfil predeterminado usa Kind y Calico. Cada laboratorio tiene objetivos `la
 > 💡 **Prácticas ampliadas y proyectos integradores:** los módulos `01`–`09` incluyen una carpeta `practica/` ([índice](./docs/practicas.md)). Al terminar los laboratorios, puedes ejecutar los tres escenarios integradores (**P1–P3**) con `make proyectos` ([guía y ficha de evidencia](./proyectos/README.md)).
 
 <details>
-<summary>🧭 <strong>Rutas recomendadas según tu objetivo</strong></summary>
+<summary><img src="./assets/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🧭 Rutas recomendadas según tu objetivo</b></summary>
 <br>
 
 | Ruta | Módulos | Ideal para |
@@ -177,7 +177,7 @@ El perfil predeterminado usa Kind y Calico. Cada laboratorio tiene objetivos `la
 </table>
 
 <details>
-<summary>✅ <strong>Checklist de Progreso del Estudiante (CKS / Hardening)</strong></summary>
+<summary><img src="./assets/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>✅ Checklist de Progreso del Estudiante (CKS / Hardening)</b></summary>
 
 - [ ] **Lab 00:** Preparar el entorno reproducible con `make cluster-up`, `make bootstrap` y validar el contexto con `make doctor`.
 - [ ] **Lab 01:** Exponer servicios con `GatewayClass`, `Gateway` y `HTTPRoute` separando roles entre namespaces.
@@ -276,7 +276,7 @@ Material diseñado y mantenido por **Edwin Bermúdez** — *Senior DevOps & SRE 
 [![Fundamentos de Kubernetes](https://img.shields.io/badge/Curso-Fundamentos_de_Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes)
 
 <details>
-<summary>🚀 <strong>Ecosistema de Repositorios Relacionados</strong></summary>
+<summary><img src="./assets/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🚀 Ecosistema de Repositorios Relacionados</b></summary>
 <br>
 
 | Repositorio | Enfoque |
