@@ -2,17 +2,40 @@
 
 # 🛡️ Blindando Kubernetes: Seguridad, Auditoría y Control Total
 
-[![Kubernetes Security](https://img.shields.io/badge/Kubernetes-Security_&_Hardening-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)](./02-kube-bench/README.md)
-[![Envoy Gateway](https://img.shields.io/badge/Gateway_API-Envoy_Gateway-F8C517?style=for-the-badge&logo=envoyproxy&logoColor=black)](./01-gateway-api/README.md)
-[![Trivy & Falco](https://img.shields.io/badge/SecOps-Trivy_•_Falco_•_Sealed_Secrets-D32F2F?style=for-the-badge&logo=aquasecurity&logoColor=white)](./03-trivy-k8s/README.md)
-[![Observabilidad](https://img.shields.io/badge/Observabilidad-Prometheus_&_Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)](./09-monitoring-prometheus-grafana/README.md)
-[![CI Validation](https://github.com/edwinbermudez91/blindando-kubernetes/actions/workflows/ci.yml/badge.svg)](https://github.com/edwinbermudez91/blindando-kubernetes/actions/workflows/ci.yml)
-[![Instructor](https://img.shields.io/badge/Autor-Edwin_Bermúdez-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/edwin-bermudez-cuervo)
-[![License: MIT](https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge)](./LICENSE)
+<!-- Fila 1: Badges Principales -->
+<p align="center">
+  <a href="https://github.com/edwinbermudez91/blindando-kubernetes/actions/workflows/ci.yml"><img src="https://github.com/edwinbermudez91/blindando-kubernetes/actions/workflows/ci.yml/badge.svg" alt="CI Validation" /></a>
+  <a href="https://github.com/edwinbermudez91/blindando-kubernetes/actions/workflows/check-links.yml"><img src="https://github.com/edwinbermudez91/blindando-kubernetes/actions/workflows/check-links.yml/badge.svg" alt="Validar Enlaces" /></a>
+  <a href="./02-kube-bench/README.md"><img src="./assets/botones/badge-cks.svg" height="24" alt="Certificación CKS Hardening" /></a>
+  <a href="./03-trivy-k8s/README.md"><img src="./assets/botones/badge-secops.svg" height="24" alt="SecOps Trivy Falco" /></a>
+  <a href="./00-environment-setup/README.md"><img src="./assets/botones/badge-kind.svg" height="24" alt="Entorno Kind + Kubernetes" /></a>
+  <a href="./LICENSE"><img src="./assets/botones/badge-mit.svg" height="24" alt="Licencia MIT" /></a>
+</p>
 
-¡Bienvenido al repositorio oficial de laboratorios prácticos de **"Blindando Kubernetes: Seguridad, Auditoría y Control Total del Clúster"**! 🚀
+<!-- Fila 2: Redes Sociales y Portafolio de Edwin Bermúdez -->
+<p align="center">
+  <a href="https://edwinbermudez91.github.io/"><img src="./assets/botones/soc-web.svg" height="26" alt="Portafolio Web" /></a>
+  <a href="https://www.linkedin.com/in/edwin-bermudez-cuervo"><img src="./assets/botones/soc-linkedin.svg" height="26" alt="LinkedIn" /></a>
+  <a href="https://www.youtube.com/@edwinbermudez91"><img src="./assets/botones/soc-youtube.svg" height="26" alt="YouTube @edwinbermudez91" /></a>
+  <a href="https://www.instagram.com/ing.edwinbermudez/"><img src="./assets/botones/soc-instagram.svg" height="26" alt="Instagram @ing.edwinbermudez" /></a>
+  <a href="https://www.credly.com/users/edwin-harley-bermudez-cuervo/"><img src="./assets/botones/soc-credly.svg" height="26" alt="Credly" /></a>
+  <a href="https://github.com/edwinbermudez91"><img src="./assets/botones/soc-github.svg" height="26" alt="GitHub @edwinbermudez91" /></a>
+</p>
 
-Este repositorio está diseñado como una guía interactiva y paso a paso de **Defensa en Profundidad (Defense-in-Depth)** para que experimentes de primera mano con las herramientas estándar de la CNCF y las mejores prácticas de seguridad (*CKS / Hardening*) en entornos de producción.
+<p align="center">
+  <b>Guía interactiva y paso a paso de Defensa en Profundidad (Defense-in-Depth) para seguridad, auditoría y <i>hardening</i> de Kubernetes (CKS).</b><br>
+  14 laboratorios prácticos y 3 proyectos integradores en un clúster local con <b>Kind + Calico</b>.<br>
+  <sub>🔗 Complementa el workshop <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes"><b>Fundamentos-Kubernetes</b></a>.</sub>
+</p>
+
+<!-- Barra Limpia de Módulos del Curso -->
+<p align="center">
+  <a href="./00-environment-setup/README.md"><img src="./assets/botones/mod-00.svg" height="24" alt="00 Entorno" /></a>
+  <a href="./01-gateway-api/README.md"><img src="./assets/botones/mod-01-05.svg" height="24" alt="01–05 Perímetro y RBAC" /></a>
+  <a href="./06-falco-overview/README.md"><img src="./assets/botones/mod-06-09.svg" height="24" alt="06–09 Runtime y Cifrado" /></a>
+  <a href="./10-pod-security/README.md"><img src="./assets/botones/mod-10-13.svg" height="24" alt="10–13 Admisión y PDB" /></a>
+  <a href="./proyectos/README.md"><img src="./assets/botones/mod-p1-p3.svg" height="24" alt="P1–P3 Proyectos" /></a>
+</p>
 
 </div>
 

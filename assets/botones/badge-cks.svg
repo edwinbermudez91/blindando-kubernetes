@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="26" role="img" aria-label="CERTIFICACIÓN: CKS · HARDENING">
+  <defs>
+    <clipPath id="r"><rect width="230" height="26" rx="5" fill="#fff"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="108" height="26" fill="#0F172A"/>
+    <rect x="108" width="122" height="26" fill="#EF7B4D"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.5" font-weight="700">
+    <text x="54.0" y="16.6">CERTIFICACIÓN</text>
+    <text x="169.0" y="16.6">CKS · HARDENING</text>
+  </g>
+</svg>
