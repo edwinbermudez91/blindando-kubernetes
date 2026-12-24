@@ -41,7 +41,9 @@
 
 ---
 
-## 🏗️ Mapa de laboratorios y proyectos
+<img src="./assets/titulos/sec-mapa.svg" width="100%" alt="Mapa de laboratorios y proyectos" />
+
+<br>
 
 <div align="center">
   <img src="./assets/arquitectura-defensa.svg" width="100%" alt="Entorno del laboratorio 00, cinco capas de seguridad en los laboratorios 01 a 13 y tres proyectos integradores P1 a P3" />
@@ -51,7 +53,9 @@
 
 ---
 
-## 📚 Ruta de Aprendizaje y Laboratorios (14 módulos + 3 proyectos integradores)
+<img src="./assets/titulos/sec-ruta.svg" width="100%" alt="Ruta de Aprendizaje y Laboratorios" />
+
+<br>
 
 Usa un clúster desechable y comprueba el contexto con `kubectl config current-context`. Ejecuta cada guía desde su directorio. El laboratorio 08 requiere un entorno separado. Usa solo datos ficticios y evita exponer los paneles fuera de la red de pruebas.
 
@@ -226,7 +230,9 @@ El perfil predeterminado usa Kind y Calico. Cada laboratorio tiene objetivos `la
 
 ---
 
-## 📁 Estructura del Repositorio
+<img src="./assets/titulos/sec-estructura.svg" width="100%" alt="Estructura del Repositorio" />
+
+<br>
 
 ```text
 blindando-kubernetes/
@@ -255,7 +261,9 @@ blindando-kubernetes/
 
 ---
 
-## ⚙️ Requisitos Previos
+<img src="./assets/titulos/sec-requisitos.svg" width="100%" alt="Requisitos Previos" />
+
+<br>
 
 Para aprovechar al máximo estos laboratorios sin bloqueos técnicos, asegúrate de contar con:
 
@@ -271,7 +279,9 @@ Para aprovechar al máximo estos laboratorios sin bloqueos técnicos, asegúrate
 
 ---
 
-## 🚀 Cómo Empezar
+<img src="./assets/titulos/sec-empezar.svg" width="100%" alt="Cómo Empezar" />
+
+<br>
 
 1. **Clona el repositorio** en tu máquina o entorno de laboratorio:
    ```bash
@@ -290,7 +300,9 @@ Para aprovechar al máximo estos laboratorios sin bloqueos técnicos, asegúrate
 
 ---
 
-## 👨‍🏫 Autor y Comunidad
+<img src="./assets/titulos/sec-autor.svg" width="100%" alt="Autor y Comunidad" />
+
+<br>
 
 Material diseñado y mantenido por **Edwin Bermúdez** — *Senior DevOps & SRE | Cloud Native Instructor*.
 
@@ -314,7 +326,9 @@ Material diseñado y mantenido por **Edwin Bermúdez** — *Senior DevOps & SRE 
 
 ---
 
-## 📄 Licencia
+<img src="./assets/titulos/sec-licencia.svg" width="100%" alt="Licencia" />
+
+<br>
 
 Este proyecto está distribuido bajo la **Licencia MIT**. Consulta el archivo [LICENSE](./LICENSE) para más detalles.
 
