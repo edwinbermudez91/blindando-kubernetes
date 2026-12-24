@@ -1,148 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 964" width="960" height="964" role="img" aria-label="Arquitectura de Defensa en Profundidad — Labs 00 a 13 y Proyectos Integradores P1 a P3">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B14"/>
-      <stop offset="50%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#091326"/>
-    </linearGradient>
-    <linearGradient id="headerBar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22D3EE"/>
-      <stop offset="20%" stop-color="#38BDF8"/>
-      <stop offset="40%" stop-color="#10B981"/>
-      <stop offset="60%" stop-color="#F59E0B"/>
-      <stop offset="80%" stop-color="#A78BFA"/>
-      <stop offset="100%" stop-color="#F43F5E"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Canvas -->
-  <rect x="2" y="2" width="956" height="960" rx="18" fill="url(#bg)" stroke="#1E293B" stroke-width="2"/>
-  <rect x="2" y="2" width="956" height="6" rx="3" fill="url(#headerBar)"/>
-
-  <!-- Header -->
-  <text x="480" y="38" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="18.2" font-weight="800" text-anchor="middle" letter-spacing="0.4">ARQUITECTURA DE DEFENSA EN PROFUNDIDAD — LABS 00–13 + PROYECTOS P1–P3</text>
-  <text x="480" y="58" fill="#94A3B8" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.5" text-anchor="middle">Del entorno reproducible a los tres escenarios integradores de operación y seguridad en Kubernetes</text>
-
-  <!-- BASE: LAB 00 (y=76, h=106) -->
-  <rect x="30" y="76" width="900" height="106" rx="12" fill="#07212B" stroke="#22D3EE" stroke-width="1.6"/>
-  <rect x="30" y="76" width="8" height="106" rx="4" fill="#22D3EE"/>
-  <text x="52" y="99" fill="#22D3EE" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.5" font-weight="800">BASE · ENTORNO REPRODUCIBLE</text>
-  <text x="52" y="116" fill="#CBD5E1" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="11.2">Aprovisionamiento automatizado, CNI con NetworkPolicy y validación local antes de desplegar los laboratorios</text>
-  <rect x="52" y="126" width="856" height="44" rx="9" fill="#0B3140" stroke="#22D3EE" stroke-width="1.2"/>
-  <text x="480" y="145" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.2" font-weight="700" text-anchor="middle">⚙️ Lab 00 · Environment Setup</text>
-  <text x="480" y="161" fill="#67E8F9" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10.5" text-anchor="middle">Kind + Calico  ·  Minikube  ·  kubeadm  ·  Makefile (cluster-up · bootstrap · doctor)</text>
-
-  <!-- Arrow -->
-  <line x1="480" y1="182" x2="480" y2="195" stroke="#475569" stroke-width="2"/>
-  <polygon points="475,191 485,191 480,198" fill="#64748B"/>
-
-  <!-- CAPA 1: PERÍMETRO Y RED (y=198, h=106) -->
-  <rect x="30" y="198" width="900" height="106" rx="12" fill="#0C1B33" stroke="#38BDF8" stroke-width="1.6"/>
-  <rect x="30" y="198" width="8" height="106" rx="4" fill="#38BDF8"/>
-  <text x="52" y="221" fill="#38BDF8" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.5" font-weight="800">CAPA 1 · PERÍMETRO Y RED</text>
-  <text x="52" y="238" fill="#CBD5E1" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="11.2">Separación de roles en el tráfico de entrada y aislamiento L3/L4 Zero-Trust entre Pods</text>
-  <rect x="52" y="248" width="420" height="44" rx="9" fill="#0F294A" stroke="#38BDF8" stroke-width="1.2"/>
-  <text x="262" y="267" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.2" font-weight="700" text-anchor="middle">🌐 Lab 01 · Gateway API</text>
-  <text x="262" y="283" fill="#7DD3FC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10.5" text-anchor="middle">Envoy Gateway + HTTPRoute</text>
-  <rect x="488" y="248" width="420" height="44" rx="9" fill="#0F294A" stroke="#38BDF8" stroke-width="1.2"/>
-  <text x="698" y="267" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.2" font-weight="700" text-anchor="middle">🕸️ Lab 05 · NetworkPolicies</text>
-  <text x="698" y="283" fill="#7DD3FC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10.5" text-anchor="middle">Default-Deny + podSelector</text>
-
-  <!-- Arrow -->
-  <line x1="480" y1="304" x2="480" y2="317" stroke="#475569" stroke-width="2"/>
-  <polygon points="475,313 485,313 480,320" fill="#64748B"/>
-
-  <!-- CAPA 2: IDENTIDAD Y ACCESO (y=320, h=106) -->
-  <rect x="30" y="320" width="900" height="106" rx="12" fill="#08241D" stroke="#10B981" stroke-width="1.6"/>
-  <rect x="30" y="320" width="8" height="106" rx="4" fill="#10B981"/>
-  <text x="52" y="343" fill="#34D399" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.5" font-weight="800">CAPA 2 · IDENTIDAD Y ACCESO</text>
-  <text x="52" y="360" fill="#CBD5E1" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="11.2">Mínimo privilegio en la API de Kubernetes y credenciales efímeras con audiencia acotada</text>
-  <rect x="52" y="370" width="420" height="44" rx="9" fill="#0C362B" stroke="#10B981" stroke-width="1.2"/>
-  <text x="262" y="389" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.2" font-weight="700" text-anchor="middle">🔐 Lab 04 · RBAC</text>
-  <text x="262" y="405" fill="#6EE7B7" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10.5" text-anchor="middle">Role / ClusterRole · Mínimo privilegio</text>
-  <rect x="488" y="370" width="420" height="44" rx="9" fill="#0C362B" stroke="#10B981" stroke-width="1.2"/>
-  <text x="698" y="389" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.2" font-weight="700" text-anchor="middle">🪪 Lab 12 · Tokens Proyectados</text>
-  <text x="698" y="405" fill="#6EE7B7" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10.5" text-anchor="middle">audience: informes.lab · expirationSeconds: 600</text>
-
-  <!-- Arrow -->
-  <line x1="480" y1="426" x2="480" y2="439" stroke="#475569" stroke-width="2"/>
-  <polygon points="475,435 485,435 480,442" fill="#64748B"/>
-
-  <!-- CAPA 3: ADMISIÓN, CUOTAS Y CONTINUIDAD (y=442, h=106) -->
-  <rect x="30" y="442" width="900" height="106" rx="12" fill="#241907" stroke="#F59E0B" stroke-width="1.6"/>
-  <rect x="30" y="442" width="8" height="106" rx="4" fill="#F59E0B"/>
-  <text x="52" y="465" fill="#FBBF24" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.5" font-weight="800">CAPA 3 · ADMISIÓN, CUOTAS Y CONTINUIDAD</text>
-  <text x="52" y="482" fill="#CBD5E1" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="11.2">Controles nativos previos a etcd y resiliencia ante drenajes y mantenimientos de nodos</text>
-  <rect x="52" y="492" width="274" height="44" rx="9" fill="#36250A" stroke="#F59E0B" stroke-width="1.2"/>
-  <text x="189" y="511" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🛡️ Lab 10 · Pod Security</text>
-  <text x="189" y="527" fill="#FDE68A" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10.2" text-anchor="middle">PSA enforce: restricted · v1.34</text>
-  <rect x="343" y="492" width="274" height="44" rx="9" fill="#36250A" stroke="#F59E0B" stroke-width="1.2"/>
-  <text x="480" y="511" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12" font-weight="700" text-anchor="middle">📏 Lab 11 · Cuotas</text>
-  <text x="480" y="527" fill="#FDE68A" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10.2" text-anchor="middle">LimitRange + ResourceQuota</text>
-  <rect x="634" y="492" width="274" height="44" rx="9" fill="#36250A" stroke="#F59E0B" stroke-width="1.2"/>
-  <text x="771" y="511" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🔄 Lab 13 · PDB</text>
-  <text x="771" y="527" fill="#FDE68A" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10.2" text-anchor="middle">PodDisruptionBudget</text>
-
-  <!-- Arrow -->
-  <line x1="480" y1="548" x2="480" y2="561" stroke="#475569" stroke-width="2"/>
-  <polygon points="475,557 485,557 480,564" fill="#64748B"/>
-
-  <!-- CAPA 4: PLANO DE CONTROL, SECRETOS Y DATOS (y=564, h=106) -->
-  <rect x="30" y="564" width="900" height="106" rx="12" fill="#171230" stroke="#A78BFA" stroke-width="1.6"/>
-  <rect x="30" y="564" width="8" height="106" rx="4" fill="#A78BFA"/>
-  <text x="52" y="587" fill="#C4B5FD" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.5" font-weight="800">CAPA 4 · PLANO DE CONTROL, SECRETOS Y DATOS</text>
-  <text x="52" y="604" fill="#CBD5E1" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="11.2">Auditoría CIS Benchmark, escaneo de vulnerabilidades, secretos seguros y cifrado en reposo en etcd</text>
-  <rect x="52" y="614" width="202" height="44" rx="9" fill="#241B4B" stroke="#A78BFA" stroke-width="1.2"/>
-  <text x="153" y="633" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="11.6" font-weight="700" text-anchor="middle">📋 Lab 02 · CIS Audit</text>
-  <text x="153" y="649" fill="#DDD6FE" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10" text-anchor="middle">kube-bench</text>
-  <rect x="270" y="614" width="202" height="44" rx="9" fill="#241B4B" stroke="#A78BFA" stroke-width="1.2"/>
-  <text x="371" y="633" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="11.6" font-weight="700" text-anchor="middle">🔍 Lab 03 · Trivy</text>
-  <text x="371" y="649" fill="#DDD6FE" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10" text-anchor="middle">CVEs + Hardening</text>
-  <rect x="488" y="614" width="202" height="44" rx="9" fill="#241B4B" stroke="#A78BFA" stroke-width="1.2"/>
-  <text x="589" y="633" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="11.6" font-weight="700" text-anchor="middle">🔑 Lab 07 · Secretos</text>
-  <text x="589" y="649" fill="#DDD6FE" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10" text-anchor="middle">SealedSecrets + OpenBao</text>
-  <rect x="706" y="614" width="202" height="44" rx="9" fill="#241B4B" stroke="#A78BFA" stroke-width="1.2"/>
-  <text x="807" y="633" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="11.6" font-weight="700" text-anchor="middle">🔒 Lab 08 · etcd At Rest</text>
-  <text x="807" y="649" fill="#DDD6FE" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10" text-anchor="middle">aescbc en reposo</text>
-
-  <!-- Arrow -->
-  <line x1="480" y1="670" x2="480" y2="683" stroke="#475569" stroke-width="2"/>
-  <polygon points="475,679 485,679 480,686" fill="#64748B"/>
-
-  <!-- CAPA 5: RUNTIME Y OBSERVABILIDAD (y=686, h=106) -->
-  <rect x="30" y="686" width="900" height="106" rx="12" fill="#260C16" stroke="#F43F5E" stroke-width="1.6"/>
-  <rect x="30" y="686" width="8" height="106" rx="4" fill="#F43F5E"/>
-  <text x="52" y="709" fill="#FB7185" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.5" font-weight="800">CAPA 5 · DETECCIÓN EN RUNTIME Y OBSERVABILIDAD</text>
-  <text x="52" y="726" fill="#CBD5E1" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="11.2">Inspección de syscalls en tiempo real y tableros continuos de vulnerabilidades e incidentes</text>
-  <rect x="52" y="736" width="420" height="44" rx="9" fill="#3B1121" stroke="#F43F5E" stroke-width="1.2"/>
-  <text x="262" y="755" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.2" font-weight="700" text-anchor="middle">🦅 Lab 06 · Falco (eBPF)</text>
-  <text x="262" y="771" fill="#FDA4AF" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10.5" text-anchor="middle">Syscalls + Falcosidekick</text>
-  <rect x="488" y="736" width="420" height="44" rx="9" fill="#3B1121" stroke="#F43F5E" stroke-width="1.2"/>
-  <text x="698" y="755" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.2" font-weight="700" text-anchor="middle">📊 Lab 09 · Monitoreo</text>
-  <text x="698" y="771" fill="#FDA4AF" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10.5" text-anchor="middle">Prometheus + Grafana + Trivy</text>
-
-  <!-- Arrow -->
-  <line x1="480" y1="792" x2="480" y2="805" stroke="#475569" stroke-width="2"/>
-  <polygon points="475,801 485,801 480,808" fill="#64748B"/>
-
-  <!-- FASE 5: PROYECTOS INTEGRADORES (y=808, h=106) -->
-  <rect x="30" y="808" width="900" height="106" rx="12" fill="#101A36" stroke="#6366F1" stroke-width="1.8"/>
-  <rect x="30" y="808" width="8" height="106" rx="4" fill="#6366F1"/>
-  <text x="52" y="831" fill="#A5B4FC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12.5" font-weight="800">FASE 5 · PROYECTOS INTEGRADORES</text>
-  <text x="52" y="848" fill="#CBD5E1" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="11.2">Escenarios reales con prueba automatizada, reto y recuperación verificable (make proyectos)</text>
-  <rect x="52" y="858" width="274" height="44" rx="9" fill="#1B2652" stroke="#6366F1" stroke-width="1.2"/>
-  <text x="189" y="877" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🧩 P1 · Acceso temporal</text>
-  <text x="189" y="893" fill="#C7D2FE" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10" text-anchor="middle">RBAC + PSA + Tokens (04 · 10 · 12)</text>
-  <rect x="343" y="858" width="274" height="44" rx="9" fill="#1B2652" stroke="#6366F1" stroke-width="1.2"/>
-  <text x="480" y="877" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🧩 P2 · Aislar API pedidos</text>
-  <text x="480" y="893" fill="#C7D2FE" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10" text-anchor="middle">NetworkPolicy + PSA (05 · 10)</text>
-  <rect x="634" y="858" width="274" height="44" rx="9" fill="#1B2652" stroke="#6366F1" stroke-width="1.2"/>
-  <text x="771" y="877" fill="#F8FAFC" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="12" font-weight="700" text-anchor="middle">🧩 P3 · Mantenimiento</text>
-  <text x="771" y="893" fill="#C7D2FE" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="10" text-anchor="middle">Cuotas + PSA + PDB (10 · 11 · 13)</text>
-
-  <!-- Footer -->
-  <rect x="30" y="924" width="900" height="28" rx="8" fill="#0B1324" stroke="#1E293B" stroke-width="1"/>
-  <text x="480" y="942" fill="#94A3B8" font-family="Segoe UI, Ubuntu, Verdana, sans-serif" font-size="11" text-anchor="middle">
-    ⚙️ <tspan fill="#22D3EE" font-weight="700">14 laboratorios (00–13)</tspan>  ·  🧪 <tspan fill="#34D399" font-weight="700">9 prácticas ampliadas</tspan>  ·  🧩 <tspan fill="#A5B4FC" font-weight="700">3 proyectos (P1–P3)</tspan>  ·  <tspan fill="#F8FAFC" font-weight="600">make lab-NN · test-NN · proyectos</tspan>
-  </text>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="920" height="958" viewBox="0 0 920 958" role="img" aria-labelledby="title desc">
+  <title id="title">Defensa en profundidad en Kubernetes</title>
+  <desc id="desc">EHBC Tecnología en YouTube, @edwinbermudez91. Prepara el entorno con el laboratorio 00. Explora cinco capas de seguridad en los laboratorios 01 a 13. Aplica los controles en tres proyectos independientes.</desc>
+  <rect width="920" height="958" rx="20" fill="#0a1324"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="30" y="45" font-size="31" font-weight="700" fill="#f7faff">Defensa en profundidad</text>
+    <text x="31" y="74" font-size="16" font-weight="400" fill="#c5d2e4">14 laboratorios   /   9 prácticas   /   3 proyectos</text>
+    <defs><clipPath id="avatar"><circle cx="856" cy="50" r="34"/></clipPath></defs>
+    <circle cx="856" cy="50" r="37" fill="#5ee5b0"/>
+    <image x="822" y="16" width="68" height="68" clip-path="url(#avatar)" xlink:href="data:image/jpeg;base64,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"/>
+    <text x="802" y="44" text-anchor="end" font-size="20" font-weight="700" fill="#f7faff">EHBC Tecnología</text>
+    <text x="802" y="69" text-anchor="end" font-size="16" fill="#5ee5b0">YouTube · @edwinbermudez91</text>
+  </g>
+  <g transform="translate(0 32)" font-family="Arial, Helvetica, sans-serif">
+    <rect x="28" y="68" width="864" height="62" rx="12" fill="#103642"/>
+    <text x="48" y="105" font-size="16" font-weight="700" fill="#65e7f6">LAB 00</text>
+    <text x="138" y="106" font-size="20" font-weight="700" fill="#f7faff">Prepara el entorno</text>
+    <text x="462" y="105" font-size="17" font-weight="400" fill="#b9f2f8">Kind o Minikube   ·   Calico   ·   Make</text>
+    <text x="30" y="174" font-size="24" font-weight="700" fill="#f7faff">Cinco capas de seguridad</text>
+    <text x="462" y="173" font-size="14" font-weight="700" fill="#c5d2e4">LABORATORIOS POR CAPA</text>
+    <!-- Capa 1 -->
+    <rect x="28" y="190" width="864" height="92" rx="12" fill="#14233a"/>
+    <rect x="28" y="203" width="5" height="66" rx="2.5" fill="#54c9fb"/>
+    <text x="49" y="214" font-size="14" font-weight="700" fill="#54c9fb">CAPA 1</text>
+    <text x="49" y="242" font-size="21" font-weight="700" fill="#f7faff">Perímetro y red</text>
+    <text x="49" y="266" font-size="16" font-weight="400" fill="#c5d2e4">Controla qué tráfico llega a cada pod.</text>
+    <rect x="437" y="204" width="1" height="64" rx="0" fill="#36475f"/>
+    <text x="462" y="227" font-size="16" font-weight="700" fill="#54c9fb">01</text>
+    <text x="497" y="227" font-size="17" font-weight="600" fill="#f7faff">Gateway API</text>
+    <text x="462" y="258" font-size="16" font-weight="700" fill="#54c9fb">05</text>
+    <text x="497" y="258" font-size="17" font-weight="600" fill="#f7faff">NetworkPolicies</text>
+    <!-- Capa 2 -->
+    <rect x="28" y="290" width="864" height="92" rx="12" fill="#14233a"/>
+    <rect x="28" y="303" width="5" height="66" rx="2.5" fill="#52dfb0"/>
+    <text x="49" y="314" font-size="14" font-weight="700" fill="#52dfb0">CAPA 2</text>
+    <text x="49" y="342" font-size="21" font-weight="700" fill="#f7faff">Identidad y acceso</text>
+    <text x="49" y="366" font-size="16" font-weight="400" fill="#c5d2e4">Define quién puede hacer qué.</text>
+    <rect x="437" y="304" width="1" height="64" rx="0" fill="#36475f"/>
+    <text x="462" y="327" font-size="16" font-weight="700" fill="#52dfb0">04</text>
+    <text x="497" y="327" font-size="17" font-weight="600" fill="#f7faff">Permisos con RBAC</text>
+    <text x="462" y="358" font-size="16" font-weight="700" fill="#52dfb0">12</text>
+    <text x="497" y="358" font-size="17" font-weight="600" fill="#f7faff">Tokens proyectados</text>
+    <!-- Capa 3 -->
+    <rect x="28" y="390" width="864" height="92" rx="12" fill="#14233a"/>
+    <rect x="28" y="403" width="5" height="66" rx="2.5" fill="#ffca61"/>
+    <text x="49" y="414" font-size="14" font-weight="700" fill="#ffca61">CAPA 3</text>
+    <text x="49" y="442" font-size="21" font-weight="700" fill="#f7faff">Admisión y disponibilidad</text>
+    <text x="49" y="466" font-size="16" font-weight="400" fill="#c5d2e4">Limita recursos y planifica el mantenimiento.</text>
+    <rect x="437" y="404" width="1" height="64" rx="0" fill="#36475f"/>
+    <text x="462" y="414" font-size="16" font-weight="700" fill="#ffca61">10</text>
+    <text x="497" y="414" font-size="17" font-weight="600" fill="#f7faff">Pod Security</text>
+    <text x="462" y="442" font-size="16" font-weight="700" fill="#ffca61">11</text>
+    <text x="497" y="442" font-size="17" font-weight="600" fill="#f7faff">Cuotas de recursos</text>
+    <text x="462" y="470" font-size="16" font-weight="700" fill="#ffca61">13</text>
+    <text x="497" y="470" font-size="17" font-weight="600" fill="#f7faff">Presupuesto de interrupciones (PDB)</text>
+    <!-- Capa 4 -->
+    <rect x="28" y="490" width="864" height="92" rx="12" fill="#14233a"/>
+    <rect x="28" y="503" width="5" height="66" rx="2.5" fill="#bda6ff"/>
+    <text x="49" y="514" font-size="14" font-weight="700" fill="#bda6ff">CAPA 4</text>
+    <text x="49" y="542" font-size="21" font-weight="700" fill="#f7faff">Auditoría y protección de datos</text>
+    <text x="49" y="566" font-size="16" font-weight="400" fill="#c5d2e4">Revisa el clúster y protege los secretos.</text>
+    <rect x="437" y="504" width="1" height="64" rx="0" fill="#36475f"/>
+    <text x="462" y="527" font-size="16" font-weight="700" fill="#bda6ff">02</text>
+    <text x="497" y="527" font-size="17" font-weight="600" fill="#f7faff">Auditoría CIS</text>
+    <text x="462" y="558" font-size="16" font-weight="700" fill="#bda6ff">03</text>
+    <text x="497" y="558" font-size="17" font-weight="600" fill="#f7faff">Trivy</text>
+    <text x="677" y="527" font-size="16" font-weight="700" fill="#bda6ff">07</text>
+    <text x="712" y="527" font-size="17" font-weight="600" fill="#f7faff">Secretos</text>
+    <text x="677" y="558" font-size="16" font-weight="700" fill="#bda6ff">08</text>
+    <text x="712" y="558" font-size="17" font-weight="600" fill="#f7faff">Cifrado en etcd</text>
+    <!-- Capa 5 -->
+    <rect x="28" y="590" width="864" height="92" rx="12" fill="#14233a"/>
+    <rect x="28" y="603" width="5" height="66" rx="2.5" fill="#ff8b9f"/>
+    <text x="49" y="614" font-size="14" font-weight="700" fill="#ff8b9f">CAPA 5</text>
+    <text x="49" y="642" font-size="21" font-weight="700" fill="#f7faff">Detección y observabilidad</text>
+    <text x="49" y="666" font-size="16" font-weight="400" fill="#c5d2e4">Detecta incidentes y revisa las alertas.</text>
+    <rect x="437" y="604" width="1" height="64" rx="0" fill="#36475f"/>
+    <text x="462" y="627" font-size="16" font-weight="700" fill="#ff8b9f">06</text>
+    <text x="497" y="627" font-size="17" font-weight="600" fill="#f7faff">Falco</text>
+    <text x="462" y="658" font-size="16" font-weight="700" fill="#ff8b9f">09</text>
+    <text x="497" y="658" font-size="17" font-weight="600" fill="#f7faff">Prometheus y Grafana</text>
+    <!-- Aplicación práctica -->
+    <rect x="0" y="710" width="920" height="216" rx="20" fill="#0f302f"/>
+    <text x="30" y="751" font-size="25" font-weight="700" fill="#f7faff">Proyectos integradores</text>
+    <text x="30" y="779" font-size="17" font-weight="400" fill="#bdece1">Combina controles de distintas capas. Elige cualquier proyecto para empezar.</text>
+    <rect x="697" y="729" width="193" height="34" rx="8" fill="#082021"/>
+    <text x="727" y="752" font-size="17" font-weight="700" fill="#5ee5b0">make proyectos</text>
+    <rect x="28" y="799" width="280" height="103" rx="12" fill="#e5fbf3"/>
+    <text x="44" y="825" font-size="16" font-weight="700" fill="#00654e">P1</text>
+    <text x="234" y="825" font-size="15" font-weight="400" fill="#245e53">25 min</text>
+    <text x="44" y="858" font-size="19" font-weight="700" fill="#102b2b">Acceso temporal</text>
+    <text x="44" y="884" font-size="16" font-weight="400" fill="#245e53">Labs 04 · 10 · 12</text>
+    <rect x="320" y="799" width="280" height="103" rx="12" fill="#e5fbf3"/>
+    <text x="336" y="825" font-size="16" font-weight="700" fill="#00654e">P2</text>
+    <text x="526" y="825" font-size="15" font-weight="400" fill="#245e53">30 min</text>
+    <text x="336" y="858" font-size="19" font-weight="700" fill="#102b2b">Aislar la API de pedidos</text>
+    <text x="336" y="884" font-size="16" font-weight="400" fill="#245e53">Labs 05 · 10</text>
+    <rect x="612" y="799" width="280" height="103" rx="12" fill="#e5fbf3"/>
+    <text x="628" y="825" font-size="16" font-weight="700" fill="#00654e">P3</text>
+    <text x="818" y="825" font-size="15" font-weight="400" fill="#245e53">35 min</text>
+    <text x="628" y="858" font-size="19" font-weight="700" fill="#102b2b">Mantenimiento con cuota</text>
+    <text x="628" y="884" font-size="16" font-weight="400" fill="#245e53">Labs 10 · 11 · 13</text>
+  </g>
 </svg>

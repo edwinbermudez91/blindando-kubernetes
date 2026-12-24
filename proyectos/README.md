@@ -1,4 +1,4 @@
-# Fase 5 · Proyectos integradores
+# Proyectos integradores
 
 > ⬅️ [Anterior: Lab 13](../13-disruption-budget/README.md) · 🏠 [Inicio](../README.md) · [Siguiente: P1](./p1/README.md) ➡️
 

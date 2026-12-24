@@ -41,10 +41,12 @@
 
 ---
 
-## 🏗️ Arquitectura de Defensa en Profundidad (Labs 00–13 + Proyectos P1–P3)
+## 🏗️ Mapa de laboratorios y proyectos
 
 <div align="center">
-  <img src="./assets/arquitectura-defensa.svg" width="100%" alt="Arquitectura de Defensa en Profundidad — Labs 00 a 13 y Proyectos Integradores P1 a P3 de Blindando Kubernetes" />
+  <img src="./assets/arquitectura-defensa.svg" width="100%" alt="Entorno del laboratorio 00, cinco capas de seguridad en los laboratorios 01 a 13 y tres proyectos integradores P1 a P3" />
+  <br>
+  <a href="https://www.youtube.com/@edwinbermudez91">Ver EHBC Tecnología en YouTube</a>
 </div>
 
 ---
