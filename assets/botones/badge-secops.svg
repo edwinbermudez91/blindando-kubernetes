@@ -6,7 +6,7 @@
     <rect width="62" height="26" fill="#0F172A"/>
     <rect x="62" width="108" height="26" fill="#DC2626"/>
   </g>
-  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="9.5" font-weight="700">
+  <g fill="#FFFFFF" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="9.5" font-weight="700">
     <text x="31.0" y="16.6">SECOPS</text>
     <text x="116.0" y="16.6">TRIVY · FALCO</text>
   </g>
